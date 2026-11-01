@@ -1,0 +1,227 @@
+{
+  ";x?=": {
+    "name": "추천제품",
+    "type": "text"
+  },
+  ">k||": {
+    "name": "일본어",
+    "type": "text"
+  },
+  "^RQN": {
+    "name": "중국어",
+    "type": "text"
+  },
+  "cat1": {
+    "name": "성분 분류",
+    "type": "multi_select",
+    "options": [
+      {
+        "id": "370c5e88-fd9b-4fea-a0a4-9fb1a9638f00",
+        "color": "pink",
+        "value": "피부 성분"
+      },
+      {
+        "id": "0294e9ae-9927-49d5-a958-5e24fd305bed",
+        "color": "orange",
+        "value": "다이어트/부기완화 성분"
+      },
+      {
+        "id": "674b38e2-b7de-41c3-882f-4b6c141164d7",
+        "color": "green",
+        "value": "영양 성분"
+      }
+    ]
+  },
+  "d|PD": {
+    "name": "영어",
+    "type": "text"
+  },
+  "h?am": {
+    "name": "성분 태그",
+    "type": "multi_select",
+    "options": [
+      {
+        "id": "A@q:",
+        "color": "blue",
+        "value": "화장품성분"
+      },
+      {
+        "id": ":ENW",
+        "color": "red",
+        "value": "의약품성분"
+      }
+    ],
+    "description": "성분을 화장품용·의약품용으로 구분"
+  },
+  "rlS1": {
+    "name": "추천 성분",
+    "type": "relation",
+    "version": "v2",
+    "collection_id": "747d2ef4-050a-83ea-adde-875882530f23",
+    "collection_pointer": {
+      "id": "747d2ef4-050a-83ea-adde-875882530f23",
+      "table": "collection",
+      "spaceId": "969d2ef4-050a-8197-9d36-0003bcfcda06"
+    }
+  },
+  "sitn": {
+    "name": "상황",
+    "type": "select",
+    "options": [
+      {
+        "id": "5dc46499-6d25-418d-8c4c-b3570220911c",
+        "color": "blue",
+        "value": "🙋 고민·피부 타입 묻기"
+      },
+      {
+        "id": "d0093b01-8057-4f11-91fa-3f343e0a81ca",
+        "color": "purple",
+        "value": "🧴 제형·사용감 설명"
+      },
+      {
+        "id": "e3934b29-804b-46cd-a56b-90d1328b0209",
+        "color": "green",
+        "value": "📋 사용법·순서"
+      },
+      {
+        "id": "edd7f30d-51a7-4b2b-aa3c-8d528c0fcf23",
+        "color": "red",
+        "value": "⚠️ 반응·주의 안내"
+      },
+      {
+        "id": "3c2c847b-5f16-4e51-8f9d-2daf087e15b9",
+        "color": "yellow",
+        "value": "💡 추천·비교"
+      },
+      {
+        "id": "ef8a17ac-4d97-4748-9fb8-c75379783333",
+        "color": "orange",
+        "value": "🛍️ 보관·구매·결제"
+      }
+    ]
+  },
+  "uTOd": {
+    "name": "다국어",
+    "type": "formula",
+    "version": "v2",
+    "formula2": {
+      "code": [
+        [
+          "["
+        ],
+        [
+          "‣",
+          [
+            [
+              "fpp",
+              {
+                "name": "영어",
+                "property": "d|PD",
+                "collection": {
+                  "id": "747d2ef4-050a-83ea-adde-875882530f23",
+                  "table": "collection",
+                  "spaceId": "969d2ef4-050a-8197-9d36-0003bcfcda06"
+                }
+              }
+            ]
+          ]
+        ],
+        [
+          ", replaceAll("
+        ],
+        [
+          "‣",
+          [
+            [
+              "fpp",
+              {
+                "name": "중국어",
+                "property": "^RQN",
+                "collection": {
+                  "id": "747d2ef4-050a-83ea-adde-875882530f23",
+                  "table": "collection",
+                  "spaceId": "969d2ef4-050a-8197-9d36-0003bcfcda06"
+                }
+              }
+            ]
+          ]
+        ],
+        [
+          ", \"（[^）]*）|[(][^)]*[)]\", \"\").trim(), replaceAll("
+        ],
+        [
+          "‣",
+          [
+            [
+              "fpp",
+              {
+                "name": "일본어",
+                "property": ">k||",
+                "collection": {
+                  "id": "747d2ef4-050a-83ea-adde-875882530f23",
+                  "table": "collection",
+                  "spaceId": "969d2ef4-050a-8197-9d36-0003bcfcda06"
+                }
+              }
+            ]
+          ]
+        ],
+        [
+          ", \"（[^）]*）|[(][^)]*[)]\", \"\").trim()].filter(current != \"\").join(\" · \")"
+        ]
+      ],
+      "result_type": {
+        "type": "text"
+      }
+    }
+  },
+  "vsXN": {
+    "name": "구분",
+    "type": "select",
+    "options": [
+      {
+        "id": "X{cd",
+        "color": "pink",
+        "value": "주로 사용하는 표현"
+      },
+      {
+        "id": "eF<R",
+        "color": "purple",
+        "value": "시술명"
+      },
+      {
+        "id": "iYSN",
+        "color": "brown",
+        "value": "성분명"
+      },
+      {
+        "id": "66c09a18-988c-4636-aaec-ba29ce5f7bc0",
+        "color": "green",
+        "value": "피부증상"
+      },
+      {
+        "id": "85d7cd93-40c9-4eb4-b565-ae232091c99c",
+        "color": "yellow",
+        "value": "일반증상"
+      },
+      {
+        "id": "7cee06f6-4006-40fe-ba89-0a299269f802",
+        "color": "orange",
+        "value": "효과"
+      },
+      {
+        "id": "afc2b66f-4cc5-4ea7-84da-79c582c2f68e",
+        "color": "red",
+        "value": "종류"
+      }
+    ]
+  },
+  "whAP": {
+    "name": "팁",
+    "type": "text"
+  },
+  "title": {
+    "name": "단어",
+    "type": "title"
+  }
+}

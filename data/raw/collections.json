@@ -1,0 +1,394 @@
+{
+  "747d2ef4-050a-83ea-adde-875882530f23": {
+    "id": "747d2ef4-050a-83ea-adde-875882530f23",
+    "version": 58,
+    "name": [
+      [
+        "꿀팁 데이터베이스"
+      ]
+    ],
+    "schema": {
+      ";x?=": {
+        "name": "추천제품",
+        "type": "text"
+      },
+      ">k||": {
+        "name": "일본어",
+        "type": "text"
+      },
+      "^RQN": {
+        "name": "중국어",
+        "type": "text"
+      },
+      "cat1": {
+        "name": "성분 분류",
+        "type": "multi_select",
+        "options": [
+          {
+            "id": "370c5e88-fd9b-4fea-a0a4-9fb1a9638f00",
+            "color": "pink",
+            "value": "피부 성분"
+          },
+          {
+            "id": "0294e9ae-9927-49d5-a958-5e24fd305bed",
+            "color": "orange",
+            "value": "다이어트/부기완화 성분"
+          },
+          {
+            "id": "674b38e2-b7de-41c3-882f-4b6c141164d7",
+            "color": "green",
+            "value": "영양 성분"
+          }
+        ]
+      },
+      "d|PD": {
+        "name": "영어",
+        "type": "text"
+      },
+      "h?am": {
+        "name": "성분 태그",
+        "type": "multi_select",
+        "options": [
+          {
+            "id": "A@q:",
+            "color": "blue",
+            "value": "화장품성분"
+          },
+          {
+            "id": ":ENW",
+            "color": "red",
+            "value": "의약품성분"
+          }
+        ],
+        "description": "성분을 화장품용·의약품용으로 구분"
+      },
+      "rlS1": {
+        "name": "추천 성분",
+        "type": "relation",
+        "version": "v2",
+        "collection_id": "747d2ef4-050a-83ea-adde-875882530f23",
+        "collection_pointer": {
+          "id": "747d2ef4-050a-83ea-adde-875882530f23",
+          "table": "collection",
+          "spaceId": "969d2ef4-050a-8197-9d36-0003bcfcda06"
+        }
+      },
+      "sitn": {
+        "name": "상황",
+        "type": "select",
+        "options": [
+          {
+            "id": "5dc46499-6d25-418d-8c4c-b3570220911c",
+            "color": "blue",
+            "value": "🙋 고민·피부 타입 묻기"
+          },
+          {
+            "id": "d0093b01-8057-4f11-91fa-3f343e0a81ca",
+            "color": "purple",
+            "value": "🧴 제형·사용감 설명"
+          },
+          {
+            "id": "e3934b29-804b-46cd-a56b-90d1328b0209",
+            "color": "green",
+            "value": "📋 사용법·순서"
+          },
+          {
+            "id": "edd7f30d-51a7-4b2b-aa3c-8d528c0fcf23",
+            "color": "red",
+            "value": "⚠️ 반응·주의 안내"
+          },
+          {
+            "id": "3c2c847b-5f16-4e51-8f9d-2daf087e15b9",
+            "color": "yellow",
+            "value": "💡 추천·비교"
+          },
+          {
+            "id": "ef8a17ac-4d97-4748-9fb8-c75379783333",
+            "color": "orange",
+            "value": "🛍️ 보관·구매·결제"
+          }
+        ]
+      },
+      "uTOd": {
+        "name": "다국어",
+        "type": "formula",
+        "version": "v2",
+        "formula2": {
+          "code": [
+            [
+              "["
+            ],
+            [
+              "‣",
+              [
+                [
+                  "fpp",
+                  {
+                    "name": "영어",
+                    "property": "d|PD",
+                    "collection": {
+                      "id": "747d2ef4-050a-83ea-adde-875882530f23",
+                      "table": "collection",
+                      "spaceId": "969d2ef4-050a-8197-9d36-0003bcfcda06"
+                    }
+                  }
+                ]
+              ]
+            ],
+            [
+              ", replaceAll("
+            ],
+            [
+              "‣",
+              [
+                [
+                  "fpp",
+                  {
+                    "name": "중국어",
+                    "property": "^RQN",
+                    "collection": {
+                      "id": "747d2ef4-050a-83ea-adde-875882530f23",
+                      "table": "collection",
+                      "spaceId": "969d2ef4-050a-8197-9d36-0003bcfcda06"
+                    }
+                  }
+                ]
+              ]
+            ],
+            [
+              ", \"（[^）]*）|[(][^)]*[)]\", \"\").trim(), replaceAll("
+            ],
+            [
+              "‣",
+              [
+                [
+                  "fpp",
+                  {
+                    "name": "일본어",
+                    "property": ">k||",
+                    "collection": {
+                      "id": "747d2ef4-050a-83ea-adde-875882530f23",
+                      "table": "collection",
+                      "spaceId": "969d2ef4-050a-8197-9d36-0003bcfcda06"
+                    }
+                  }
+                ]
+              ]
+            ],
+            [
+              ", \"（[^）]*）|[(][^)]*[)]\", \"\").trim()].filter(current != \"\").join(\" · \")"
+            ]
+          ],
+          "result_type": {
+            "type": "text"
+          }
+        }
+      },
+      "vsXN": {
+        "name": "구분",
+        "type": "select",
+        "options": [
+          {
+            "id": "X{cd",
+            "color": "pink",
+            "value": "주로 사용하는 표현"
+          },
+          {
+            "id": "eF<R",
+            "color": "purple",
+            "value": "시술명"
+          },
+          {
+            "id": "iYSN",
+            "color": "brown",
+            "value": "성분명"
+          },
+          {
+            "id": "66c09a18-988c-4636-aaec-ba29ce5f7bc0",
+            "color": "green",
+            "value": "피부증상"
+          },
+          {
+            "id": "85d7cd93-40c9-4eb4-b565-ae232091c99c",
+            "color": "yellow",
+            "value": "일반증상"
+          },
+          {
+            "id": "7cee06f6-4006-40fe-ba89-0a299269f802",
+            "color": "orange",
+            "value": "효과"
+          },
+          {
+            "id": "afc2b66f-4cc5-4ea7-84da-79c582c2f68e",
+            "color": "red",
+            "value": "종류"
+          }
+        ]
+      },
+      "whAP": {
+        "name": "팁",
+        "type": "text"
+      },
+      "title": {
+        "name": "단어",
+        "type": "title"
+      }
+    },
+    "icon": "💊",
+    "format": {
+      "copied_from_pointer": {
+        "id": "4ac0dde9-1b88-825e-a561-07f2cbd11a04",
+        "table": "collection",
+        "spaceId": "02a0dde9-1b88-812b-a9f6-00039d9704b4"
+      },
+      "property_visibility": [
+        {
+          "property": "vsXN",
+          "visibility": "show"
+        },
+        {
+          "property": "whAP",
+          "visibility": "show"
+        },
+        {
+          "property": "d|PD",
+          "visibility": "show"
+        },
+        {
+          "property": "^RQN",
+          "visibility": "show"
+        },
+        {
+          "property": ">k||",
+          "visibility": "show"
+        }
+      ],
+      "ai_suggested_properties": [
+        {
+          "name": "문헌 등장 빈도",
+          "type": "number"
+        },
+        {
+          "name": "관련 시술",
+          "type": "multi_select",
+          "options": [
+            {
+              "id": "[{D?",
+              "color": "orange",
+              "value": "시술 A"
+            },
+            {
+              "id": "y>Z|",
+              "color": "default",
+              "value": "시술 B"
+            },
+            {
+              "id": "vLo=",
+              "color": "purple",
+              "value": "시술 C"
+            },
+            {
+              "id": "^EAW",
+              "color": "yellow",
+              "value": "시술 D"
+            }
+          ]
+        },
+        {
+          "name": "규제 승인 상태",
+          "type": "select",
+          "options": [
+            {
+              "id": "Leso",
+              "color": "blue",
+              "value": "승인"
+            },
+            {
+              "id": "qpEs",
+              "color": "yellow",
+              "value": "보류"
+            },
+            {
+              "id": "fW{z",
+              "color": "brown",
+              "value": "미승인"
+            },
+            {
+              "id": "NPkU",
+              "color": "pink",
+              "value": "임상시험 중"
+            }
+          ]
+        },
+        {
+          "name": "주요 부작용",
+          "type": "text"
+        }
+      ],
+      "workflowAutomationRunGroupIds": [
+        "8aac1470-5191-4386-9db0-c60e59ae19dd"
+      ],
+      "workflowAutomationRunGroupIdToWorkflowId": {
+        "8aac1470-5191-4386-9db0-c60e59ae19dd": "3d4608f8-d313-8049-a6ca-0092f4630ecf"
+      }
+    },
+    "parent_id": "122d2ef4-050a-82b3-b027-811e57b34066",
+    "parent_table": "block",
+    "alive": true,
+    "copied_from": "4ac0dde9-1b88-825e-a561-07f2cbd11a04",
+    "migrated": true,
+    "space_id": "969d2ef4-050a-8197-9d36-0003bcfcda06",
+    "deleted_schema": {
+      "?YNg": {
+        "name": "해외 관심도 점수",
+        "type": "number"
+      },
+      "`?GS": {
+        "name": "인지도 순위",
+        "type": "number",
+        "description": "대중적인 약국·더마 성분 인지도 기준"
+      },
+      "grD1": {
+        "name": "인지도 등급",
+        "type": "select",
+        "options": [
+          {
+            "id": "7938c04c-408a-43a1-b1b8-21230b9fb8e2",
+            "color": "green",
+            "value": "A"
+          },
+          {
+            "id": "e2d3f0c1-13fb-47f4-bac3-5185994dc480",
+            "color": "blue",
+            "value": "B"
+          },
+          {
+            "id": "d84eabe8-381c-4070-9848-fd775305188d",
+            "color": "gray",
+            "value": "C"
+          }
+        ]
+      },
+      "piL1": {
+        "name": "영양제 있음",
+        "type": "checkbox"
+      },
+      "rcI1": {
+        "name": "추천 성분 메모",
+        "type": "text"
+      },
+      "tpBk": {
+        "name": "팁 (변경 전)",
+        "type": "text"
+      }
+    },
+    "created_time": 1790409319615,
+    "last_edited_time": 1791638736473,
+    "created_by_table": "notion_user",
+    "created_by_id": "eed7faa7-20be-4a1e-a40d-a17dfddedf5d",
+    "last_edited_by_table": "notion_user",
+    "last_edited_by_id": "eed7faa7-20be-4a1e-a40d-a17dfddedf5d",
+    "nav_parent_table": "block",
+    "nav_parent_id": "122d2ef4-050a-82b3-b027-811e57b34066"
+  }
+}
