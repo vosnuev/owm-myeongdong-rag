@@ -134,7 +134,7 @@ def main():
         user_content = f"[추가 참고자료: 관련 제품/용어 상세]\n{extra}\n\n[손님 특징/질문]\n{query}"
         try:
             resp = client.messages.create(
-                model="claude-sonnet-4-5",
+                model="claude-sonnet-5-5",
                 max_tokens=1500,
                 system=[{"type": "text", "text": system_prompt, "cache_control": {"type": "ephemeral"}}],
                 messages=[{"role": "user", "content": user_content}],
