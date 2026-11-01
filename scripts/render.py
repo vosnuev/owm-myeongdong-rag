@@ -132,6 +132,7 @@ def render_block(bid, blocks, depth, lines):
 
     if btype == "quote":
         lines.append(f"{indent}> {title_of(b)}")
+        render_children(content, blocks, depth + 1, lines)
         return
 
     if btype == "bulleted_list":
@@ -165,7 +166,10 @@ def render_block(bid, blocks, depth, lines):
 
     if btype == "image":
         caption = title_of(b)
-        lines.append(f"{indent}![image]({caption})" if caption else f"{indent}![image]")
+        # No real image URL is captured (see get_file_download_urls for that);
+        # putting the caption as alt text, not as the URL slot, keeps this
+        # readable without looking like a (broken) working image link.
+        lines.append(f"{indent}![{caption}]" if caption else f"{indent}![image]")
         return
 
     if btype == "file":
@@ -189,7 +193,8 @@ def render_block(bid, blocks, depth, lines):
             if not rb:
                 continue
             cells = table_row_cells(rb, column_order)
-            lines.append("| " + " | ".join(c.replace("\n", "<br>") for c in cells) + " |")
+            escaped = [c.replace("\n", "<br>").replace("|", "\\|") for c in cells]
+            lines.append("| " + " | ".join(escaped) + " |")
         return
 
     if btype == "table_row":

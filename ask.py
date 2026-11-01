@@ -10,6 +10,7 @@ Answers are grounded ONLY in data/processed/ (crawled from the staff Notion).
 No product, price, or claim is invented outside that corpus.
 """
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -82,6 +83,23 @@ def retrieve_extra_context(query, search_index, top_k=6):
     return "\n\n".join(blocks)
 
 
+BRACKET_PATTERN = re.compile(r"\[[^\[\]]+\]")
+
+
+def unverified_product_mentions(answer_text, known_titles):
+    """Flag lines in the model's answer that look like a product reference
+    ("[brand] ...") but don't contain any title we actually indexed — a cheap
+    signal that the model may be inventing or misremembering a product name."""
+    flagged = []
+    for line in answer_text.splitlines():
+        if not BRACKET_PATTERN.search(line):
+            continue
+        if any(title in line for title in known_titles):
+            continue
+        flagged.append(line.strip())
+    return flagged
+
+
 def main():
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
@@ -97,7 +115,11 @@ def main():
 
     print("코퍼스 로딩 중...", file=sys.stderr)
     product_index = build_product_index()
-    chunks = load_all_chunks()
+    known_titles = set(product_index.keys())
+    # concern_sets/sales_tips are already injected into the system prompt below,
+    # so excluding them here keeps the top_k retrieval slots for product/
+    # glossary detail that isn't already in context.
+    chunks = load_all_chunks(exclude_sources={"concern_sets", "sales_tips"})
     search_index = BigramSearch(chunks)
     system_prompt = build_system_prompt()
     print(f"로딩 완료 (제품 {len(product_index)}개, 검색 청크 {len(chunks)}개, "
@@ -110,13 +132,25 @@ def main():
     def answer(query):
         extra = retrieve_extra_context(query, search_index)
         user_content = f"[추가 참고자료: 관련 제품/용어 상세]\n{extra}\n\n[손님 특징/질문]\n{query}"
-        resp = client.messages.create(
-            model="claude-sonnet-4-5",
-            max_tokens=1500,
-            system=[{"type": "text", "text": system_prompt, "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": user_content}],
-        )
-        return "".join(block.text for block in resp.content if block.type == "text")
+        try:
+            resp = client.messages.create(
+                model="claude-sonnet-4-5",
+                max_tokens=1500,
+                system=[{"type": "text", "text": system_prompt, "cache_control": {"type": "ephemeral"}}],
+                messages=[{"role": "user", "content": user_content}],
+            )
+        except anthropic.APIError as e:
+            return f"[API 오류: {e}. 잠시 후 다시 시도해주세요.]"
+
+        text = "".join(block.text for block in resp.content if block.type == "text")
+        if resp.stop_reason == "max_tokens":
+            text += "\n\n[⚠️ 답변이 길이 제한으로 잘렸을 수 있어요. 필요하면 더 구체적으로 다시 물어보세요.]"
+
+        flagged = unverified_product_mentions(text, known_titles)
+        if flagged:
+            print(f"[참고: 자료에서 정확히 확인되지 않은 제품명 언급 — 직접 확인 필요: {flagged}]", file=sys.stderr)
+
+        return text
 
     if queries:
         print(answer(queries[0]))

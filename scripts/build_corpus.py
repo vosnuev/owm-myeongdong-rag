@@ -93,6 +93,12 @@ def build_products_and_brands(blocks):
     (OUT / "products").mkdir(parents=True, exist_ok=True)
     brand_ids = direct_page_children(PRODUCT_INFO_ROOT, blocks)
     print(f"Brands found: {len(brand_ids)}")
+    if not brand_ids:
+        raise RuntimeError(
+            "No brand pages found under PRODUCT_INFO_ROOT. The Notion page was "
+            "likely restructured/moved (root block id is stale) — refusing to "
+            "overwrite data/processed/products with an empty result."
+        )
     written_products = 0
     for bid in brand_ids:
         brand_title = title_of(blocks[bid])
@@ -118,6 +124,8 @@ def build_concern_sets(blocks):
     out_dir.mkdir(parents=True, exist_ok=True)
     concern_ids = direct_page_children(CONCERN_SET_ROOT, blocks)
     print(f"Concern-set pages found: {len(concern_ids)}")
+    if not concern_ids:
+        raise RuntimeError("No concern-set pages found — CONCERN_SET_ROOT id is likely stale.")
     for cid in concern_ids:
         title = title_of(blocks[cid])
         md = render_page_to_markdown(cid, blocks)
@@ -129,6 +137,8 @@ def build_academic(blocks):
     out_dir.mkdir(parents=True, exist_ok=True)
     topic_ids = direct_page_children(ACADEMIC_ROOT, blocks)
     print(f"Academic topic pages found: {len(topic_ids)}")
+    if not topic_ids:
+        raise RuntimeError("No academic pages found — ACADEMIC_ROOT id is likely stale.")
     for tid in topic_ids:
         title = title_of(blocks[tid])
         md = render_page_to_markdown(tid, blocks)
@@ -137,6 +147,8 @@ def build_academic(blocks):
 
 def build_sales_tips(blocks):
     md = render_page_to_markdown(SALES_TIPS_ROOT, blocks)
+    if len(md) < 100:
+        raise RuntimeError("sales_tips.md came back nearly empty — SALES_TIPS_ROOT id is likely stale.")
     (OUT / "sales_tips.md").write_text(md, encoding="utf-8")
     print(f"Sales tips page written ({len(md)} chars)")
 
@@ -144,6 +156,8 @@ def build_sales_tips(blocks):
 def build_glossary(blocks):
     rows = [b for b in blocks.values() if b.get("type") == "page" and b.get("parent_id") == GLOSSARY_COLLECTION_ID]
     print(f"Glossary rows found: {len(rows)}")
+    if not rows:
+        raise RuntimeError("No glossary rows found — GLOSSARY_COLLECTION_ID is likely stale.")
     out_path = OUT / "glossary.jsonl"
     with out_path.open("w", encoding="utf-8") as f:
         for r in rows:

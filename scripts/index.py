@@ -49,17 +49,25 @@ def bigrams(text: str):
     return {text[i:i + 2] for i in range(len(text) - 1)} if len(text) > 1 else {text}
 
 
-def load_all_chunks():
-    """Return list of {source, path, text} for every processed doc, for BM25 fallback."""
+def load_all_chunks(exclude_sources=()):
+    """Return list of {source, path, text} for every processed doc, for BM25 fallback.
+
+    `exclude_sources` lets a caller skip sources it already injects elsewhere
+    (e.g. ask.py puts all of concern_sets + sales_tips into the always-on
+    system prompt, so including them here too would waste retrieval slots on
+    content the model already has).
+    """
     chunks = []
     for sub in ("products", "brands", "concern_sets", "academic"):
+        if sub in exclude_sources:
+            continue
         for p in (PROCESSED / sub).glob("*.md"):
             chunks.append({"source": sub, "path": str(p), "text": p.read_text(encoding="utf-8")})
     sales_tips = PROCESSED / "sales_tips.md"
-    if sales_tips.exists():
+    if "sales_tips" not in exclude_sources and sales_tips.exists():
         chunks.append({"source": "sales_tips", "path": str(sales_tips), "text": sales_tips.read_text(encoding="utf-8")})
     glossary_path = PROCESSED / "glossary.jsonl"
-    if glossary_path.exists():
+    if "glossary" not in exclude_sources and glossary_path.exists():
         with glossary_path.open(encoding="utf-8") as f:
             for line in f:
                 rec = json.loads(line)
@@ -88,7 +96,11 @@ class BigramSearch:
             overlap = qbg & dbg
             if not overlap:
                 continue
-            score = sum(1.0 / (self.df.get(b, 1)) for b in overlap)
+            raw_score = sum(1.0 / (self.df.get(b, 1)) for b in overlap)
+            # Length-normalize: without this, a long brand/academic doc that
+            # merely shares many common bigrams with the query consistently
+            # outranks a short, precisely-matching product doc.
+            score = raw_score / (len(dbg) ** 0.5)
             scores.append((score, i))
         scores.sort(reverse=True)
         return [self.chunks[i] for _, i in scores[:top_k]]
