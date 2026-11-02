@@ -1,0 +1,12 @@
+ * Tip: There are .env files present. Install python-dotenv to use them.
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8787
+ * Running on http://192.168.1.10:8787
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [02/Nov/2026 09:43:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Nov/2026 09:43:16] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [02/Nov/2026 09:43:33] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [02/Nov/2026 09:44:04] "[35m[1mPOST /api/ask HTTP/1.1[0m" 502 -
