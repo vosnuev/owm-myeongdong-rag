@@ -63,12 +63,20 @@
       #searchInput { font-size: 16px !important; padding-top: 10px; padding-bottom: 10px; }
       /* thumb-friendly sidebar items */
       #sidebar button { min-height: 44px; }
-      #sidebar { width: 86vw; max-width: 360px; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+      #sidebar { width: 86vw; max-width: 360px; padding-bottom: env(safe-area-inset-bottom); }
+      /* drawer + overlay start below the header so the hamburger stays tappable */
+      #sidebar, #mobileOverlay { top: var(--hdr, 0px) !important; }
+      body.sidebar-open .ham .i-menu { display: none; }
+      body.sidebar-open .ham .i-close { display: block; }
       #textureFilterBar button { padding: 8px 14px; }
       #mainContainer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
       .mobile-header { padding-top: calc(12px + env(safe-area-inset-top)); }
       .mobile-scroll-x { scrollbar-width: none; }
       .mobile-scroll-x::-webkit-scrollbar { display: none; }
+    }
+    .ham .i-close { display: none; }
+    @media (min-width: 1024px) {
+      body.sidebar-collapsed #sidebar { display: none !important; }
     }
     .bottom-bar { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
     .mech-step + .mech-step { border-top: 1px dashed #E2DCCF; }
@@ -77,14 +85,14 @@
 <body class="app-shell flex flex-col overflow-hidden bg-[#FAF8F5] text-[#1E2420]">
 
   <!-- MOBILE HEADER -->
-  <header class="mobile-header lg:hidden flex items-center justify-between gap-3 px-4 pb-3 bg-[#F4F0E8] border-b border-[#E8E4DB] z-50">
+  <header id="mobileHeader" class="mobile-header lg:hidden relative flex items-center gap-3 px-3 pb-3 bg-[#F4F0E8] border-b border-[#E8E4DB] z-[70]">
+    <button onclick="toggleSidebar()" aria-label="메뉴 열기/닫기" aria-expanded="false" class="ham shrink-0 w-11 h-11 flex items-center justify-center rounded-lg bg-[#FAF8F5] border border-[#E8E4DB] text-[#4E6B52]">
+      <svg class="i-menu" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+      <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
     <button onclick="showOverview()" class="min-w-0 text-left" aria-label="카테고리 개요로 이동">
       <span id="mobileCat" class="block text-[10px] font-bold tracking-wider text-[#4E6B52] truncate">K-뷰티 성분 가이드</span>
       <span id="mobileTitle" class="block font-extrabold text-base text-[#1E2420] truncate">카테고리 한눈에 보기</span>
-    </button>
-    <button onclick="toggleMobileSidebar()" aria-label="메뉴 열기" class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FAF8F5] border border-[#E8E4DB] text-sm font-bold text-[#4E6B52]">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
-      성분 목록
     </button>
   </header>
 
@@ -170,6 +178,9 @@
       <!-- Top Breadcrumbs & Nav Bar -->
       <div class="desktop-only px-6 py-3 border-b border-[#E8E4DB] bg-[#FAF8F5] flex items-center justify-between text-xs text-[#737D76]">
         <div id="breadcrumb" class="flex items-center gap-2">
+          <button onclick="toggleSidebar()" aria-label="메뉴 열기/닫기" aria-expanded="true" class="ham mr-2 w-8 h-8 flex items-center justify-center rounded-md border border-[#E8E4DB] bg-[#F4F0E8] hover:bg-[#EAE5DC] text-[#4E6B52] transition">
+            <svg class="i-menu" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+          </button>
           <span>성분 가이드</span>
           <span class="text-[#A3ADA5]">›</span>
           <span id="breadcrumbCat" class="text-[#4E6B52] font-medium">1. 피부 장벽 & 수분 보습</span>
@@ -900,6 +911,7 @@
         sb.classList.add("-translate-x-full");
         ov.classList.add("hidden");
       }
+      syncHamburger();
     }
 
     function closeMobileSidebar() {
@@ -907,7 +919,34 @@
       const ov = document.getElementById("mobileOverlay");
       sb.classList.add("-translate-x-full");
       ov.classList.add("hidden");
+      syncHamburger();
     }
+
+    // One hamburger behaviour: phone = slide drawer in/out, desktop = show/hide sidebar column
+    const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
+    function toggleSidebar() {
+      if (isDesktop()) {
+        document.body.classList.toggle("sidebar-collapsed");
+        syncHamburger();
+      } else {
+        toggleMobileSidebar();
+      }
+    }
+    function syncHamburger() {
+      const mobileOpen = !document.getElementById("sidebar").classList.contains("-translate-x-full");
+      document.body.classList.toggle("sidebar-open", mobileOpen);
+      const desktopOpen = !document.body.classList.contains("sidebar-collapsed");
+      document.querySelectorAll(".ham").forEach(b => {
+        b.setAttribute("aria-expanded", String(isDesktop() ? desktopOpen : mobileOpen));
+      });
+    }
+    function setHeaderHeight() {
+      const h = document.getElementById("mobileHeader");
+      document.documentElement.style.setProperty("--hdr", (h && h.offsetHeight ? h.offsetHeight : 0) + "px");
+    }
+    window.addEventListener("resize", setHeaderHeight);
+    window.addEventListener("load", setHeaderHeight);
+    setHeaderHeight();
 
     // Shortcuts
     window.addEventListener("keydown", function(e) {
