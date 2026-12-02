@@ -80,6 +80,9 @@
             <button onclick="showSpecial('synergy')" id="nav-synergy" class="w-full text-left px-3 py-1.5 rounded-lg text-[#525B54] hover:bg-[#FAF8F5] hover:text-[#1E2420] flex items-center gap-2 transition">
               <span>•</span> <span>성분 궁합 (시너지 & 주의 조합)</span>
             </button>
+            <button onclick="showAdminRecommendations()" id="nav-admin-recommendations" class="w-full text-left px-3 py-1.5 rounded-lg text-[#525B54] hover:bg-[#FAF8F5] hover:text-[#1E2420] flex items-center gap-2 transition">
+              <span>⚙</span> <span>관리자 추천 제품 설정</span>
+            </button>
           </div>
         </div>
 
@@ -295,6 +298,67 @@
       closeMobileSidebar();
     }
 
+    let adminProductQuery = "";
+    function getGuideProducts() {
+      const products = new Map();
+      Object.values(appData.ingredients).forEach(meta => (meta.products || []).forEach(product => products.set(product.id, product)));
+      (appData.sun_products || []).forEach(product => products.set(product.id, product));
+      return [...products.values()].sort((a, b) => `${a.brand} ${a.name}`.localeCompare(`${b.brand} ${b.name}`, "ko"));
+    }
+    function showAdminRecommendations() {
+      isSpecial = true;
+      isSunscreenSpecial = false;
+      document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active-nav'));
+      const navBtn = document.getElementById('nav-admin-recommendations');
+      if (navBtn) navBtn.classList.add('active-nav');
+      document.getElementById('breadcrumbCat').textContent = "ADMIN SETTINGS";
+      document.getElementById('breadcrumbIng').textContent = "관리자 추천 제품 설정";
+      const selected = new Set(Consult.getRecommendedProductIds());
+      const query = adminProductQuery.trim().toLowerCase();
+      const products = getGuideProducts().filter(product => {
+        if (!query) return true;
+        return `${product.brand} ${product.name} ${product.category}`.toLowerCase().includes(query);
+      });
+      document.getElementById("mainContainer").innerHTML = `
+        <div class="max-w-5xl mx-auto">
+          <header class="pb-5 border-b border-[#E8E4DB]">
+            <div class="text-[13px] font-bold tracking-wider uppercase text-[#4E6B52]">Admin settings</div>
+            <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mt-1">추천 제품 우선 노출 설정</h2>
+            <p class="text-[15px] text-[#525B54] mt-2 leading-relaxed">
+              선택한 제품은 고객 고민과 성분 적합도가 비슷할 때 상담 가이드의 위쪽에 먼저 표시됩니다. 적합도가 낮은 제품을 억지로 올리지는 않습니다.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1.5 rounded-full bg-[#EEF3EE] text-[#314634] text-sm font-bold">현재 ${selected.size}개 선택</span>
+              <input value="${adminProductQuery}" oninput="filterAdminRecommendations(this.value)" placeholder="제품명·브랜드 검색"
+                class="w-full sm:w-72 bg-white border border-[#E8E4DB] rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4E6B52]">
+            </div>
+          </header>
+          <div class="mt-5 divide-y divide-[#E8E4DB] bg-white rounded-2xl border border-[#E8E4DB] overflow-hidden">
+            ${products.map(product => `
+              <label class="flex items-center gap-3 px-4 py-3.5 cursor-pointer hover:bg-[#FAF8F5]">
+                <input type="checkbox" ${selected.has(product.id) ? "checked" : ""} onchange="toggleAdminRecommendation('${product.id}', this.checked)" class="w-4 h-4 accent-[#4E6B52]">
+                <span class="w-12 h-12 shrink-0 rounded-md overflow-hidden bg-[#F1EDE5]">${productImg(product)}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[12px] text-[#737D76]">${product.brand} · ${product.category}</span>
+                  <span class="block text-[15px] font-bold text-[#1E2420] truncate">${product.name}</span>
+                </span>
+                ${selected.has(product.id) ? '<span class="text-xs font-bold text-[#4E6B52]">추천 우선</span>' : ''}
+              </label>`).join("") || '<p class="p-6 text-sm text-[#737D76]">검색 결과가 없습니다.</p>'}
+          </div>
+        </div>`;
+      afterRender();
+    }
+    function filterAdminRecommendations(value) {
+      adminProductQuery = value;
+      showAdminRecommendations();
+    }
+    function toggleAdminRecommendation(productId, checked) {
+      const ids = new Set(Consult.getRecommendedProductIds());
+      checked ? ids.add(productId) : ids.delete(productId);
+      Consult.setRecommendedProductIds([...ids]);
+      showAdminRecommendations();
+    }
+
     // Home: category overview (PPTX slide 2 — 6대 피부 고민군 & 26대 핵심 성분 로드맵)
     function showOverview() {
       isSpecial = true;
@@ -406,6 +470,9 @@
         ? `<span class="text-[13px] font-bold text-[#4E6B52] text-right leading-snug max-w-[55%]">📍 ${loc.split(" / ").join("<br>")}</span>`
         : `<span class="text-[13px] text-[#A3ADA5] whitespace-nowrap">위치 미등록</span>`;
     }
+    function isAdminRecommended(productId) {
+      return typeof Consult !== "undefined" && Consult.getRecommendedProductIds().includes(productId);
+    }
     function productRow(p) {
       return `
         <div class="product-row py-4 flex items-start gap-4" data-id="${p.id}" onclick="openProductEditor && openProductEditor('${p.id}')">
@@ -415,7 +482,7 @@
           </div>
           <div class="min-w-0 flex-grow">
             <div class="flex items-start justify-between gap-3">
-              <span class="text-[13px] text-[#737D76]">${p.brand}</span>
+              <span class="text-[13px] text-[#737D76]">${p.brand}${isAdminRecommended(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#4E6B52]">★ 관리자 추천</span>' : ''}</span>
               ${productLocation(p)}
             </div>
             <div class="text-[16px] font-bold text-[#1E2420] leading-snug mt-0.5">${p.name}</div>

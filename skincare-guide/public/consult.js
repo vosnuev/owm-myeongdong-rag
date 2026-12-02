@@ -42,13 +42,31 @@
     { step: "선케어", en: "Sunscreen (AM)" },
   ];
   const NOT_SKINCARE = ["이너뷰티", "의약품"];
+  const RECOMMENDATION_STORAGE_KEY = "owm-admin-recommended-product-ids";
+
+  function getRecommendedProductIds() {
+    if (typeof localStorage === "undefined") return [];
+    try {
+      const value = JSON.parse(localStorage.getItem(RECOMMENDATION_STORAGE_KEY) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function setRecommendedProductIds(ids) {
+    const normalized = [...new Set((ids || []).filter(Boolean))];
+    if (typeof localStorage !== "undefined") localStorage.setItem(RECOMMENDATION_STORAGE_KEY, JSON.stringify(normalized));
+    return normalized;
+  }
 
   const concernById = id => CONCERNS.find(c => c.id === id);
   const hitsConcern = (p, c) => (p.concerns || []).some(t => c.tags.includes(t));
 
-  function buildGuide(appData, skinTypeId, concernIds) {
+  function buildGuide(appData, skinTypeId, concernIds, options = {}) {
     const type = SKIN_TYPES[skinTypeId] ? skinTypeId : null;
     const st = type ? SKIN_TYPES[type] : { boost: [], caution: [], sun: null };
+    const recommendedIds = new Set(options.recommendedIds || []);
     const concerns = [];
     (concernIds || []).forEach(id => {
       const c = concernById(id);
@@ -74,8 +92,13 @@
       return s;
     }
     const rank = (list, focus) => list
-      .map((p, i) => ({ p, i, s: productScore(p, focus) }))
-      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .map((p, i) => ({ p, i, s: productScore(p, focus), recommended: recommendedIds.has(p.id) }))
+      .sort((a, b) => {
+        const scoreGap = b.s - a.s;
+        // Admin preference is a tie-breaker only, so product relevance always wins.
+        if (Math.abs(scoreGap) <= 1 && a.recommended !== b.recommended) return b.recommended - a.recommended;
+        return scoreGap || a.i - b.i;
+      })
       .map(x => x.p);
 
     const used = new Set();
@@ -116,7 +139,7 @@
     return { skinType: type, concerns, sections, topPicks, routine, coveredBy: covered };
   }
 
-  const api = { buildGuide, CONCERNS, SKIN_TYPES, ROUTINE };
+  const api = { buildGuide, CONCERNS, SKIN_TYPES, ROUTINE, getRecommendedProductIds, setRecommendedProductIds, RECOMMENDATION_STORAGE_KEY };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.Consult = api;
 
@@ -198,7 +221,7 @@
 
   function showGuide() {
     if (!state.concerns.length) return showConcerns();
-    const g = buildGuide(appData, state.skin, state.concerns);
+    const g = buildGuide(appData, state.skin, state.concerns, { recommendedIds: getRecommendedProductIds() });
     const st = g.skinType ? SKIN_TYPES[g.skinType] : null;
     const chip = t => `<span class="px-3 py-1.5 rounded-full bg-white border border-[#D5E0D5] text-[14px] font-bold text-[#314634]">${t}</span>`;
     const today = new Date().toLocaleDateString("ko-KR");

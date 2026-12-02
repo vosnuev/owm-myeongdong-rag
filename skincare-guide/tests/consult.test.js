@@ -97,3 +97,15 @@ test("unknown ids are ignored", () => {
   assert.equal(g.skinType, null);
   assert.equal(g.sections.length, 1);
 });
+
+test("admin recommended products win close recommendation ties", () => {
+  const product = id => ({ id, name: id, brand: "테스트", category: "크림·로션",
+    concerns: ["속건조·보습"], ingredients: ["히알루론산"], image: "/test.webp" });
+  const data = {
+    categories: [{ id: "cat1", ingredients: ["히알루론산"] }],
+    ingredients: { "히알루론산": { products: [product("normal"), product("preferred")] } },
+    sun_products: []
+  };
+  const g = buildGuide(data, null, ["dry"], { recommendedIds: ["preferred"] });
+  assert.equal(g.sections[0].products[0].id, "preferred");
+});
