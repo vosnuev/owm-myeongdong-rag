@@ -191,6 +191,28 @@
       }
     });
 
+    appData.ingredients["혼합자차"] = sectionEntry({
+      en: "Hybrid Sunscreen",
+      sub: "무기자차와 유기자차를 함께 담은 균형 잡힌 자외선 차단",
+      cat: "6. 선케어 & 이너뷰티",
+      concerns: ["자외선 차단", "백탁 완화", "가벼운 사용감"],
+      products: (appData.sun_products || []).filter(product => product.sun_type === "혼합자차"),
+      title: "HYBRID UV SHIELD",
+      steps: [
+        ["무기자차와 유기자차 필터가 함께 피부에 도포됩니다.", "Mineral and chemical filters are applied together."],
+        ["자외선을 튕겨내고 흡수하는 방식으로 나누어 막아줍니다.", "UV rays are reflected and absorbed together."],
+        ["백탁과 사용감의 균형을 잡아 데일리로 사용하기 좋습니다.", "It balances white cast and a lightweight finish."]
+      ],
+      effect: ["두 방식의 장점을 균형 있게 담은 데일리 선케어", "Balanced daily sunscreen protection"],
+      bullets: {
+        routine: ["기초 케어 마지막 단계에 충분한 양을 바릅니다.", "Apply generously as the last skincare step."],
+        match: ["백탁은 줄이고 편안한 사용감을 원하는 고객", "For customers who want less white cast and a comfortable finish."],
+        caution: ["제품마다 비율과 사용감이 다르니 피부 반응을 확인하세요.", "Formulas vary, so check how your skin responds."],
+        target: ["무기자차와 유기자차의 장점을 함께 원하는 고객", "Customers who want benefits from both types."],
+        talk: ["무기자차와 유기자차를 섞어 백탁과 발림성의 균형을 맞춘 선크림이에요.", "A hybrid sunscreen balances mineral protection and a clear, smooth finish."]
+      }
+    });
+
     appData.ingredients["남성"] = sectionEntry({
       en: "Men's Skincare",
       sub: "면도 후 진정부터 올인원 보습까지",
@@ -508,7 +530,7 @@
         <div class="product-row py-4 flex items-start gap-4" data-id="${p.id}" onclick="openProductEditor && openProductEditor('${p.id}')">
           <div class="w-24 shrink-0">
             <div class="w-24 h-24 rounded-md overflow-hidden bg-[#F1EDE5]">${productImg(p)}</div>
-            <div class="mt-1.5 text-[13px] font-semibold leading-snug" style="color:${categoryColor(p.category)}">${p.category}${p.sun_type ? `<br>${p.sun_type}` : ""}</div>
+            <div class="mt-1.5 text-[13px] font-semibold leading-snug" style="color:${categoryColor(p.category)}">${p.category}${p.sun_type ? `<br>${p.sun_type === "혼합자차" ? "Hybrid · 혼합자차" : p.sun_type}` : ""}</div>
           </div>
           <div class="min-w-0 flex-grow">
             <div class="flex items-start justify-between gap-3">
