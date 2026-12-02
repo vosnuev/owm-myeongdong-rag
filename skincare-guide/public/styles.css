@@ -1,0 +1,222 @@
+/*
+  ================================================================
+  빠른 디자인 수정 안내
+  ================================================================
+
+  이 파일에서 바로 바꾸는 공통 디자인
+  - 전체 기본 폰트 / 기본 글자색: 아래 GLOBAL TYPOGRAPHY
+  - 스크롤바: CUSTOM SCROLLBAR
+  - 선택된 사이드바 메뉴: SIDEBAR NAVIGATION
+  - 모바일 메뉴 / 반응형 글자 크기: MOBILE / DESKTOP RESPONSIVE
+  - 모바일 하단 메뉴와 작용 단계 구분선: MOBILE BOTTOM NAV
+
+  참고: 화면 안쪽의 많은 글자는 index.html 안의 Tailwind 클래스로 꾸며져 있습니다.
+  - 글자색 검색: text-[#색상코드]
+  - 글자크기 검색: text-xs, text-sm, text-[15px] 등
+  - 폰트 굵기 검색: font-medium, font-bold, font-extrabold
+  - 주요 화면 위치: MOBILE HEADER / SIDEBAR / BREADCRUMB / MAIN CONTENT /
+    PRODUCT LIST / MOBILE BOTTOM NAV 주석을 index.html에서 검색하세요.
+*/
+
+/* ================================================================
+   GLOBAL TYPOGRAPHY · 전체 기본 폰트와 기본 글자색
+   body / button / input에 별도 폰트가 지정되지 않은 글자가 적용됩니다.
+   ================================================================ */
+body,
+button,
+input {
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', system-ui, Roboto, sans-serif;
+  background-color: #FAF8F5;
+  color: #1E2420;
+}
+
+/* ================================================================
+   CUSTOM SCROLLBAR · 사이드바와 본문 스크롤바
+   ================================================================ */
+.custom-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #D5CEBE;
+  border-radius: 4px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B8B0A0;
+}
+
+/* ================================================================
+   SIDEBAR NAVIGATION · 현재 선택된 왼쪽 메뉴와 필터 버튼
+   ================================================================ */
+.active-nav {
+  background-color: #EEF3EE !important;
+  color: #314634 !important;
+  font-weight: 700 !important;
+  border-left: 3px solid #4E6B52 !important;
+}
+
+.texture-pill-active {
+  background-color: #4E6B52 !important;
+  color: #FFFFFF !important;
+  border-color: #4E6B52 !important;
+}
+
+/* ================================================================
+   LAYOUT · 앱 전체 높이
+   ================================================================ */
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* ================================================================
+   MOBILE RESPONSIVE · 모바일 헤더, 사이드바, 검색창, 하단 여백
+   1023px 이하 화면에 적용됩니다.
+   ================================================================ */
+@media (max-width: 1023px) {
+  .mobile-only {
+    display: block;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  html body {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* one step larger text for readability on phones */
+  html body .text-xs {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  html body .text-\[11px\] {
+    font-size: 12.5px;
+  }
+
+  html body .text-\[10px\] {
+    font-size: 11.5px;
+  }
+
+  html body .text-\[9px\] {
+    font-size: 11px;
+  }
+
+  html body .text-sm {
+    font-size: 15px;
+  }
+
+  /* no iOS zoom on focus */
+  #searchInput {
+    font-size: 16px !important;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  /* thumb-friendly sidebar items */
+  #sidebar button {
+    min-height: 44px;
+  }
+
+  #sidebar {
+    width: 86vw;
+    max-width: 360px;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* drawer + overlay start below the header so the hamburger stays tappable */
+  #sidebar,
+  #mobileOverlay {
+    top: var(--hdr, 0px) !important;
+  }
+
+  body.sidebar-open .ham .i-menu {
+    display: none;
+  }
+
+  body.sidebar-open .ham .i-close {
+    display: block;
+  }
+
+  #textureFilterBar button {
+    padding: 8px 14px;
+  }
+
+  #mainContainer {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-header {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+
+  .mobile-scroll-x {
+    scrollbar-width: none;
+  }
+
+  .mobile-scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* MOBILE HEADER · 햄버거 버튼의 닫기 아이콘 */
+.ham .i-close {
+  display: none;
+}
+
+/* ================================================================
+   DESKTOP RESPONSIVE · PC에서 읽기 쉽게 조정하는 작은 글자
+   ================================================================ */
+@media (min-width: 1024px) {
+  html body .text-xs {
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  html body .text-\[11px\] {
+    font-size: 12.5px;
+  }
+
+  html body .text-\[10px\] {
+    font-size: 11.5px;
+  }
+
+  html body .text-\[9px\] {
+    font-size: 11px;
+  }
+
+  html body .text-sm {
+    font-size: 15px;
+  }
+}
+
+/* DESKTOP SIDEBAR · PC에서 왼쪽 사이드바 접기 */
+@media (min-width: 1024px) {
+  body.sidebar-collapsed #sidebar {
+    display: none !important;
+  }
+}
+
+/* ================================================================
+   MOBILE BOTTOM NAV · 모바일 하단 이전/카테고리/다음 메뉴
+   ================================================================ */
+.bottom-bar {
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+/* MECHANISM STEPS · 작용 원리 단계 사이의 점선 */
+.mech-step + .mech-step {
+  border-top: 1px dashed #E2DCCF;
+}
