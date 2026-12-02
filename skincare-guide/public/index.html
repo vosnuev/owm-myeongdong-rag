@@ -28,6 +28,14 @@
       <span id="mobileCat" class="block text-[10px] font-bold tracking-wider text-[#4E6B52] truncate">K-뷰티 성분 가이드</span>
       <span id="mobileTitle" class="block font-extrabold text-base text-[#1E2420] truncate">카테고리 한눈에 보기</span>
     </button>
+    <div class="ml-auto flex items-center gap-1 shrink-0">
+      <button onclick="openMobileSearch()" aria-label="성분 검색" class="w-10 h-10 flex items-center justify-center rounded-lg bg-[#FAF8F5] border border-[#E8E4DB] text-[#4E6B52]">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button onclick="showAdminRecommendations()" aria-label="관리자 설정" class="w-10 h-10 flex items-center justify-center rounded-lg bg-[#FAF8F5] border border-[#E8E4DB] text-[#4E6B52]">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="3.5"/></svg>
+      </button>
+    </div>
   </header>
 
   <!-- APP LAYOUT -->
@@ -62,23 +70,17 @@
           </div>
           <div class="space-y-0.5">
             <button onclick="Consult.start()" id="nav-consult" class="w-full text-left px-3 py-2.5 rounded-lg bg-[#4E6B52] text-white hover:bg-[#314634] flex items-center gap-2 transition font-bold">
-              <span>🧴</span>
               <span>손님 맞춤 상담 · Skin Consult</span>
             </button>
             <button onclick="showOverview()" id="nav-overview" class="w-full text-left px-3 py-2 rounded-lg text-[#1E2420] hover:bg-[#FAF8F5] flex items-center gap-2 transition font-bold">
-              <span class="w-2 h-2 rounded-full bg-[#4E6B52]"></span>
               <span>6대 카테고리 보기</span>
             </button>
             <button onclick="showSunscreenGuide()" id="nav-sunscreen" class="w-full text-left px-3 py-2 rounded-lg bg-[#FAF8F5] text-[#1E2420] border border-[#E8E4DB] hover:bg-[#EEF3EE] hover:text-[#314634] flex items-center justify-between transition font-medium">
               <span class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-[#C29B38]"></span>
                 <span class="font-bold text-[#1E2420]">무기자차 vs 유기자차 비교</span>
             </button>
-            <button onclick="showSpecial('qa_sheet')" id="nav-qa_sheet" class="w-full text-left px-3 py-1.5 rounded-lg text-[#525B54] hover:bg-[#FAF8F5] hover:text-[#1E2420] flex items-center gap-2 transition">
-              <span>•</span> <span>고민별 즉문즉답 치트시트</span>
-            </button>
             <button onclick="showSpecial('synergy')" id="nav-synergy" class="w-full text-left px-3 py-1.5 rounded-lg text-[#525B54] hover:bg-[#FAF8F5] hover:text-[#1E2420] flex items-center gap-2 transition">
-              <span>•</span> <span>성분 궁합 (시너지 & 주의 조합)</span>
+              <span>성분 궁합 (시너지 & 주의 조합)</span>
             </button>
             <button onclick="showAdminRecommendations()" id="nav-admin-recommendations" class="w-full text-left px-3 py-1.5 rounded-lg text-[#525B54] hover:bg-[#FAF8F5] hover:text-[#1E2420] flex items-center gap-2 transition">
               <span>관리자 설정</span>
@@ -296,20 +298,20 @@
         const loose = [...doc.querySelectorAll("svg > text")].map(t => t.textContent.trim());
         if (steps.length === 0 || steps.some(s => s.length < 3)) throw new Error("unexpected svg");
         return `
-          <ol class="ingredient-mechanism-mobile">
+          <ol class="rounded-xl border border-[#EFEBE2] bg-[#FAF8F5]">
             ${steps.map(([num, en, ko]) => `
-              <li class="mech-step ingredient-mechanism-mobile-step">
-                <span class="ingredient-mechanism-mobile-number">${num}</span>
+              <li class="mech-step flex items-start gap-3 px-3.5 py-3">
+                <span class="text-sm font-extrabold text-[#4E6B52] w-6 shrink-0">${num}</span>
                 <div class="min-w-0">
-                  <div class="ingredient-mechanism-mobile-ko">${ko}</div>
-                  <div class="ingredient-mechanism-mobile-en">${en}</div>
+                  <div class="text-sm font-bold text-[#1E2420] leading-snug">${ko}</div>
+                  <div class="text-xs text-[#737D76] mt-0.5">${en}</div>
                 </div>
               </li>`).join('')}
           </ol>
           ${loose.length >= 2 ? `
-            <div class="ingredient-mechanism-summary">
-              <div class="ingredient-mechanism-summary-label">${loose[0].replace(/:$/, '')}</div>
-              <div class="ingredient-mechanism-summary-text">${loose[1]}</div>
+            <div class="mt-3 px-3.5 py-3 rounded-xl bg-[#EEF3EE]/60">
+              <div class="text-[11px] font-bold text-[#4E6B52] mb-0.5">${loose[0].replace(/:$/, '')}</div>
+              <div class="text-sm text-[#1E2420] font-medium leading-relaxed">${loose[1]}</div>
             </div>` : ''}
         `;
       } catch (e) {
@@ -368,6 +370,9 @@
                 <span class="min-w-0 flex-1">
                   <span class="block text-[12px] text-[#737D76]">${product.brand} · ${product.category}</span>
                   <span class="block text-[15px] font-bold text-[#1E2420] truncate">${product.name}</span>
+                  <span class="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-[#525B54]">
+                    <span><input type="checkbox" ${isClinicallyMarked(product.id) ? "checked" : ""} onchange="toggleClinicalMark('${product.id}', this.checked)" onclick="event.stopPropagation()" class="mr-1 accent-[#4E6B52]">Clinical / experimental evidence</span>
+                  </span>
                   <input value="${adminAttr(productLocationValue(product.id))}" onchange="setAdminProductLocation('${product.id}', this.value)" onclick="event.stopPropagation()" placeholder="진열 위치 입력 (예: 2층 선크림 1)"
                     class="mt-1 w-full max-w-xl bg-white border border-[#E8E4DB] rounded-md px-2 py-1 text-[12px] text-[#525B54] focus:outline-none focus:border-[#4E6B52]">
                 </span>
@@ -407,19 +412,15 @@
             <h2 class="overview-title">
               6대 피부 고민군 & ${total}대 핵심 성분 로드맵
             </h2>
-            <p class="overview-description">
-              고객의 피부 고민으로 카테고리를 먼저 고르고, 성분을 누르면 작용 원리와 추천 제품을 볼 수 있습니다.
-            </p>
           </div>
           <div class="overview-grid">
             ${appData.categories.map(cat => `
               <section class="overview-card">
                 <h3 class="overview-card-title">${cat.name}</h3>
                 <div class="overview-card-target">
-                  <span class="overview-card-target-label">핵심 타깃</span> · ${cat.target}
+                  <span class="overview-card-target-label">핵심</span> | ${cat.target}
                 </div>
                 <div class="overview-card-ingredients">
-                  <div class="overview-card-ingredients-label">포함 성분</div>
                   <div class="overview-ingredient-list">
                     ${cat.ingredients.map(ing => `
                       <button onclick="selectIngredient('${ing}')"
@@ -477,33 +478,6 @@
         `;
       });
 
-      // 7번 남성 스킨케어는 6대 카테고리 아래에 같은 목록 형식으로 표시합니다.
-      const menMeta = appData.ingredients["남성"];
-      const menQuery = filteredQuery.toLowerCase();
-      const menMatches = !filteredQuery || ["남성 스킨케어", "남성", ...(menMeta.concerns || [])]
-        .some(value => value.toLowerCase().includes(menQuery))
-        || (menMeta.products || []).some(product =>
-          `${product.name} ${product.brand}`.toLowerCase().includes(menQuery)
-        );
-      if (menMeta && menMatches) {
-        const isMenActive = (!isSpecial && !isSunscreenSpecial && activeKey === "남성");
-        html += `
-          <div class="rounded-xl border border-[#E8E4DB] bg-[#FAF8F5] overflow-hidden">
-            <div class="px-3 py-2 bg-[#EFEBE2] flex items-center justify-between text-xs font-bold text-[#1E2420]">
-              <span class="truncate">7. 남성 스킨케어</span>
-              <span class="text-[10px] font-mono text-[#525B54]">1</span>
-            </div>
-            <div class="py-1">
-              <button onclick="selectIngredient('남성')" id="nav-ing-남성"
-                class="w-full text-left px-3 py-1.5 text-xs text-[#525B54] hover:bg-[#F4F0E8] hover:text-[#1E2420] flex items-center justify-between transition ${isMenActive ? 'active-nav' : ''}">
-                <span class="font-medium">남성</span>
-                <span class="text-[10px] font-mono text-[#737D76]">${menMeta.total_prods}</span>
-              </button>
-            </div>
-          </div>
-        `;
-      }
-
       container.innerHTML = html;
     }
 
@@ -538,7 +512,7 @@
           </div>
           <div class="min-w-0 flex-grow">
             <div class="flex items-start justify-between gap-3">
-              <span class="text-[13px] text-[#737D76]">${p.brand}${isAdminRecommended(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#4E6B52]">★ 관리자 추천</span>' : ''}</span>
+            <span class="text-[13px] text-[#737D76]">${p.brand}${isAdminRecommended(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#4E6B52]">★ 관리자 추천</span>' : ''}${isClinicallyMarked(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#5D6370]">✓ Clinical evidence</span>' : ''}</span>
               ${productLocation(p)}
             </div>
             <div class="text-[16px] font-bold text-[#1E2420] leading-snug mt-0.5">${p.name}</div>
@@ -587,75 +561,84 @@
       document.getElementById('breadcrumbIng').textContent = ingName + " (" + data.en + ")";
 
       const H = (en, ko) => `
-        <div class="ingredient-section-heading">
-          <div class="ingredient-section-eyebrow">${en}</div>
-          <h3 class="ingredient-section-title">${ko}</h3>
+        <div class="mb-3">
+          <div class="text-[13px] font-bold tracking-wider uppercase text-[#4E6B52]">${en}</div>
+          <h3 class="text-[19px] font-extrabold text-[#1E2420] mt-0.5">${ko}</h3>
         </div>`;
       const labels = {
         routine: ["바르는 순서", "Routine"], match: ["함께 쓰면 좋은 것", "Best match"],
         caution: ["주의", "Caution"], target: ["추천 고객", "Who it's for"], talk: ["상담 한마디", "One-line pitch"]
       };
+      const matchReason = (value) => {
+        const text = String(value || "");
+        const reasons = [];
+        if (/글루타치온/.test(text)) reasons.push("Glutathione: antioxidant support + brighter tone");
+        if (/나이아신아마이드/.test(text)) reasons.push("Niacinamide: barrier support + tone care");
+        if (/판테놀|세라마이드/.test(text)) reasons.push("Panthenol/Ceramide: hydration + barrier support");
+        return reasons.join(" · ");
+      };
 
       const mechanism = easy ? `
-          <ol class="ingredient-mechanism-list">
+          <ol class="space-y-4">
             ${easy.steps.map(([ko, en], i) => `
-              <li class="ingredient-mechanism-step">
-                <span class="ingredient-mechanism-number">${String(i + 1).padStart(2, "0")}</span>
+              <li class="flex gap-3">
+                <span class="text-[17px] font-extrabold text-[#4E6B52] w-7 shrink-0">${String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <div class="ingredient-mechanism-ko">${ko}</div>
-                  <div class="ingredient-mechanism-en">${en}</div>
+                  <div class="text-[17px] font-bold text-[#1E2420] leading-snug">${ko}</div>
+                  <div class="text-[15px] text-[#737D76] mt-0.5">${en}</div>
                 </div>
               </li>`).join("")}
           </ol>
-          <div class="ingredient-effect">
-            <div class="ingredient-effect-label">효과 · Effect</div>
-            <div class="ingredient-effect-ko">${easy.effect[0]}</div>
-            <div class="ingredient-effect-en">${easy.effect[1]}</div>
+          <div class="mt-5 pt-4 border-t border-[#E8E4DB]">
+            <div class="text-[17px] font-extrabold text-[#4E6B52]">효과 · Effect</div>
+            <div class="text-[17px] font-bold text-[#1E2420] mt-1">${easy.effect[0]}</div>
+            <div class="text-[15px] text-[#737D76]">${easy.effect[1]}</div>
           </div>` : renderMechanismMobile(data.infographic.clean_svg);
 
       const counsel = easy ? `
-          <ul class="ingredient-counsel-list">
+          <ul class="space-y-4">
             ${Object.entries(easy.bullets).map(([k, [ko, en]]) => `
               <li>
-                <div class="ingredient-counsel-label">${labels[k][0]} · ${labels[k][1]}</div>
-                <div class="ingredient-counsel-ko">- ${ko}</div>
-                <div class="ingredient-counsel-en">- ${en}</div>
+                <div class="text-[17px] font-extrabold text-[#4E6B52] mb-0.5">${labels[k][0]} · ${labels[k][1]}</div>
+                <div class="text-[16px] text-[#1E2420] leading-relaxed">- ${ko}</div>
+                <div class="text-[15px] text-[#737D76] leading-relaxed">- ${en}</div>
+                ${k === "match" && matchReason(ko) ? `<div class="text-[13px] text-[#4E6B52] leading-relaxed mt-1">Why it works · ${matchReason(ko)}</div>` : ""}
               </li>`).join("")}
           </ul>` : "";
 
       document.getElementById("mainContainer").innerHTML = `
-        <article class="ingredient-page">
+        <article class="max-w-6xl mx-auto">
           <!-- Title -->
-          <header class="ingredient-header">
-            <div class="ingredient-category">${data.cat}</div>
-            <h2 class="ingredient-title">${ingName}</h2>
-            <div class="ingredient-subtitle">${data.en} · ${data.sub}</div>
-            <div class="ingredient-concerns">
-              <div class="ingredient-concerns-label">해결 피부 고민 · Skin concerns</div>
-              <div class="ingredient-concerns-list">
-                ${data.concerns.map(c => `<span class="ingredient-concern-tag">${c}</span>`).join("")}
-              </div>
+          <header class="ingredient-header-row pb-6 border-b border-[#E8E4DB]">
+            <div class="min-w-0">
+              <div class="text-[14px] font-semibold text-[#4E6B52]">${data.cat}</div>
+              <h2 class="text-[30px] md:text-[36px] font-extrabold text-[#1E2420] tracking-tight leading-tight mt-1">${ingName}</h2>
+              <div class="text-[16px] text-[#737D76] mt-1">${data.en} · ${data.sub}</div>
+            </div>
+            <div class="ingredient-concerns-list" aria-label="Skin concerns">
+              ${data.concerns.map(c => `<span class="ingredient-concern-tag">${c}</span>`).join("")}
             </div>
           </header>
 
-          <div class="ingredient-columns">
-            <div class="ingredient-guidance-column">
-              <section class="ingredient-section ingredient-section--guidance">
+          <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-12">
+            <div class="lg:col-span-5">
+              <section class="py-6 border-b border-[#E8E4DB]">
                 ${H(data.infographic.title_en, "어떻게 작용하나요? · " + data.infographic.title_ko)}
                 ${mechanism}
               </section>
-              <section class="ingredient-section ingredient-section--counsel">
+              <section class="py-6 border-b border-[#E8E4DB] lg:border-b-0">
                 ${H("Counseling Notes", "고객 상담 요약")}
                 ${counsel}
               </section>
             </div>
 
-            <section class="ingredient-section ingredient-products-column">
+            <section class="lg:col-span-7 py-6">
               ${H("Products in Notion DB · " + data.total_prods, "추천 제품 · 제형별 보기")}
-              <div id="textureFilterBar" class="ingredient-texture-filter">
+              <div id="textureFilterBar" aria-label="Product texture filters. Swipe left or right for more." class="flex items-end gap-5 overflow-x-auto mobile-scroll-x border-b border-[#E8E4DB]">
                 ${appData.all_textures.map(tex => `<button data-texture="${tex}" onclick="setTextureFilter('${tex}')">${tex}</button>`).join("")}
               </div>
-              <div id="productsGrid" class="ingredient-products-grid"></div>
+              <div class="texture-filter-hint">Swipe left / right for more</div>
+              <div id="productsGrid" class="divide-y divide-[#E8E4DB]"></div>
             </section>
           </div>
         </article>
@@ -678,18 +661,16 @@
       document.getElementById('breadcrumbIng').textContent = "무기자차 vs 유기자차 완벽 비교";
 
       const sg = appData.sunscreen_guide;
-      const main = document.getElementById("mainContainer");
-      const tableEnglish = [
-        { item: "How it blocks UV", phy: "Reflects UV rays like a mirror", chem: "Absorbs UV rays and changes them into heat" },
-        { item: "Key ingredients", phy: "Zinc oxide, titanium dioxide", chem: "Organic UV filters" },
-        { item: "When it starts working", phy: "Works right away", chem: "Apply 20–30 minutes before going outside" },
-        { item: "White cast", phy: "May leave a white cast", chem: "No white cast; goes on clear" },
-        { item: "Texture", phy: "Can feel dry or slightly thick", chem: "Usually smooth and moisturizing" },
-        { item: "Sensitive skin", phy: "Usually gentle and less irritating", chem: "May sting the eyes or sensitive skin" },
-        { item: "Cleansing", phy: "Needs thorough cleansing", chem: "Usually easy to wash off" },
-        { item: "Who may like it", phy: "Sensitive, red, or acne-prone skin", chem: "People who want a clear, light finish" }
+      const comparisonRows = [
+        { item: "추천 대상 · Best for", mineral: "Sensitive skin · Eye-sting concern · Post-treatment", chemical: "Makeup users · Clear finish · Lightweight feel", hybrid: "Balanced choice · Daily use · Less white cast" },
+        { item: "백탁 현상 · White cast", mineral: "Possible white cast · Tone-up look", chemical: "Clear finish · No white cast", hybrid: "Low to moderate white cast" },
+        { item: "발림성 · Texture", mineral: "Matte · Slightly thicker", chemical: "Smooth · Hydrating · Makeup-friendly", hybrid: "Balanced · Smooth and comfortable" },
+        { item: "차단 방식 · Mechanism", mineral: "Reflects UV · Mineral filters", chemical: "Absorbs UV → releases heat", hybrid: "Mineral + chemical filters" },
+        { item: "작용 발현 시간 · Timing", mineral: "Immediate protection", chemical: "Apply 15–20 min before sun", hybrid: "Follow product label" },
+        { item: "눈시림·피부자극 · Sensitivity", mineral: "Lower irritation risk · Usually gentler", chemical: "Possible eye sting or warmth", hybrid: "Formula-dependent · Patch test" },
+        { item: "세안 난이도 · Cleansing", mineral: "More thorough cleansing needed", chemical: "Usually easier to remove", hybrid: "Depends on formula and water resistance" }
       ];
-      const bilingual = (ko, en) => `${ko}<span class="sunscreen-table-english">${en}</span>`;
+      const main = document.getElementById("mainContainer");
 
       main.innerHTML = `
         <div class="max-w-5xl mx-auto space-y-6">
@@ -701,103 +682,85 @@
               ${sg.title}
             </h2>
             <p class="text-xs md:text-sm text-[#525B54] mt-1.5 leading-relaxed">
-              선크림은 햇빛이 피부에 닿지 않게 도와주는 제품이에요. 손님께는 아래처럼 쉽게 설명해 보세요.
+              고객에게 선크림을 추천할 때 가장 기본이 되는 무기자차(물리적 차단)와 유기자차(화학적 차단)의 원리, 장단점, 처방 기준을 한눈에 정리했습니다.
             </p>
           </div>
 
-          <!-- 0. RECOMMENDATION FIRST · 손님 피부와 메이크업 기준으로 먼저 선택 -->
+          <!-- 0. RECOMMENDATION FIRST · customer-facing keyword cards -->
           <section class="bg-[#EEF3EE] p-5 md:p-6 rounded-2xl border border-[#D5E0D5]">
             <div class="text-[11px] font-bold tracking-widest text-[#4E6B52] uppercase">Which sunscreen is right for you?</div>
-            <h3 class="text-xl md:text-2xl font-extrabold text-[#1E2420] mt-1">손님에게는 먼저 이렇게 추천하세요</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+            <h3 class="text-xl md:text-2xl font-extrabold text-[#1E2420] mt-1">Quick recommendation</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
               <div class="bg-white p-4 rounded-xl border border-[#D5E0D5]">
                 <div class="flex items-center justify-between gap-2">
                   <strong class="text-[16px] text-[#314634]">무기자차 · Mineral</strong>
                   <span class="text-[11px] font-bold text-[#4E6B52]">Sensitive skin</span>
                 </div>
-                <p class="text-[13px] text-[#3A423D] leading-relaxed mt-2">민감하거나 눈시림이 걱정되는 손님에게 먼저 권해요. 피부 위에서 햇빛을 튕겨내는 방식이에요.</p>
-                <p class="text-[12px] text-[#737D76] leading-relaxed mt-1"><strong>Makeup tip:</strong> 백탁이 생길 수 있어 화장 전에는 소량씩 잘 펴 발라 주세요.</p>
+                <p class="text-[12px] text-[#3A423D] leading-relaxed mt-2">Sensitive skin · Less eye sting · White cast possible</p>
               </div>
               <div class="bg-white p-4 rounded-xl border border-[#E8DDBF]">
                 <div class="flex items-center justify-between gap-2">
                   <strong class="text-[16px] text-[#8C6D23]">유기자차 · Chemical</strong>
                   <span class="text-[11px] font-bold text-[#8C6D23]">Makeup friendly</span>
                 </div>
-                <p class="text-[13px] text-[#3A423D] leading-relaxed mt-2">백탁 없이 가볍고 촉촉하게 바르고 싶은 손님에게 좋아요. 화장 전 선크림으로 선택하기 편해요.</p>
-                <p class="text-[12px] text-[#737D76] leading-relaxed mt-1"><strong>Makeup tip:</strong> 투명하고 얇게 발려 메이크업이 밀릴 부담이 비교적 적어요.</p>
+                <p class="text-[12px] text-[#3A423D] leading-relaxed mt-2">Makeup-friendly · Clear finish · Lightweight texture</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-[#D9DCE2]">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-[16px] text-[#5D6370]">혼합자차 · Hybrid</strong>
+                  <span class="text-[11px] font-bold text-[#5D6370]">Balanced</span>
+                </div>
+                <p class="text-[12px] text-[#3A423D] leading-relaxed mt-2">Less white cast · Comfortable daily use · Formula-dependent</p>
               </div>
             </div>
-            <p class="text-[12px] text-[#525B54] mt-3"><strong>한 줄 정리:</strong> 민감·눈시림 걱정은 무기자차, 화장 전 투명하고 가벼운 사용감은 유기자차. 둘 다 원하면 Hybrid · 혼합자차를 고려하세요.</p>
           </section>
 
           <!-- 1. EASY CONCEPTUAL EXPLANATION (양산 vs 스펀지) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Physical Concept -->
             <div class="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E8E4DB] shadow-sm space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#4E6B52] uppercase">무기자차 · MINERAL</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#EEF3EE] text-[#314634]">햇빛을 튕겨내요</span>
+                <span class="text-xs font-bold text-[#4E6B52] uppercase">PHYSICAL / MINERAL</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#EEF3EE] text-[#314634]">양산 & 거울</span>
               </div>
-              <h3 class="text-base font-extrabold text-[#1E2420]">무기자차 = 피부 위 작은 양산<br><span class="text-[13px] text-[#4E6B52]">Mineral sunscreen = a tiny umbrella</span></h3>
-              <p class="text-xs text-[#525B54] leading-relaxed">피부 위에 얇은 막을 만들어 햇빛을 밖으로 튕겨내요. “햇빛아, 여기서 멈춰!” 하고 막아주는 방식이에요.</p>
-              <p class="text-xs text-[#737D76] leading-relaxed">It creates a thin shield on your skin and bounces sunlight away. Think of it as a tiny umbrella.</p>
-              <p class="text-[11px] font-semibold text-[#4E6B52]">UV Protection · Reflects UV Rays · Mineral Filter</p>
-              <p class="text-[11px] text-[#737D76] leading-relaxed"><strong>Pros:</strong> Gentle, works right away<br><strong>Cons:</strong> May leave a white cast</p>
+              <h3 class="text-base font-extrabold text-[#1E2420]">${sg.concept.physical.name}</h3>
+              <p class="text-xs text-[#525B54] leading-relaxed">${sg.concept.physical.desc}</p>
             </div>
 
             <!-- Chemical Concept -->
             <div class="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E8E4DB] shadow-sm space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#C29B38] uppercase">유기자차 · CHEMICAL</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#FAF2E3] text-[#8C6D23]">햇빛을 받아 약하게 해요</span>
+                <span class="text-xs font-bold text-[#C29B38] uppercase">CHEMICAL</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#FAF2E3] text-[#8C6D23]">스펀지 & 소화기</span>
               </div>
-              <h3 class="text-base font-extrabold text-[#1E2420]">유기자차 = 햇빛을 받아주는 스펀지<br><span class="text-[13px] text-[#8C6D23]">Chemical sunscreen = a sunlight sponge</span></h3>
-              <p class="text-xs text-[#525B54] leading-relaxed">햇빛을 한 번 받아서 피부에 덜 해롭게 바꿔줘요. 투명하고 부드럽게 발리는 제품이 많아요.</p>
-              <p class="text-xs text-[#737D76] leading-relaxed">It absorbs sunlight and changes it into less harmful energy. Think of it as a soft sponge.</p>
-              <p class="text-[11px] font-semibold text-[#8C6D23]">UV Protection · Absorbs UV Rays · Chemical Filter</p>
-              <p class="text-[11px] text-[#737D76] leading-relaxed"><strong>Pros:</strong> Clear, lightweight<br><strong>Cons:</strong> May sting sensitive skin</p>
+              <h3 class="text-base font-extrabold text-[#1E2420]">${sg.concept.chemical.name}</h3>
+              <p class="text-xs text-[#525B54] leading-relaxed">${sg.concept.chemical.desc}</p>
             </div>
           </div>
 
-          <!-- 2. FULL COMPARISON TABLE -->
+          <!-- 2. ONE CUSTOMER-FACING COMPARISON TABLE -->
           <div class="bg-[#FFFFFF] rounded-2xl border border-[#E8E4DB] shadow-sm overflow-hidden">
             <div class="p-4 border-b border-[#E8E4DB] bg-[#F4F0E8] flex items-center justify-between">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-[#1E2420]">무기자차 vs 유기자차 항목별 비교표</h3>
-              <span class="text-[11px] text-[#737D76]">실전 카운슬링 기준</span>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#1E2420]">Mineral · Chemical · Hybrid</h3>
+              <span class="text-[11px] text-[#737D76]">Quick customer guide</span>
             </div>
-            <!-- Mobile: one card per comparison item -->
-            <div class="lg:hidden divide-y divide-[#E8E4DB]">
-              ${sg.table.map((row, i) => `
-                <div class="p-4 space-y-2">
-                  <div class="text-xs font-extrabold text-[#1E2420]">${bilingual(row.item, tableEnglish[i].item)}</div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <div class="p-2.5 rounded-lg bg-[#EEF3EE]/60">
-                      <div class="text-[10px] font-bold text-[#314634] mb-0.5">무기자차</div>
-                      <div class="text-xs text-[#3A423D]">${bilingual(row.phy, tableEnglish[i].phy)}</div>
-                    </div>
-                    <div class="p-2.5 rounded-lg bg-[#FAF2E3]/60">
-                      <div class="text-[10px] font-bold text-[#8C6D23] mb-0.5">유기자차</div>
-                      <div class="text-xs text-[#3A423D]">${bilingual(row.chem, tableEnglish[i].chem)}</div>
-                    </div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-            <div class="overflow-x-auto hidden lg:block">
-              <table class="w-full text-xs text-left border-collapse">
+            <div class="overflow-x-auto mobile-scroll-x">
+              <table class="w-full min-w-[760px] text-xs text-left border-collapse">
                 <thead>
                   <tr class="bg-[#FAF8F5] border-b border-[#E8E4DB] text-[#737D76]">
-                    <th class="p-3 font-bold w-1/4">비교 항목</th>
-                    <th class="p-3 font-bold w-3/8 text-[#314634] bg-[#EEF3EE]/40">무기자차 (물리적 차단)</th>
-                    <th class="p-3 font-bold w-3/8 text-[#8C6D23] bg-[#FAF2E3]/40">유기자차 (화학적 차단)</th>
+                    <th class="p-3 font-bold w-1/4">Key point</th>
+                    <th class="p-3 font-bold text-[#314634] bg-[#EEF3EE]/40">Mineral · 무기자차</th>
+                    <th class="p-3 font-bold text-[#8C6D23] bg-[#FAF2E3]/40">Chemical · 유기자차</th>
+                    <th class="p-3 font-bold text-[#5D6370] bg-[#F1F2F4]">Hybrid · 혼합자차</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#E8E4DB]">
-                  ${sg.table.map((row, i) => `
+                  ${comparisonRows.map(row => `
                     <tr class="hover:bg-[#FAF8F5]/80 transition">
-                      <td class="p-3 font-bold text-[#1E2420]">${bilingual(row.item, tableEnglish[i].item)}</td>
-                      <td class="p-3 text-[#3A423D] bg-[#EEF3EE]/10">${bilingual(row.phy, tableEnglish[i].phy)}</td>
-                      <td class="p-3 text-[#3A423D] bg-[#FAF2E3]/10">${bilingual(row.chem, tableEnglish[i].chem)}</td>
+                      <td class="p-3 font-bold text-[#1E2420]">${row.item}</td>
+                      <td class="p-3 text-[#3A423D] bg-[#EEF3EE]/10">${row.mineral}</td>
+                      <td class="p-3 text-[#3A423D] bg-[#FAF2E3]/10">${row.chemical}</td>
+                      <td class="p-3 text-[#3A423D] bg-[#F1F2F4]">${row.hybrid}</td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -806,7 +769,7 @@
           </div>
 
           <!-- 3. PROS & CONS SIDE BY SIDE -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="hidden grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- Physical Pros & Cons -->
             <div class="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E8E4DB] space-y-4">
               <h3 class="text-xs font-bold text-[#314634] uppercase tracking-wider border-b border-[#EFEBE2] pb-2">
@@ -1015,6 +978,15 @@
       filteredQuery = val.trim();
       renderSidebar();
     }
+    function openMobileSearch() {
+      if (isDesktop()) return document.getElementById("searchInput").focus();
+      const sb = document.getElementById("sidebar");
+      const ov = document.getElementById("mobileOverlay");
+      sb.classList.remove("-translate-x-full");
+      ov.classList.remove("hidden");
+      syncHamburger();
+      setTimeout(() => document.getElementById("searchInput").focus(), 0);
+    }
 
     function toggleMobileSidebar() {
       const sb = document.getElementById("sidebar");
@@ -1092,6 +1064,7 @@
     })();
 
     const ADMIN_LOCATION_KEY = "owm-admin-product-locations";
+    const ADMIN_CLINICAL_KEY = "owm-admin-product-clinical";
     const adminAttr = value => String(value || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     function getAdminLocations() {
       try { return JSON.parse(localStorage.getItem(ADMIN_LOCATION_KEY) || "{}"); } catch (e) { return {}; }
@@ -1105,6 +1078,17 @@
       if (value.trim()) locations[productId] = value.trim();
       else delete locations[productId];
       localStorage.setItem(ADMIN_LOCATION_KEY, JSON.stringify(locations));
+      showAdminRecommendations();
+    }
+    function getClinicalMarks() {
+      try { return JSON.parse(localStorage.getItem(ADMIN_CLINICAL_KEY) || "{}"); } catch (e) { return {}; }
+    }
+    function isClinicallyMarked(productId) { return Boolean(getClinicalMarks()[productId]); }
+    function toggleClinicalMark(productId, checked) {
+      const marks = getClinicalMarks();
+      if (checked) marks[productId] = true;
+      else delete marks[productId];
+      localStorage.setItem(ADMIN_CLINICAL_KEY, JSON.stringify(marks));
       showAdminRecommendations();
     }
 
