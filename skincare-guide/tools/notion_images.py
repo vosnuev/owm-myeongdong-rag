@@ -1,7 +1,6 @@
 """Find the first image block of each Notion product page (public site) and download it."""
-import json, sys, time, urllib.request, urllib.parse, io, os, ssl
+import json, sys, time, urllib.request, urllib.parse, os, ssl
 CTX = ssl.create_default_context(cafile='/etc/ssl/cert.pem')
-from PIL import Image
 
 SITE = "https://spotless-leotard-8ad.notion.site"
 
@@ -31,23 +30,23 @@ def first_image(page_id):
 def image_url(src, bid, space):
     if src.startswith("http") and "amazonaws" not in src and not src.startswith("attachment:"):
         return src
-    return f"{SITE}/image/{urllib.parse.quote(src, safe='')}?table=block&id={bid}&spaceId={space}&width=600&cache=v2"
+    return f"{SITE}/image/{urllib.parse.quote(src, safe='')}?table=block&id={bid}&spaceId={space}&cache=v2"
 
-def download(url, out, size=320):
+def download(url, out):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=60, context=CTX) as r:
         data = r.read()
-    im = Image.open(io.BytesIO(data)).convert("RGB")
-    im.thumbnail((size, size))
-    im.save(out, "WEBP", quality=82)
+    with open(out, "wb") as f:
+        f.write(data)
 
 if __name__ == "__main__":
-    ids = json.load(open(sys.argv[1])); outdir = sys.argv[2]; os.makedirs(outdir, exist_ok=True)
+    ids = json.load(open(sys.argv[1])); outdir = sys.argv[2]; force = "--force" in sys.argv[3:]
+    os.makedirs(outdir, exist_ok=True)
     result = {}
     for i, pid in enumerate(ids):
         out = os.path.join(outdir, pid + ".webp")
         try:
-            if not os.path.exists(out):
+            if force or not os.path.exists(out):
                 fi = first_image(pid)
                 if not fi:
                     result[pid] = None; print(i, pid, "NO IMAGE"); continue

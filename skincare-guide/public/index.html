@@ -461,7 +461,7 @@
     // Photo left with product type as plain text under it; store location where the type badge used to be.
     function productImg(p) {
       return p.image
-        ? `<img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover">`
+        ? `<img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-contain">`
         : `<div class="w-full h-full bg-[#F1EDE5]"></div>`;
     }
     function productLocation(p) {
