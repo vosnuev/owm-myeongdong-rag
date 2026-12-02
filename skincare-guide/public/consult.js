@@ -127,11 +127,13 @@
       ? rank(products.filter(p => covered(p).length > 0 && !NOT_SKINCARE.includes(p.category)), [])
           .sort((a, b) => covered(b).length - covered(a).length)
           .slice(0, 3)
-      : [];
+      : type
+        ? rank(products.filter(p => !NOT_SKINCARE.includes(p.category)), []).slice(0, 3)
+        : [];
 
-    const routine = concerns.length ? ROUTINE.map(r => {
+    const routine = (concerns.length || type) ? ROUTINE.map(r => {
       let pool = products.filter(p => p.category === r.step);
-      if (r.step !== "선케어") pool = pool.filter(p => covered(p).length > 0);
+      if (concerns.length && r.step !== "선케어") pool = pool.filter(p => covered(p).length > 0);
       const best = rank(pool, [])[0];
       return best ? { step: r.step, en: r.en, product: best } : null;
     }).filter(Boolean) : [];
@@ -203,6 +205,7 @@
       </div>
       <div class="mt-6 flex flex-wrap gap-2">
         ${btn("← Back 이전", "Consult.start()")}
+        ${state.skin ? btn("Skip concerns 고민 건너뛰기 →", "Consult.showGuide()") : ""}
         ${btn(`See my guide 가이드 보기${n ? ` (${n})` : ""} →`, "Consult.showGuide()", true, !n)}
       </div>`);
   }
@@ -220,7 +223,7 @@
   }
 
   function showGuide() {
-    if (!state.concerns.length) return showConcerns();
+    if (!state.concerns.length && !state.skin) return showConcerns();
     const g = buildGuide(appData, state.skin, state.concerns, { recommendedIds: getRecommendedProductIds() });
     const st = g.skinType ? SKIN_TYPES[g.skinType] : null;
     const chip = t => `<span class="px-3 py-1.5 rounded-full bg-white border border-[#D5E0D5] text-[14px] font-bold text-[#314634]">${t}</span>`;

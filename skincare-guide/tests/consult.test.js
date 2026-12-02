@@ -19,10 +19,17 @@ test("6 concerns, each mapped to one category", () => {
   CONCERNS.forEach(c => assert.ok(catIds.includes(c.cat), c.id));
 });
 
-test("no concern selected -> empty guide", () => {
-  const g = buildGuide(appData, "dry", []);
+test("no skin type or concern selected -> empty guide", () => {
+  const g = buildGuide(appData, null, []);
   assert.equal(g.sections.length, 0);
   assert.equal(g.topPicks.length, 0);
+});
+
+test("skin type can skip concerns and still get type-based recommendations", () => {
+  const g = buildGuide(appData, "dry", []);
+  assert.equal(g.sections.length, 0);
+  assert.ok(g.topPicks.length > 0);
+  assert.ok(g.routine.length > 0);
 });
 
 test("one section per selected concern, in selection order", () => {
