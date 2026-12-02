@@ -14,9 +14,15 @@
   <title>K-뷰티 핵심 성분별 효능 가이드 & 실전 추천 포털</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="preload" href="/fonts/Cafe24Simplehae.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    @font-face {
+      font-family: 'Cafe24 Simplehae';
+      src: url('/fonts/Cafe24Simplehae.woff2') format('woff2');
+      font-display: swap;
+    }
+    body, button, input {
+      font-family: 'Cafe24 Simplehae', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
       background-color: #FAF8F5;
       color: #1E2420;
     }
@@ -138,6 +144,10 @@
             가이드 & 프레임워크
           </div>
           <div class="space-y-0.5">
+            <button onclick="Consult.start()" id="nav-consult" class="w-full text-left px-3 py-2.5 rounded-lg bg-[#4E6B52] text-white hover:bg-[#314634] flex items-center gap-2 transition font-bold">
+              <span>🧴</span>
+              <span>손님 맞춤 상담 · Skin Consult</span>
+            </button>
             <button onclick="showOverview()" id="nav-overview" class="w-full text-left px-3 py-2 rounded-lg text-[#1E2420] hover:bg-[#FAF8F5] flex items-center gap-2 transition font-bold">
               <span class="w-2 h-2 rounded-full bg-[#4E6B52]"></span>
               <span>6대 카테고리 한눈에 보기</span>
@@ -931,5 +941,6 @@
     renderSidebar();
     showOverview();
   </script>
+  <script src="/consult.js"></script>
 </body>
 </html>

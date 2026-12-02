@@ -1,0 +1,274 @@
+// 손님 맞춤 상담 (Customer consultation guide)
+// Flow: skin type (or skip) -> pick concerns (multi) -> personalised guide report.
+// buildGuide() is pure and tested in tests/consult.test.js; the UI part runs only in the browser.
+(function (root) {
+  "use strict";
+
+  // 6 concerns = the site's 6 categories. `tags` are the product concern tags that count as a match.
+  const CONCERNS = [
+    { id: "dry", cat: "cat1", ko: "건조·장벽", en: "Dryness & Barrier", icon: "💧",
+      tags: ["속건조·보습", "장벽 강화", "유수분 밸런스"] },
+    { id: "calm", cat: "cat2", ko: "붉은기·진정", en: "Redness & Calming", icon: "🌿",
+      tags: ["민감·진정", "시술 후 회복", "흉터"] },
+    { id: "tone", cat: "cat3", ko: "미백·잡티", en: "Brightening & Spots", icon: "✨",
+      tags: ["미백·톤업", "기미·잡티", "색소침착"] },
+    { id: "wrinkle", cat: "cat4", ko: "주름·탄력", en: "Wrinkles & Firming", icon: "🌀",
+      tags: ["탄력·주름", "눈가 케어"] },
+    { id: "pore", cat: "cat5", ko: "모공·트러블", en: "Pores & Breakouts", icon: "🔍",
+      tags: ["모공·피지", "여드름·트러블"] },
+    { id: "sun", cat: "cat6", ko: "자외선 차단", en: "Sun Protection", icon: "☀️",
+      tags: ["자외선 차단"], onlyIngredients: ["무기자차"] },
+  ];
+
+  const HARSH = ["AHA·BHA·PHA", "레티놀·레티날", "비타민C", "히드로퀴논"];
+  const SKIN_TYPES = {
+    dry: { ko: "건성", en: "Dry", desc: ["세안 후 당기고 각질이 잘 생겨요", "Feels tight, flakes easily"],
+      boost: ["세라마이드", "스쿠알란", "히알루론산", "판테놀", "엑토인"], caution: [], sun: "무기자차" },
+    oily: { ko: "지성", en: "Oily", desc: ["번들거리고 모공이 잘 보여요", "Shiny, visible pores"],
+      boost: ["징크", "나이아신아마이드", "AHA·BHA·PHA", "마이크로바이옴·발효", "병풀·시카(TECA)"], caution: [], sun: "유기자차" },
+    combination: { ko: "복합성", en: "Combination", desc: ["T존은 번들, 볼은 건조해요", "Oily T-zone, dry cheeks"],
+      boost: ["나이아신아마이드", "히알루론산", "판테놀", "마이크로바이옴·발효"], caution: [], sun: null },
+    sensitive: { ko: "민감성", en: "Sensitive", desc: ["쉽게 붉어지고 따가워요", "Turns red and stings easily"],
+      boost: ["판테놀", "병풀·시카(TECA)", "세라마이드", "엑토인", "마이크로바이옴·발효", "아데노신", "나이아신아마이드"],
+      caution: HARSH, sun: "무기자차" },
+  };
+  const CAUTION_TEXT = ["민감 피부는 주 2~3회, 소량부터 시작하세요", "Sensitive skin: start small, 2–3 times a week"];
+
+  const ROUTINE = [
+    { step: "클렌저", en: "Cleanser" },
+    { step: "토너·미스트", en: "Toner" },
+    { step: "세럼·앰플", en: "Serum" },
+    { step: "크림·로션", en: "Cream" },
+    { step: "선케어", en: "Sunscreen (AM)" },
+  ];
+  const NOT_SKINCARE = ["이너뷰티", "의약품"];
+
+  const concernById = id => CONCERNS.find(c => c.id === id);
+  const hitsConcern = (p, c) => (p.concerns || []).some(t => c.tags.includes(t));
+
+  function buildGuide(appData, skinTypeId, concernIds) {
+    const type = SKIN_TYPES[skinTypeId] ? skinTypeId : null;
+    const st = type ? SKIN_TYPES[type] : { boost: [], caution: [], sun: null };
+    const concerns = [];
+    (concernIds || []).forEach(id => {
+      const c = concernById(id);
+      if (c && !concerns.includes(c)) concerns.push(c);
+    });
+
+    // All products, deduped by id (ingredient pages + sunscreen list)
+    const all = new Map();
+    Object.values(appData.ingredients).forEach(i => (i.products || []).forEach(p => all.has(p.id) || all.set(p.id, p)));
+    (appData.sun_products || []).forEach(p => all.has(p.id) || all.set(p.id, p));
+    const products = [...all.values()];
+
+    function productScore(p, focus) {
+      let s = 0;
+      concerns.forEach(c => { if (hitsConcern(p, c)) s += 3; });          // covers several picked concerns
+      const ings = p.ingredients || [];
+      focus.forEach(n => { if (ings.includes(n)) s += 2; });               // has this section's key ingredients
+      st.boost.forEach(n => { if (ings.includes(n)) s += 1; });            // fits the skin type
+      st.caution.forEach(n => { if (ings.includes(n)) s -= 3; });          // harsh for sensitive skin
+      if (st.sun && p.sun_type === st.sun) s += 2;
+      if (p.image) s += 0.5;
+      if (NOT_SKINCARE.includes(p.category)) s -= 4;
+      return s;
+    }
+    const rank = (list, focus) => list
+      .map((p, i) => ({ p, i, s: productScore(p, focus) }))
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .map(x => x.p);
+
+    const used = new Set();
+    const sections = concerns.map(c => {
+      const cat = appData.categories.find(k => k.id === c.cat);
+      const names = (cat ? cat.ingredients : []).filter(n => !c.onlyIngredients || c.onlyIngredients.includes(n));
+      const ingredients = names
+        .map((name, i) => ({ name, i, s: (st.boost.includes(name) ? 2 : 0) - (st.caution.includes(name) ? 3 : 0) }))
+        .sort((a, b) => b.s - a.s || a.i - b.i)
+        .slice(0, 3)
+        .map(({ name }) => {
+          const d = appData.ingredients[name] || {};
+          return { name, en: d.en || "", easy: d.easy || null,
+            caution: st.caution.includes(name) ? CAUTION_TEXT : null };
+        });
+      const focus = ingredients.map(i => i.name);
+      const ranked = rank(products.filter(p => hitsConcern(p, c)), focus);
+      const fresh = ranked.filter(p => !used.has(p.id));
+      const picks = (fresh.length >= 4 ? fresh : fresh.concat(ranked.filter(p => used.has(p.id)))).slice(0, 4);
+      picks.forEach(p => used.add(p.id));
+      return { concern: c, ingredients, products: picks };
+    });
+
+    const covered = p => concerns.filter(c => hitsConcern(p, c));
+    const topPicks = concerns.length
+      ? rank(products.filter(p => covered(p).length > 0 && !NOT_SKINCARE.includes(p.category)), [])
+          .sort((a, b) => covered(b).length - covered(a).length)
+          .slice(0, 3)
+      : [];
+
+    const routine = concerns.length ? ROUTINE.map(r => {
+      let pool = products.filter(p => p.category === r.step);
+      if (r.step !== "선케어") pool = pool.filter(p => covered(p).length > 0);
+      const best = rank(pool, [])[0];
+      return best ? { step: r.step, en: r.en, product: best } : null;
+    }).filter(Boolean) : [];
+
+    return { skinType: type, concerns, sections, topPicks, routine, coveredBy: covered };
+  }
+
+  const api = { buildGuide, CONCERNS, SKIN_TYPES, ROUTINE };
+  if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+  root.Consult = api;
+
+  // ------------------------------------------------------------------ UI (browser)
+  const state = { skin: null, concerns: [] };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const mount = html => {
+    isSpecial = true; isSunscreenSpecial = false; activeKey = "consult";
+    document.querySelectorAll("#sidebar button").forEach(b => b.classList.remove("active-nav"));
+    const nav = document.getElementById("nav-consult"); if (nav) nav.classList.add("active-nav");
+    document.getElementById("breadcrumbCat").textContent = "CUSTOMER GUIDE";
+    document.getElementById("breadcrumbIng").textContent = "손님 맞춤 상담";
+    document.getElementById("mainContainer").innerHTML = `<div class="max-w-5xl mx-auto">${html}</div>`;
+    afterRender();
+  };
+  const stepper = n => `
+    <div class="flex items-center gap-2 text-[13px] font-bold mb-6">
+      ${["Skin type 피부 타입", "Concerns 고민", "Your guide 가이드"].map((t, i) => `
+        <span class="${i + 1 === n ? "text-[#314634]" : "text-[#A3ADA5]"}">${i + 1}. ${t}</span>
+        ${i < 2 ? '<span class="text-[#D5CEBE]">—</span>' : ""}`).join("")}
+    </div>`;
+  const btn = (label, onclick, primary, disabled) => `
+    <button onclick="${onclick}" ${disabled ? "disabled" : ""}
+      class="px-5 py-3 rounded-xl text-[15px] font-bold transition ${primary
+        ? "bg-[#4E6B52] text-white hover:bg-[#314634] disabled:opacity-40 disabled:cursor-not-allowed"
+        : "bg-[#F4F0E8] border border-[#E8E4DB] text-[#4E6B52] hover:bg-[#EAE5DC]"}">${label}</button>`;
+
+  function showSkin() {
+    mount(`${stepper(1)}
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">What's your skin type?</h2>
+      <p class="text-[15px] text-[#525B54] mt-1">피부 타입을 골라 주세요 · 모르면 건너뛰어도 돼요</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+        ${Object.entries(SKIN_TYPES).map(([id, t]) => `
+          <button onclick="Consult.pickSkin('${id}')"
+            class="text-left p-5 rounded-2xl border-2 transition ${state.skin === id ? "border-[#4E6B52] bg-[#EEF3EE]" : "border-[#E8E4DB] bg-white hover:border-[#A3ADA5]"}">
+            <div class="text-xl font-extrabold">${t.en}</div>
+            <div class="text-[15px] font-bold text-[#4E6B52]">${t.ko}</div>
+            <div class="text-[13px] text-[#525B54] mt-2 leading-snug">${t.desc[1]}<br>${t.desc[0]}</div>
+          </button>`).join("")}
+      </div>
+      <div class="mt-6">${btn("Skip 건너뛰기 →", "Consult.pickSkin(null)")}</div>`);
+  }
+
+  function showConcerns() {
+    const n = state.concerns.length;
+    mount(`${stepper(2)}
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">What would you like to improve?</h2>
+      <p class="text-[15px] text-[#525B54] mt-1">고민을 모두 골라 주세요 (여러 개 선택 가능)</p>
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-6">
+        ${CONCERNS.map(c => {
+          const on = state.concerns.includes(c.id);
+          return `
+          <button onclick="Consult.toggle('${c.id}')" aria-pressed="${on}"
+            class="relative text-left p-5 rounded-2xl border-2 transition ${on ? "border-[#4E6B52] bg-[#EEF3EE]" : "border-[#E8E4DB] bg-white hover:border-[#A3ADA5]"}">
+            <span class="absolute top-4 right-4 w-6 h-6 rounded-full border-2 flex items-center justify-center text-[13px] font-bold ${on ? "bg-[#4E6B52] border-[#4E6B52] text-white" : "border-[#D5CEBE] text-transparent"}">✓</span>
+            <div class="text-2xl">${c.icon}</div>
+            <div class="text-lg font-extrabold mt-1">${c.en}</div>
+            <div class="text-[15px] font-bold text-[#4E6B52]">${c.ko}</div>
+          </button>`;
+        }).join("")}
+      </div>
+      <div class="mt-6 flex flex-wrap gap-2">
+        ${btn("← Back 이전", "Consult.start()")}
+        ${btn(`See my guide 가이드 보기${n ? ` (${n})` : ""} →`, "Consult.showGuide()", true, !n)}
+      </div>`);
+  }
+
+  function ingredientCard(i) {
+    const e = i.easy;
+    return `
+      <button onclick="selectIngredient('${esc(i.name)}')" class="text-left p-4 rounded-xl bg-white border border-[#E8E4DB] hover:border-[#4E6B52] transition">
+        <div class="text-[16px] font-extrabold">${esc(i.name)}</div>
+        <div class="text-[12.5px] text-[#737D76]">${esc(i.en)}</div>
+        ${e && e.effect ? `<div class="text-[14px] font-bold text-[#314634] mt-2">${esc(e.effect[0])}</div>
+          <div class="text-[13px] text-[#525B54]">${esc(e.effect[1])}</div>` : ""}
+        ${i.caution ? `<div class="mt-2 text-[12.5px] font-bold text-[#9A3434]">⚠ ${esc(i.caution[1])}<br>${esc(i.caution[0])}</div>` : ""}
+      </button>`;
+  }
+
+  function showGuide() {
+    if (!state.concerns.length) return showConcerns();
+    const g = buildGuide(appData, state.skin, state.concerns);
+    const st = g.skinType ? SKIN_TYPES[g.skinType] : null;
+    const chip = t => `<span class="px-3 py-1.5 rounded-full bg-white border border-[#D5E0D5] text-[14px] font-bold text-[#314634]">${t}</span>`;
+    const today = new Date().toLocaleDateString("ko-KR");
+    mount(`${stepper(3)}
+      <div class="rounded-2xl bg-[#EEF3EE] border border-[#D5E0D5] p-6 md:p-8">
+        <div class="text-[13px] font-bold tracking-widest uppercase text-[#4E6B52]">Your personal skincare guide · ${today}</div>
+        <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight mt-1">맞춤 스킨케어 가이드</h2>
+        <div class="flex flex-wrap gap-2 mt-4">
+          ${chip(st ? `${st.en} · ${st.ko}` : "Skin type skipped · 타입 미선택")}
+          ${g.concerns.map(c => chip(`${c.icon} ${c.en} · ${c.ko}`)).join("")}
+        </div>
+      </div>
+
+      ${g.topPicks.length ? `
+      <section class="mt-10">
+        <div class="text-[13px] font-bold tracking-wider uppercase text-[#4E6B52]">Best match for you</div>
+        <h3 class="text-xl font-extrabold">가장 잘 맞는 제품</h3>
+        <div class="divide-y divide-[#EFEBE2]">
+          ${g.topPicks.map(p => `
+            <div>${productRow(p)}
+              <div class="-mt-2 pb-3 pl-28 flex flex-wrap gap-1.5">
+                ${g.coveredBy(p).map(c => `<span class="text-[12.5px] px-2 py-0.5 rounded bg-[#EEF3EE] text-[#314634] font-bold">${c.icon} ${c.en}</span>`).join("")}
+              </div>
+            </div>`).join("")}
+        </div>
+      </section>` : ""}
+
+      ${g.sections.map((s, n) => `
+      <section class="mt-12 pt-8 border-t-2 border-[#E8E4DB]">
+        <div class="text-[13px] font-bold tracking-wider uppercase text-[#4E6B52]">${String(n + 1).padStart(2, "0")} · ${s.concern.en}</div>
+        <h3 class="text-xl md:text-2xl font-extrabold">${s.concern.icon} ${s.concern.ko}</h3>
+        <div class="mt-4 text-[14px] font-bold text-[#525B54]">Key ingredients 핵심 성분</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">${s.ingredients.map(ingredientCard).join("")}</div>
+        <div class="mt-6 text-[14px] font-bold text-[#525B54]">Recommended products 추천 제품</div>
+        <div class="divide-y divide-[#EFEBE2]">${s.products.map(productRow).join("") || '<p class="py-6 text-[#737D76]">추천 제품 없음</p>'}</div>
+      </section>`).join("")}
+
+      ${g.routine.length ? `
+      <section class="mt-12 pt-8 border-t-2 border-[#E8E4DB]">
+        <div class="text-[13px] font-bold tracking-wider uppercase text-[#4E6B52]">Your daily routine</div>
+        <h3 class="text-xl md:text-2xl font-extrabold">바르는 순서</h3>
+        <ol class="mt-4 space-y-3">
+          ${g.routine.map((r, i) => `
+            <li class="flex items-center gap-4 p-3 rounded-xl bg-white border border-[#E8E4DB]">
+              <span class="w-9 h-9 shrink-0 rounded-full bg-[#4E6B52] text-white font-extrabold flex items-center justify-center">${i + 1}</span>
+              <span class="w-14 h-14 shrink-0 rounded-md overflow-hidden bg-[#F1EDE5]">${productImg(r.product)}</span>
+              <span class="min-w-0">
+                <span class="block text-[13px] font-bold text-[#4E6B52]">${r.en} · ${r.step}</span>
+                <span class="block text-[15px] font-bold truncate">${esc(r.product.name)}</span>
+              </span>
+            </li>`).join("")}
+        </ol>
+      </section>` : ""}
+
+      <div class="mt-10 mb-4 flex flex-wrap gap-2">
+        ${btn("← 고민 수정 Edit", "Consult.editConcerns()")}
+        ${btn("↺ 새 손님 New customer", "Consult.reset()", true)}
+      </div>`);
+  }
+
+  Object.assign(api, {
+    start: showSkin,
+    pickSkin(id) { state.skin = id; showConcerns(); },
+    toggle(id) {
+      const i = state.concerns.indexOf(id);
+      i < 0 ? state.concerns.push(id) : state.concerns.splice(i, 1);
+      showConcerns();
+    },
+    showGuide,
+    editConcerns: showConcerns,
+    reset() { state.skin = null; state.concerns = []; showSkin(); },
+  });
+})(typeof window !== "undefined" ? window : globalThis);
