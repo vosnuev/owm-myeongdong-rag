@@ -239,29 +239,29 @@
 
       const total = appData.categories.reduce((n, c) => n + c.ingredients.length, 0);
       document.getElementById("mainContainer").innerHTML = `
-        <div class="max-w-6xl mx-auto space-y-5">
-          <div class="pb-1">
-            <span class="text-[10px] font-bold tracking-widest text-[#4E6B52] uppercase">Framework Overview</span>
-            <h2 class="text-2xl md:text-3xl font-extrabold text-[#1E2420] tracking-tight mt-1">
+        <div class="overview-page">
+          <div class="overview-heading">
+            <span class="overview-eyebrow">Framework Overview</span>
+            <h2 class="overview-title">
               6대 피부 고민군 & ${total}대 핵심 성분 로드맵
             </h2>
-            <p class="text-xs md:text-sm text-[#525B54] mt-1.5 leading-relaxed">
+            <p class="overview-description">
               고객의 피부 고민으로 카테고리를 먼저 고르고, 성분을 누르면 작용 원리와 추천 제품을 볼 수 있습니다.
             </p>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="overview-grid">
             ${appData.categories.map(cat => `
-              <section class="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E8E4DB] shadow-sm flex flex-col gap-3">
-                <h3 class="text-base font-extrabold text-[#1E2420]">${cat.name}</h3>
-                <div class="text-xs text-[#525B54] leading-relaxed">
-                  <span class="font-bold text-[#4E6B52]">핵심 타깃</span> · ${cat.target}
+              <section class="overview-card">
+                <h3 class="overview-card-title">${cat.name}</h3>
+                <div class="overview-card-target">
+                  <span class="overview-card-target-label">핵심 타깃</span> · ${cat.target}
                 </div>
-                <div class="pt-3 border-t border-[#EFEBE2]">
-                  <div class="text-[10px] font-bold text-[#737D76] uppercase tracking-wider mb-2">포함 성분</div>
-                  <div class="flex flex-wrap gap-1.5">
+                <div class="overview-card-ingredients">
+                  <div class="overview-card-ingredients-label">포함 성분</div>
+                  <div class="overview-ingredient-list">
                     ${cat.ingredients.map(ing => `
                       <button onclick="selectIngredient('${ing}')"
-                        class="text-xs font-medium px-3 py-1.5 rounded-full bg-[#FAF8F5] border border-[#E8E4DB] text-[#1E2420] hover:border-[#4E6B52] hover:text-[#314634] transition">
+                        class="overview-ingredient-button">
                         ${ing}
                       </button>`).join('')}
                   </div>
