@@ -75,6 +75,14 @@
       .mobile-scroll-x::-webkit-scrollbar { display: none; }
     }
     .ham .i-close { display: none; }
+    /* Desktop readability: one step larger than Tailwind defaults */
+    @media (min-width: 1024px) {
+      html body .text-xs { font-size: 13.5px; line-height: 1.65; }
+      html body .text-\[11px\] { font-size: 12.5px; }
+      html body .text-\[10px\] { font-size: 11.5px; }
+      html body .text-\[9px\] { font-size: 11px; }
+      html body .text-sm { font-size: 15px; }
+    }
     @media (min-width: 1024px) {
       body.sidebar-collapsed #sidebar { display: none !important; }
     }
@@ -139,7 +147,7 @@
                 <span class="w-2 h-2 rounded-full bg-[#C29B38]"></span>
                 <span class="font-bold text-[#1E2420]">무기자차 vs 유기자차 완벽 비교</span>
               </span>
-              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#FAF2E3] text-[#8C6D23]">추천</span>
+              <span class="shrink-0 whitespace-nowrap text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#FAF2E3] text-[#8C6D23]">추천</span>
             </button>
             <button onclick="showSpecial('qa_sheet')" id="nav-qa_sheet" class="w-full text-left px-3 py-1.5 rounded-lg text-[#525B54] hover:bg-[#FAF8F5] hover:text-[#1E2420] flex items-center gap-2 transition">
               <span>•</span> <span>고민별 즉문즉답 치트시트</span>
@@ -432,7 +440,7 @@
                 <span class="text-[11px] font-bold text-[#737D76] truncate">${p.brand}</span>
                 ${getCategoryBadge(p.category)}
               </div>
-              <h4 class="text-xs md:text-sm font-bold text-[#1E2420] line-clamp-1 leading-snug mb-1">
+              <h4 class="text-xs md:text-sm font-bold text-[#1E2420] line-clamp-2 leading-snug mb-1">
                 ${p.name}
               </h4>
             </div>
@@ -507,12 +515,8 @@
                   <span class="text-xs font-bold text-[#1E2420]">${data.infographic.title_ko}</span>
                 </div>
 
-                <!-- Clean Editorial Line Diagram (desktop) -->
-                <div class="overflow-hidden hidden lg:block">
-                  ${data.infographic.clean_svg}
-                </div>
-                <!-- Same diagram as a readable vertical list (mobile) -->
-                <div class="lg:hidden">
+                <!-- Mechanism as a readable vertical list (all screen sizes; the old SVG clipped and shrank text) -->
+                <div>
                   ${renderMechanismMobile(data.infographic.clean_svg)}
                 </div>
               </div>
@@ -556,7 +560,7 @@
               </div>
 
               <!-- Products Cards Container (Horizontal Cards, Left Pure Photo, Right Description) -->
-              <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2 gap-3.5">
                 <!-- Injected via renderProductsGrid -->
               </div>
 
@@ -761,7 +765,7 @@
                         <span class="text-[11px] font-bold text-[#737D76] truncate">${p.brand}</span>
                         ${getCategoryBadge(p.category)}
                       </div>
-                      <h4 class="text-xs md:text-sm font-bold text-[#1E2420] line-clamp-1 leading-snug mb-1">${p.name}</h4>
+                      <h4 class="text-xs md:text-sm font-bold text-[#1E2420] line-clamp-2 leading-snug mb-1">${p.name}</h4>
                     </div>
                     <div class="bg-[#FAF8F5] p-2 rounded border border-[#EFEBE2]"><p class="text-[11px] text-[#525B54] leading-relaxed line-clamp-2">${p.feature}</p></div>
                   </div>
