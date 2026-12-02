@@ -589,7 +589,6 @@
       const data = appData.ingredients[ingName];
       if (!data) return;
       const easy = data.easy;
-      const visibleConcerns = (data.concerns || []).filter(concern => !["미백·톤업", "탄력·주름", "속건조·보습"].includes(concern));
 
       document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active-nav'));
       const activeBtn = document.getElementById('nav-ing-' + ingName);
@@ -636,9 +635,6 @@
           <div class="space-y-3">
             <div class="text-[16px] text-[#1E2420] leading-relaxed">${easy.bullets.target[0]}</div>
             <div class="text-[14px] text-[#737D76] leading-relaxed">${easy.bullets.target[1]}</div>
-            <div class="flex flex-wrap gap-1.5">
-              ${visibleConcerns.map(concern => `<span class="text-[14px] px-2.5 py-1 text-[#314634] border-b border-[#D5E0D5]">${concern}</span>`).join("")}
-            </div>
           </div>` : "";
 
       const effectSection = easy ? `
@@ -666,9 +662,6 @@
               <div class="text-[14px] font-semibold text-[#4E6B52]">${data.cat}</div>
               <h2 class="text-[30px] md:text-[36px] font-extrabold text-[#1E2420] tracking-tight leading-tight mt-1">${ingName}</h2>
               <div class="text-[16px] text-[#737D76] mt-1">${data.en} · ${data.sub}</div>
-            </div>
-            <div class="ingredient-concerns-list" aria-label="Skin concerns">
-              ${visibleConcerns.map(c => `<span class="ingredient-concern-tag">${c}</span>`).join("")}
             </div>
           </header>
 

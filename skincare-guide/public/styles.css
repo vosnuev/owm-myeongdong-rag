@@ -73,11 +73,20 @@ input {
 .app-shell {
   height: 100vh;
   height: 100dvh;
+  min-height: 0;
 }
 
 /* Keep the nested content pane scrollable inside the fixed app shell. */
+.app-shell > .flex-grow,
+.app-shell main {
+  min-height: 0;
+}
+
 #mainContainer {
   min-height: 0;
+  height: 0;
+  flex: 1 1 0%;
+  overflow-y: scroll;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
 }
