@@ -533,16 +533,18 @@
     function productRow(p) {
       return `
         <div class="product-row py-4 flex items-start gap-4" data-id="${p.id}" onclick="openProductEditor && openProductEditor('${p.id}')">
-          <div class="w-24 shrink-0">
-            <div class="w-24 h-24 rounded-md overflow-hidden bg-[#F1EDE5]">${productImg(p)}</div>
-            <div class="mt-1.5 text-[13px] font-semibold leading-snug" style="color:${categoryColor(p.category)}">${p.category}${p.sun_type ? `<br>${p.sun_type === "혼합자차" ? "Hybrid · 혼합자차" : p.sun_type}` : ""}</div>
+          <div class="w-28 shrink-0 text-center">
+            <div class="w-28 h-28 rounded-md overflow-hidden bg-[#F1EDE5]">${productImg(p)}</div>
+            <div class="mt-2 text-[15px] font-semibold leading-snug" style="color:${categoryColor(p.category)}">${p.category}${p.sun_type ? `<br>${p.sun_type === "혼합자차" ? "Hybrid · 혼합자차" : p.sun_type}` : ""}</div>
           </div>
           <div class="min-w-0 flex-grow">
-            <div class="flex items-start justify-between gap-3">
-            <span class="text-[13px] text-[#737D76]">${p.brand}${isAdminRecommended(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#4E6B52]">★ 관리자 추천</span>' : ''}${isClinicallyMarked(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#5D6370]">✓ Clinical evidence</span>' : ''}</span>
+            <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+              <div class="min-w-0">
+                <span class="block text-[13px] text-[#737D76]">${p.brand}${isAdminRecommended(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#4E6B52]">★ 관리자 추천</span>' : ''}${isClinicallyMarked(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#5D6370]">✓ Clinical evidence</span>' : ''}</span>
+                <div class="text-[16px] font-bold text-[#1E2420] leading-snug mt-0.5">${p.name}</div>
+              </div>
               ${productLocation(p)}
             </div>
-            <div class="text-[16px] font-bold text-[#1E2420] leading-snug mt-0.5">${p.name}</div>
             <p class="text-[15px] text-[#525B54] leading-relaxed mt-1">${p.feature}</p>
           </div>
         </div>`;
@@ -594,15 +596,20 @@
         </div>`;
       const labels = {
         routine: ["바르는 순서", "Routine"], match: ["함께 쓰면 좋은 것", "Best match"],
-        caution: ["주의", "Caution"], target: ["추천 고객", "Who it's for"], talk: ["상담 한마디", "One-line pitch"]
+        caution: ["주의", "Caution"], target: ["추천 고객", "Who it's for"]
       };
       const matchReason = (value) => {
         const text = String(value || "");
         const reasons = [];
         if (/글루타치온/.test(text)) reasons.push("Glutathione: antioxidant support + brighter tone");
         if (/나이아신아마이드/.test(text)) reasons.push("Niacinamide: barrier support + tone care");
-        if (/판테놀|세라마이드/.test(text)) reasons.push("Panthenol/Ceramide: hydration + barrier support");
-        return reasons.join(" · ");
+        if (/판테놀/.test(text)) reasons.push("Panthenol: soothing + moisture support");
+        if (/세라마이드/.test(text)) reasons.push("Ceramide: barrier protection + moisture lock");
+        if (/히알루론산/.test(text)) reasons.push("Hyaluronic Acid: hydration support");
+        if (/비타민C/.test(text)) reasons.push("Vitamin C: antioxidant + brightening support");
+        if (/펩타이드/.test(text)) reasons.push("Peptide: firming support");
+        if (/아데노신/.test(text)) reasons.push("Adenosine: wrinkle-care support");
+        return reasons.length ? reasons.join(" · ") : "Complementary roles: support the main ingredient and balance the routine";
       };
 
       const mechanism = easy ? `
@@ -615,16 +622,26 @@
                   <div class="text-[15px] text-[#737D76] mt-0.5">${en}</div>
                 </div>
               </li>`).join("")}
-          </ol>
-          <div class="mt-5 pt-4 border-t border-[#E8E4DB]">
-            <div class="text-[17px] font-extrabold text-[#4E6B52]">효과 · Effect</div>
-            <div class="text-[17px] font-bold text-[#1E2420] mt-1">${easy.effect[0]}</div>
-            <div class="text-[15px] text-[#737D76]">${easy.effect[1]}</div>
-          </div>` : renderMechanismMobile(data.infographic.clean_svg);
+          </ol>` : renderMechanismMobile(data.infographic.clean_svg);
+
+      const targetSection = easy ? `
+          <div class="space-y-3">
+            <div class="text-[16px] text-[#1E2420] leading-relaxed">${easy.bullets.target[0]}</div>
+            <div class="text-[14px] text-[#737D76] leading-relaxed">${easy.bullets.target[1]}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${data.concerns.map(concern => `<span class="text-[14px] px-2.5 py-1 text-[#314634] border-b border-[#D5E0D5]">${concern}</span>`).join("")}
+            </div>
+          </div>` : "";
+
+      const effectSection = easy ? `
+          <div>
+            <div class="text-[17px] font-bold text-[#1E2420]">${easy.effect[0]}</div>
+            <div class="text-[15px] text-[#737D76] mt-0.5">${easy.effect[1]}</div>
+          </div>` : "";
 
       const counsel = easy ? `
           <ul class="space-y-4">
-            ${Object.entries(easy.bullets).map(([k, [ko, en]]) => `
+            ${Object.entries(easy.bullets).filter(([k]) => !["target", "talk"].includes(k)).map(([k, [ko, en]]) => `
               <li>
                 <div class="text-[17px] font-extrabold text-[#4E6B52] mb-0.5">${labels[k][0]} · ${labels[k][1]}</div>
                 <div class="text-[16px] text-[#1E2420] leading-relaxed">- ${ko}</div>
@@ -650,7 +667,15 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-5">
               <section class="py-6 border-b border-[#E8E4DB]">
-                ${H(data.infographic.title_en, "어떻게 작용하나요? · " + data.infographic.title_ko)}
+                ${H("Recommended for", "추천 고객")}
+                ${targetSection}
+              </section>
+              <section class="py-6 border-b border-[#E8E4DB]">
+                ${H("Effect", "효과")}
+                ${effectSection}
+              </section>
+              <section class="py-6 border-b border-[#E8E4DB]">
+                ${H(data.infographic.title_en, "작용 원리")}
                 ${mechanism}
               </section>
               <section class="py-6 border-b border-[#E8E4DB] lg:border-b-0">
