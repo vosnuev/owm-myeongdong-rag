@@ -124,7 +124,7 @@
     });
 
     const covered = p => concerns.filter(c => hitsConcern(p, c));
-    const topPickPool = p => !NOT_SKINCARE.includes(p.category) && (!concerns.length || covered(p).length > 0);
+    const topPickPool = p => p.category !== "이너뷰티" && (!concerns.length || covered(p).length > 0);
     const topPicks = (concerns.length || type)
       ? TOP_PICK_CATEGORIES.map(category => rank(products.filter(p => p.category === category && topPickPool(p)), [])[0]).filter(Boolean)
       : [];
