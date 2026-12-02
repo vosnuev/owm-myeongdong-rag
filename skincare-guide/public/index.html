@@ -276,20 +276,20 @@
         const loose = [...doc.querySelectorAll("svg > text")].map(t => t.textContent.trim());
         if (steps.length === 0 || steps.some(s => s.length < 3)) throw new Error("unexpected svg");
         return `
-          <ol class="rounded-xl border border-[#EFEBE2] bg-[#FAF8F5]">
+          <ol class="ingredient-mechanism-mobile">
             ${steps.map(([num, en, ko]) => `
-              <li class="mech-step flex items-start gap-3 px-3.5 py-3">
-                <span class="text-sm font-extrabold text-[#4E6B52] w-6 shrink-0">${num}</span>
+              <li class="mech-step ingredient-mechanism-mobile-step">
+                <span class="ingredient-mechanism-mobile-number">${num}</span>
                 <div class="min-w-0">
-                  <div class="text-sm font-bold text-[#1E2420] leading-snug">${ko}</div>
-                  <div class="text-xs text-[#737D76] mt-0.5">${en}</div>
+                  <div class="ingredient-mechanism-mobile-ko">${ko}</div>
+                  <div class="ingredient-mechanism-mobile-en">${en}</div>
                 </div>
               </li>`).join('')}
           </ol>
           ${loose.length >= 2 ? `
-            <div class="mt-3 px-3.5 py-3 rounded-xl bg-[#EEF3EE]/60">
-              <div class="text-[11px] font-bold text-[#4E6B52] mb-0.5">${loose[0].replace(/:$/, '')}</div>
-              <div class="text-sm text-[#1E2420] font-medium leading-relaxed">${loose[1]}</div>
+            <div class="ingredient-mechanism-summary">
+              <div class="ingredient-mechanism-summary-label">${loose[0].replace(/:$/, '')}</div>
+              <div class="ingredient-mechanism-summary-text">${loose[1]}</div>
             </div>` : ''}
         `;
       } catch (e) {
@@ -538,9 +538,9 @@
       document.getElementById('breadcrumbIng').textContent = ingName + " (" + data.en + ")";
 
       const H = (en, ko) => `
-        <div class="mb-3">
-          <div class="text-[13px] font-bold tracking-wider uppercase text-[#4E6B52]">${en}</div>
-          <h3 class="text-[19px] font-extrabold text-[#1E2420] mt-0.5">${ko}</h3>
+        <div class="ingredient-section-heading">
+          <div class="ingredient-section-eyebrow">${en}</div>
+          <h3 class="ingredient-section-title">${ko}</h3>
         </div>`;
       const labels = {
         routine: ["바르는 순서", "Routine"], match: ["함께 쓰면 좋은 것", "Best match"],
@@ -548,65 +548,65 @@
       };
 
       const mechanism = easy ? `
-          <ol class="space-y-4">
+          <ol class="ingredient-mechanism-list">
             ${easy.steps.map(([ko, en], i) => `
-              <li class="flex gap-3">
-                <span class="text-[17px] font-extrabold text-[#4E6B52] w-7 shrink-0">${String(i + 1).padStart(2, "0")}</span>
+              <li class="ingredient-mechanism-step">
+                <span class="ingredient-mechanism-number">${String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <div class="text-[17px] font-bold text-[#1E2420] leading-snug">${ko}</div>
-                  <div class="text-[15px] text-[#737D76] mt-0.5">${en}</div>
+                  <div class="ingredient-mechanism-ko">${ko}</div>
+                  <div class="ingredient-mechanism-en">${en}</div>
                 </div>
               </li>`).join("")}
           </ol>
-          <div class="mt-5 pt-4 border-t border-[#E8E4DB]">
-            <div class="text-[17px] font-extrabold text-[#4E6B52]">효과 · Effect</div>
-            <div class="text-[17px] font-bold text-[#1E2420] mt-1">${easy.effect[0]}</div>
-            <div class="text-[15px] text-[#737D76]">${easy.effect[1]}</div>
+          <div class="ingredient-effect">
+            <div class="ingredient-effect-label">효과 · Effect</div>
+            <div class="ingredient-effect-ko">${easy.effect[0]}</div>
+            <div class="ingredient-effect-en">${easy.effect[1]}</div>
           </div>` : renderMechanismMobile(data.infographic.clean_svg);
 
       const counsel = easy ? `
-          <ul class="space-y-4">
+          <ul class="ingredient-counsel-list">
             ${Object.entries(easy.bullets).map(([k, [ko, en]]) => `
               <li>
-                <div class="text-[17px] font-extrabold text-[#4E6B52] mb-0.5">${labels[k][0]} · ${labels[k][1]}</div>
-                <div class="text-[16px] text-[#1E2420] leading-relaxed">- ${ko}</div>
-                <div class="text-[15px] text-[#737D76] leading-relaxed">- ${en}</div>
+                <div class="ingredient-counsel-label">${labels[k][0]} · ${labels[k][1]}</div>
+                <div class="ingredient-counsel-ko">- ${ko}</div>
+                <div class="ingredient-counsel-en">- ${en}</div>
               </li>`).join("")}
           </ul>` : "";
 
       document.getElementById("mainContainer").innerHTML = `
-        <article class="max-w-6xl mx-auto">
+        <article class="ingredient-page">
           <!-- Title -->
-          <header class="pb-6 border-b border-[#E8E4DB]">
-            <div class="text-[14px] font-semibold text-[#4E6B52]">${data.cat}</div>
-            <h2 class="text-[30px] md:text-[36px] font-extrabold text-[#1E2420] tracking-tight leading-tight mt-1">${ingName}</h2>
-            <div class="text-[16px] text-[#737D76] mt-1">${data.en} · ${data.sub}</div>
-            <div class="mt-4">
-              <div class="text-[13px] font-bold text-[#737D76] mb-1.5">해결 피부 고민 · Skin concerns</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${data.concerns.map(c => `<span class="text-[14px] px-3 py-1 rounded-md bg-[#FFFFFF] text-[#1E2420] border border-[#E8E4DB]">${c}</span>`).join("")}
+          <header class="ingredient-header">
+            <div class="ingredient-category">${data.cat}</div>
+            <h2 class="ingredient-title">${ingName}</h2>
+            <div class="ingredient-subtitle">${data.en} · ${data.sub}</div>
+            <div class="ingredient-concerns">
+              <div class="ingredient-concerns-label">해결 피부 고민 · Skin concerns</div>
+              <div class="ingredient-concerns-list">
+                ${data.concerns.map(c => `<span class="ingredient-concern-tag">${c}</span>`).join("")}
               </div>
             </div>
           </header>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-12">
-            <div class="lg:col-span-5">
-              <section class="py-6 border-b border-[#E8E4DB]">
+          <div class="ingredient-columns">
+            <div class="ingredient-guidance-column">
+              <section class="ingredient-section ingredient-section--guidance">
                 ${H(data.infographic.title_en, "어떻게 작용하나요? · " + data.infographic.title_ko)}
                 ${mechanism}
               </section>
-              <section class="py-6 border-b border-[#E8E4DB] lg:border-b-0">
+              <section class="ingredient-section ingredient-section--counsel">
                 ${H("Counseling Notes", "고객 상담 요약")}
                 ${counsel}
               </section>
             </div>
 
-            <section class="lg:col-span-7 py-6">
+            <section class="ingredient-section ingredient-products-column">
               ${H("Products in Notion DB · " + data.total_prods, "추천 제품 · 제형별 보기")}
-              <div id="textureFilterBar" class="flex items-end gap-5 overflow-x-auto mobile-scroll-x border-b border-[#E8E4DB]">
+              <div id="textureFilterBar" class="ingredient-texture-filter">
                 ${appData.all_textures.map(tex => `<button data-texture="${tex}" onclick="setTextureFilter('${tex}')">${tex}</button>`).join("")}
               </div>
-              <div id="productsGrid" class="divide-y divide-[#E8E4DB]"></div>
+              <div id="productsGrid" class="ingredient-products-grid"></div>
             </section>
           </div>
         </article>

@@ -365,3 +365,269 @@ input {
     grid-template-columns: 1fr;
   }
 }
+
+/* ================================================================
+   INGREDIENT DETAIL PAGE · 성분을 눌렀을 때 나오는 상세 화면
+   제목·작용 원리·상담 요약·추천 제품 영역은 이 블록에서 수정하세요.
+   ================================================================ */
+.ingredient-page {
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+.ingredient-header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid #E8E4DB;
+}
+
+.ingredient-category {
+  color: #4E6B52;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ingredient-title {
+  margin: 4px 0 0;
+  color: #1E2420;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.ingredient-subtitle {
+  margin-top: 4px;
+  color: #737D76;
+  font-size: 16px;
+}
+
+.ingredient-concerns {
+  margin-top: 16px;
+}
+
+.ingredient-concerns-label {
+  margin-bottom: 6px;
+  color: #737D76;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ingredient-concerns-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ingredient-concern-tag {
+  padding: 4px 12px;
+  color: #1E2420;
+  font-size: 14px;
+  background: #FFFFFF;
+  border: 1px solid #E8E4DB;
+  border-radius: 6px;
+}
+
+.ingredient-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+}
+
+.ingredient-section {
+  padding: 24px 0;
+}
+
+.ingredient-section--guidance,
+.ingredient-section--counsel {
+  border-bottom: 1px solid #E8E4DB;
+}
+
+.ingredient-section-heading {
+  margin-bottom: 12px;
+}
+
+.ingredient-section-eyebrow {
+  color: #4E6B52;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ingredient-section-title {
+  margin: 2px 0 0;
+  color: #1E2420;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.ingredient-mechanism-list,
+.ingredient-counsel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ingredient-mechanism-step {
+  display: flex;
+  gap: 12px;
+}
+
+.ingredient-mechanism-number {
+  flex: 0 0 28px;
+  color: #4E6B52;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ingredient-mechanism-ko,
+.ingredient-effect-ko {
+  color: #1E2420;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ingredient-mechanism-en,
+.ingredient-effect-en {
+  margin-top: 2px;
+  color: #737D76;
+  font-size: 15px;
+}
+
+.ingredient-effect {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #E8E4DB;
+}
+
+.ingredient-effect-label,
+.ingredient-counsel-label {
+  margin-bottom: 2px;
+  color: #4E6B52;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ingredient-counsel-ko,
+.ingredient-counsel-en {
+  color: #1E2420;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.ingredient-counsel-en {
+  color: #737D76;
+  font-size: 15px;
+}
+
+.ingredient-texture-filter {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  overflow-x: auto;
+  border-bottom: 1px solid #E8E4DB;
+}
+
+.ingredient-texture-filter-button {
+  flex-shrink: 0;
+  padding: 0 0 6px;
+  color: #737D76;
+  font-size: 15px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ingredient-texture-filter-button:hover,
+.ingredient-texture-filter-button.is-active {
+  color: #1E2420;
+}
+
+.ingredient-texture-filter-button.is-active {
+  border-bottom-color: #4E6B52;
+  font-weight: 700;
+}
+
+.ingredient-products-grid {
+  border-top: 0;
+}
+
+.ingredient-mechanism-mobile {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  background: #FAF8F5;
+  border: 1px solid #EFEBE2;
+  border-radius: 12px;
+}
+
+.ingredient-mechanism-mobile-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.ingredient-mechanism-mobile-number {
+  flex: 0 0 24px;
+  color: #4E6B52;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ingredient-mechanism-mobile-ko {
+  color: #1E2420;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ingredient-mechanism-mobile-en {
+  margin-top: 2px;
+  color: #737D76;
+  font-size: 12px;
+}
+
+.ingredient-mechanism-summary {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: rgb(238 243 238 / 60%);
+  border-radius: 12px;
+}
+
+.ingredient-mechanism-summary-label {
+  margin-bottom: 2px;
+  color: #4E6B52;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ingredient-mechanism-summary-text {
+  color: #1E2420;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+@media (max-width: 1023px) {
+  .ingredient-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ingredient-section--counsel {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .ingredient-title {
+    font-size: 30px;
+  }
+}
