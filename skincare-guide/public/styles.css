@@ -92,9 +92,10 @@ input {
 }
 
 #sidebar {
-  height: 100%;
-  max-height: 100%;
+  height: calc(100dvh - var(--hdr, 0px));
+  max-height: calc(100dvh - var(--hdr, 0px));
   min-height: 0;
+  overflow: hidden;
 }
 
 #sidebar nav {
