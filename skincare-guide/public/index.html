@@ -69,10 +69,6 @@
               <span class="w-2 h-2 rounded-full bg-[#4E6B52]"></span>
               <span>6대 카테고리 보기</span>
             </button>
-            <button onclick="selectIngredient('남성')" id="nav-men" class="w-full text-left px-3 py-2 rounded-lg text-[#525B54] hover:bg-[#FAF8F5] flex items-center gap-2 transition font-bold">
-              <span class="w-2 h-2 rounded-full bg-[#7B8FA1]"></span>
-              <span>7. 남성 스킨케어</span>
-            </button>
             <button onclick="showSunscreenGuide()" id="nav-sunscreen" class="w-full text-left px-3 py-2 rounded-lg bg-[#FAF8F5] text-[#1E2420] border border-[#E8E4DB] hover:bg-[#EEF3EE] hover:text-[#314634] flex items-center justify-between transition font-medium">
               <span class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-[#C29B38]"></span>
@@ -454,6 +450,33 @@
           </div>
         `;
       });
+
+      // 7번 남성 스킨케어는 6대 카테고리 아래에 같은 목록 형식으로 표시합니다.
+      const menMeta = appData.ingredients["남성"];
+      const menQuery = filteredQuery.toLowerCase();
+      const menMatches = !filteredQuery || ["남성 스킨케어", "남성", ...(menMeta.concerns || [])]
+        .some(value => value.toLowerCase().includes(menQuery))
+        || (menMeta.products || []).some(product =>
+          `${product.name} ${product.brand}`.toLowerCase().includes(menQuery)
+        );
+      if (menMeta && menMatches) {
+        const isMenActive = (!isSpecial && !isSunscreenSpecial && activeKey === "남성");
+        html += `
+          <div class="rounded-xl border border-[#E8E4DB] bg-[#FAF8F5] overflow-hidden">
+            <div class="px-3 py-2 bg-[#EFEBE2] flex items-center justify-between text-xs font-bold text-[#1E2420]">
+              <span class="truncate">7. 남성 스킨케어</span>
+              <span class="text-[10px] font-mono text-[#525B54]">1</span>
+            </div>
+            <div class="py-1">
+              <button onclick="selectIngredient('남성')" id="nav-ing-남성"
+                class="w-full text-left px-3 py-1.5 text-xs text-[#525B54] hover:bg-[#F4F0E8] hover:text-[#1E2420] flex items-center justify-between transition ${isMenActive ? 'active-nav' : ''}">
+                <span class="font-medium">남성</span>
+                <span class="text-[10px] font-mono text-[#737D76]">${menMeta.total_prods}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
 
       container.innerHTML = html;
     }
