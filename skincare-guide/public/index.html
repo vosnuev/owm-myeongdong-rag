@@ -335,7 +335,7 @@
       (appData.sun_products || []).forEach(product => products.set(product.id, product));
       return [...products.values()].sort((a, b) => `${a.brand} ${a.name}`.localeCompare(`${b.brand} ${b.name}`, "ko"));
     }
-    function showAdminRecommendations() {
+    function showAdminRecommendations(restoreScrollTop = null) {
       isSpecial = true;
       isSunscreenSpecial = false;
       document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active-nav'));
@@ -395,24 +395,29 @@
           </div>
         </div>`;
       afterRender();
+      if (restoreScrollTop !== null) document.getElementById("mainContainer").scrollTop = restoreScrollTop;
     }
     function filterAdminRecommendations(value) {
+      const scrollTop = document.getElementById("mainContainer").scrollTop;
       adminProductQuery = value;
-      showAdminRecommendations();
+      showAdminRecommendations(scrollTop);
     }
     function setAdminCategoryFilter(value) {
+      const scrollTop = document.getElementById("mainContainer").scrollTop;
       adminCategoryFilter = value;
-      showAdminRecommendations();
+      showAdminRecommendations(scrollTop);
     }
     function setAdminIngredientFilter(value) {
+      const scrollTop = document.getElementById("mainContainer").scrollTop;
       adminIngredientFilter = value;
-      showAdminRecommendations();
+      showAdminRecommendations(scrollTop);
     }
     function toggleAdminRecommendation(productId, checked) {
+      const scrollTop = document.getElementById("mainContainer").scrollTop;
       const ids = new Set(Consult.getRecommendedProductIds());
       checked ? ids.add(productId) : ids.delete(productId);
       Consult.setRecommendedProductIds([...ids]);
-      showAdminRecommendations();
+      showAdminRecommendations(scrollTop);
     }
 
     // Home: category overview (PPTX slide 2 — 6대 피부 고민군 & 26대 핵심 성분 로드맵)
@@ -1092,22 +1097,24 @@
       return saved != null ? saved : ((window.productOverrides && productOverrides[productId] && productOverrides[productId].location) || "");
     }
     function setAdminProductLocation(productId, value) {
+      const scrollTop = document.getElementById("mainContainer").scrollTop;
       const locations = getAdminLocations();
       if (value.trim()) locations[productId] = value.trim();
       else delete locations[productId];
       localStorage.setItem(ADMIN_LOCATION_KEY, JSON.stringify(locations));
-      showAdminRecommendations();
+      showAdminRecommendations(scrollTop);
     }
     function getClinicalMarks() {
       try { return JSON.parse(localStorage.getItem(ADMIN_CLINICAL_KEY) || "{}"); } catch (e) { return {}; }
     }
     function isClinicallyMarked(productId) { return Boolean(getClinicalMarks()[productId]); }
     function toggleClinicalMark(productId, checked) {
+      const scrollTop = document.getElementById("mainContainer").scrollTop;
       const marks = getClinicalMarks();
       if (checked) marks[productId] = true;
       else delete marks[productId];
       localStorage.setItem(ADMIN_CLINICAL_KEY, JSON.stringify(marks));
-      showAdminRecommendations();
+      showAdminRecommendations(scrollTop);
     }
 
     // Init
