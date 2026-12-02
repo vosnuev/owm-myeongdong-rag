@@ -656,6 +656,16 @@ input {
     display: block;
   }
 
+  .sunscreen-recommend-heading {
+    display: block;
+  }
+
+  .sunscreen-recommend-heading span {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
   #textureFilterBar {
     touch-action: pan-x;
     -webkit-overflow-scrolling: touch;
