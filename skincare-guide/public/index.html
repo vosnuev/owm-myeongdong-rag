@@ -900,34 +900,30 @@
               <h2 class="text-xl font-bold text-[#1E2420]">${s.title}</h2>
               <p class="text-xs text-[#737D76] mt-0.5">성분별 시너지 조합과 피부 손상을 막는 금기 사항입니다.</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div class="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E8E4DB] space-y-3">
-                <h3 class="text-xs font-bold text-[#314634] uppercase tracking-wider border-b border-[#EFEBE2] pb-2">
-                  시너지 조합 (추천)
-                </h3>
-                <div class="space-y-2 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+              <section>
+                <h3 class="text-sm font-bold text-[#314634] border-b border-[#E8E4DB] pb-2">추천 조합 · Best matches</h3>
+                <div class="mt-3 space-y-3 text-sm">
                   ${s.synergies.map(syn => `
-                    <div class="p-2.5 bg-[#FAF8F5] border border-[#EFEBE2] rounded-lg">
-                      <div class="font-bold text-[#1E2420] mb-0.5">• ${syn.pair}</div>
-                      <div class="text-[#525B54] leading-relaxed">${syn.desc}</div>
+                    <div>
+                      <div class="font-bold text-[#1E2420]">${syn.pair}</div>
+                      <div class="text-[#525B54] leading-relaxed mt-0.5">${syn.desc}</div>
                     </div>
                   `).join('')}
                 </div>
-              </div>
+              </section>
 
-              <div class="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E8E4DB] space-y-3">
-                <h3 class="text-xs font-bold text-[#9E4A4A] uppercase tracking-wider border-b border-[#EFEBE2] pb-2">
-                  주의 & 금기 조합
-                </h3>
-                <div class="space-y-2 text-xs">
+              <section>
+                <h3 class="text-sm font-bold text-[#9E4A4A] border-b border-[#E8E4DB] pb-2">주의 조합 · Use with caution</h3>
+                <div class="mt-3 space-y-3 text-sm">
                   ${s.conflicts.map(con => `
-                    <div class="p-2.5 bg-[#FAF8F5] border border-[#EFEBE2] rounded-lg">
-                      <div class="font-bold text-[#1E2420] mb-0.5">• ${con.pair}</div>
-                      <div class="text-[#8C5252] leading-relaxed">${con.desc}</div>
+                    <div>
+                      <div class="font-bold text-[#1E2420]">${con.pair}</div>
+                      <div class="text-[#8C5252] leading-relaxed mt-0.5">${con.desc}</div>
                     </div>
                   `).join('')}
                 </div>
-              </div>
+              </section>
             </div>
           </div>
         `;
