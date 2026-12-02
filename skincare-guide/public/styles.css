@@ -161,7 +161,16 @@ input {
   #sidebar {
     width: 86vw;
     max-width: 360px;
+    height: calc(100dvh - var(--hdr, 0px));
+    max-height: calc(100dvh - var(--hdr, 0px));
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  #sidebar nav {
+    height: 0;
+    flex: 1 1 auto;
+    overflow-y: scroll;
+    touch-action: pan-y;
   }
 
   /* drawer + overlay start below the header so the hamburger stays tappable */
