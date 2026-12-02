@@ -75,6 +75,13 @@ input {
   height: 100dvh;
 }
 
+/* Keep the nested content pane scrollable inside the fixed app shell. */
+#mainContainer {
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
 .mobile-only {
   display: none;
 }

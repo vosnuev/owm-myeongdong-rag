@@ -39,7 +39,7 @@
   </header>
 
   <!-- APP LAYOUT -->
-  <div class="flex-grow flex overflow-hidden relative">
+  <div class="flex-grow flex min-h-0 overflow-hidden relative">
 
     <!-- ============================================== -->
     <!-- LEFT SIDEBAR -->
@@ -107,7 +107,7 @@
     <!-- ============================================== -->
     <!-- RIGHT MAIN CONTENT AREA -->
     <!-- ============================================== -->
-    <main class="flex-grow flex flex-col h-full overflow-hidden bg-[#FAF8F5]">
+    <main class="flex-grow flex min-h-0 flex-col h-full overflow-hidden bg-[#FAF8F5]">
 
       <!-- Top Breadcrumbs & Nav Bar -->
       <div class="desktop-only px-6 py-3 border-b border-[#E8E4DB] bg-[#FAF8F5] flex items-center justify-between text-xs text-[#737D76]">
@@ -133,7 +133,7 @@
       </div>
 
       <!-- Scrollable Main View -->
-      <div id="mainContainer" class="flex-grow overflow-y-auto custom-scroll p-5 md:p-8">
+      <div id="mainContainer" class="flex-grow min-h-0 overflow-y-auto custom-scroll p-5 md:p-8">
         <!-- Injected via JS -->
       </div>
 
@@ -529,8 +529,8 @@
     function productLocation(p) {
       const loc = productLocationValue(p.id);
       return loc
-        ? `<span class="text-[13px] font-bold text-[#4E6B52] text-right leading-snug max-w-[55%]">📍 ${loc.split(" / ").join("<br>")}</span>`
-        : `<span class="text-[13px] text-[#A3ADA5] whitespace-nowrap">위치 미등록</span>`;
+        ? `<span class="text-[11px] font-bold text-[#4E6B52] text-right leading-snug">📍 ${loc.split(" / ").join("<br>")}</span>`
+        : `<span class="text-[11px] text-[#A3ADA5] text-right whitespace-nowrap">위치 미등록</span>`;
     }
     function isAdminRecommended(productId) {
       return typeof Consult !== "undefined" && Consult.getRecommendedProductIds().includes(productId);
@@ -550,7 +550,9 @@
               </div>
               ${productLocation(p)}
             </div>
-            <p class="text-[15px] text-[#525B54] leading-relaxed mt-1">${p.feature}</p>
+            <div class="grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] gap-3 mt-1">
+              <p class="text-[15px] text-[#525B54] leading-relaxed">${p.feature}</p>
+            </div>
           </div>
         </div>`;
     }
