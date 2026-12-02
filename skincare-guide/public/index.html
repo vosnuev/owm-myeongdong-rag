@@ -485,7 +485,7 @@
               </li>`).join("")}
           </ol>
           <div class="mt-5 pt-4 border-t border-[#E8E4DB]">
-            <div class="text-[13px] font-bold uppercase tracking-wider text-[#4E6B52]">Effect · 효과</div>
+            <div class="text-[17px] font-extrabold text-[#4E6B52]">효과 · Effect</div>
             <div class="text-[17px] font-bold text-[#1E2420] mt-1">${easy.effect[0]}</div>
             <div class="text-[15px] text-[#737D76]">${easy.effect[1]}</div>
           </div>` : renderMechanismMobile(data.infographic.clean_svg);
@@ -494,7 +494,7 @@
           <ul class="space-y-4">
             ${Object.entries(easy.bullets).map(([k, [ko, en]]) => `
               <li>
-                <div class="text-[13px] font-bold text-[#4E6B52]">${labels[k][0]} · ${labels[k][1]}</div>
+                <div class="text-[17px] font-extrabold text-[#4E6B52] mb-0.5">${labels[k][0]} · ${labels[k][1]}</div>
                 <div class="text-[16px] text-[#1E2420] leading-relaxed">- ${ko}</div>
                 <div class="text-[15px] text-[#737D76] leading-relaxed">- ${en}</div>
               </li>`).join("")}
