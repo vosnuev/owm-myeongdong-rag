@@ -130,16 +130,6 @@ input {
     min-height: 44px;
   }
 
-  #sidebar #nav-overview,
-  #sidebar #nav-sunscreen,
-  #sidebar #nav-synergy,
-  #sidebar #nav-admin-recommendations {
-    background: #FAF8F5;
-    border: 1px solid #E8E4DB;
-    color: #1E2420;
-    font-weight: 600;
-  }
-
   #sidebar {
     width: 86vw;
     max-width: 360px;
@@ -179,6 +169,13 @@ input {
   .mobile-scroll-x::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Plain framework navigation: active state uses text only, not a card. */
+#sidebar .nav-plain.active-nav {
+  background: transparent !important;
+  border-left: 0 !important;
+  color: #314634 !important;
 }
 
 /* MOBILE HEADER · 햄버거 버튼의 닫기 아이콘 */
