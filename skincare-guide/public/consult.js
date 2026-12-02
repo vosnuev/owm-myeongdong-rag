@@ -41,6 +41,7 @@
     { step: "크림·로션", en: "Cream" },
     { step: "선케어", en: "Sunscreen (AM)" },
   ];
+  const TOP_PICK_CATEGORIES = ["토너·미스트", "세럼·앰플", "크림·로션", "선케어", "클렌저", "의약품"];
   const NOT_SKINCARE = ["이너뷰티", "의약품"];
   const RECOMMENDATION_STORAGE_KEY = "owm-admin-recommended-product-ids";
 
@@ -123,13 +124,10 @@
     });
 
     const covered = p => concerns.filter(c => hitsConcern(p, c));
-    const topPicks = concerns.length
-      ? rank(products.filter(p => covered(p).length > 0 && !NOT_SKINCARE.includes(p.category)), [])
-          .sort((a, b) => covered(b).length - covered(a).length)
-          .slice(0, 3)
-      : type
-        ? rank(products.filter(p => !NOT_SKINCARE.includes(p.category)), []).slice(0, 3)
-        : [];
+    const topPickPool = p => !NOT_SKINCARE.includes(p.category) && (!concerns.length || covered(p).length > 0);
+    const topPicks = (concerns.length || type)
+      ? TOP_PICK_CATEGORIES.map(category => rank(products.filter(p => p.category === category && topPickPool(p)), [])[0]).filter(Boolean)
+      : [];
 
     const routine = (concerns.length || type) ? ROUTINE.map(r => {
       let pool = products.filter(p => p.category === r.step);
@@ -141,7 +139,7 @@
     return { skinType: type, concerns, sections, topPicks, routine, coveredBy: covered };
   }
 
-  const api = { buildGuide, CONCERNS, SKIN_TYPES, ROUTINE, getRecommendedProductIds, setRecommendedProductIds, RECOMMENDATION_STORAGE_KEY };
+  const api = { buildGuide, CONCERNS, SKIN_TYPES, ROUTINE, TOP_PICK_CATEGORIES, getRecommendedProductIds, setRecommendedProductIds, RECOMMENDATION_STORAGE_KEY };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.Consult = api;
 

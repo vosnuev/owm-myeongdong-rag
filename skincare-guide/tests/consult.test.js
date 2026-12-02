@@ -57,9 +57,16 @@ test("section products all match that concern, no duplicates, at most 4", () => 
 
 test("top picks: up to 3, unique, prefer products covering several concerns", () => {
   const g = buildGuide(appData, "dry", ["dry", "calm"]);
-  assert.ok(g.topPicks.length >= 1 && g.topPicks.length <= 3);
+  assert.ok(g.topPicks.length >= 1);
   assert.equal(new Set(g.topPicks.map(p => p.id)).size, g.topPicks.length);
-  assert.ok(hits(g.topPicks[0], "dry") && hits(g.topPicks[0], "calm"));
+  assert.equal(new Set(g.topPicks.map(p => p.category)).size, g.topPicks.length);
+  assert.ok(g.topPicks.some(p => hits(p, "dry") && hits(p, "calm")));
+});
+
+test("top picks show at most one product per skincare category", () => {
+  const g = buildGuide(appData, "dry", ["dry", "sun"]);
+  assert.ok(g.topPicks.every(p => !["이너뷰티", "마스크·패치·패드"].includes(p.category)));
+  assert.equal(new Set(g.topPicks.map(p => p.category)).size, g.topPicks.length);
 });
 
 test("sun concern uses sunscreen data, never the diet ingredient", () => {

@@ -81,7 +81,7 @@
               <span>•</span> <span>성분 궁합 (시너지 & 주의 조합)</span>
             </button>
             <button onclick="showAdminRecommendations()" id="nav-admin-recommendations" class="w-full text-left px-3 py-1.5 rounded-lg text-[#525B54] hover:bg-[#FAF8F5] hover:text-[#1E2420] flex items-center gap-2 transition">
-              <span>⚙</span> <span>관리자 추천 제품 설정</span>
+              <span>관리자 설정</span>
             </button>
           </div>
         </div>
@@ -339,7 +339,7 @@
       const navBtn = document.getElementById('nav-admin-recommendations');
       if (navBtn) navBtn.classList.add('active-nav');
       document.getElementById('breadcrumbCat').textContent = "ADMIN SETTINGS";
-      document.getElementById('breadcrumbIng').textContent = "관리자 추천 제품 설정";
+      document.getElementById('breadcrumbIng').textContent = "관리자 설정";
       const selected = new Set(Consult.getRecommendedProductIds());
       const query = adminProductQuery.trim().toLowerCase();
       const products = getGuideProducts().filter(product => {
@@ -350,9 +350,9 @@
         <div class="max-w-5xl mx-auto">
           <header class="pb-5 border-b border-[#E8E4DB]">
             <div class="text-[13px] font-bold tracking-wider uppercase text-[#4E6B52]">Admin settings</div>
-            <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mt-1">추천 제품 우선 노출 설정</h2>
+            <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mt-1">제품 추천 및 위치 설정</h2>
             <p class="text-[15px] text-[#525B54] mt-2 leading-relaxed">
-              선택한 제품은 고객 고민과 성분 적합도가 비슷할 때 상담 가이드의 위쪽에 먼저 표시됩니다. 적합도가 낮은 제품을 억지로 올리지는 않습니다.
+              추천 제품을 선택하면 상담 가이드에서 같은 제형 안의 우선순위가 올라갑니다. 제품별 매장 위치도 여기서 수정할 수 있습니다.
             </p>
             <div class="mt-4 flex flex-wrap items-center gap-2">
               <span class="px-3 py-1.5 rounded-full bg-[#EEF3EE] text-[#314634] text-sm font-bold">현재 ${selected.size}개 선택</span>
@@ -368,6 +368,8 @@
                 <span class="min-w-0 flex-1">
                   <span class="block text-[12px] text-[#737D76]">${product.brand} · ${product.category}</span>
                   <span class="block text-[15px] font-bold text-[#1E2420] truncate">${product.name}</span>
+                  <input value="${adminAttr(productLocationValue(product.id))}" onchange="setAdminProductLocation('${product.id}', this.value)" onclick="event.stopPropagation()" placeholder="진열 위치 입력 (예: 2층 선크림 1)"
+                    class="mt-1 w-full max-w-xl bg-white border border-[#E8E4DB] rounded-md px-2 py-1 text-[12px] text-[#525B54] focus:outline-none focus:border-[#4E6B52]">
                 </span>
                 ${selected.has(product.id) ? '<span class="text-xs font-bold text-[#4E6B52]">추천 우선</span>' : ''}
               </label>`).join("") || '<p class="p-6 text-sm text-[#737D76]">검색 결과가 없습니다.</p>'}
@@ -519,7 +521,7 @@
         : `<div class="w-full h-full bg-[#F1EDE5]"></div>`;
     }
     function productLocation(p) {
-      const loc = (window.productOverrides && productOverrides[p.id] && productOverrides[p.id].location) || "";
+      const loc = productLocationValue(p.id);
       return loc
         ? `<span class="text-[13px] font-bold text-[#4E6B52] text-right leading-snug max-w-[55%]">📍 ${loc.split(" / ").join("<br>")}</span>`
         : `<span class="text-[13px] text-[#A3ADA5] whitespace-nowrap">위치 미등록</span>`;
@@ -1063,6 +1065,23 @@
         if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) navigateIngredient(dx < 0 ? 1 : -1);
       }, { passive: true });
     })();
+
+    const ADMIN_LOCATION_KEY = "owm-admin-product-locations";
+    const adminAttr = value => String(value || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    function getAdminLocations() {
+      try { return JSON.parse(localStorage.getItem(ADMIN_LOCATION_KEY) || "{}"); } catch (e) { return {}; }
+    }
+    function productLocationValue(productId) {
+      const saved = getAdminLocations()[productId];
+      return saved != null ? saved : ((window.productOverrides && productOverrides[productId] && productOverrides[productId].location) || "");
+    }
+    function setAdminProductLocation(productId, value) {
+      const locations = getAdminLocations();
+      if (value.trim()) locations[productId] = value.trim();
+      else delete locations[productId];
+      localStorage.setItem(ADMIN_LOCATION_KEY, JSON.stringify(locations));
+      showAdminRecommendations();
+    }
 
     // Init
     renderSidebar();
