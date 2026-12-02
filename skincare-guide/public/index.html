@@ -327,6 +327,8 @@
     }
 
     let adminProductQuery = "";
+    let adminCategoryFilter = "";
+    let adminIngredientFilter = "";
     function getGuideProducts() {
       const products = new Map();
       Object.values(appData.ingredients).forEach(meta => (meta.products || []).forEach(product => products.set(product.id, product)));
@@ -343,9 +345,14 @@
       document.getElementById('breadcrumbIng').textContent = "관리자 설정";
       const selected = new Set(Consult.getRecommendedProductIds());
       const query = adminProductQuery.trim().toLowerCase();
-      const products = getGuideProducts().filter(product => {
-        if (!query) return true;
-        return `${product.brand} ${product.name} ${product.category}`.toLowerCase().includes(query);
+      const allProducts = getGuideProducts();
+      const categories = [...new Set(allProducts.map(product => product.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
+      const ingredients = [...new Set(allProducts.flatMap(product => product.ingredients || []))].sort((a, b) => a.localeCompare(b, "ko"));
+      const products = allProducts.filter(product => {
+        const matchesQuery = !query || `${product.brand} ${product.name} ${product.category}`.toLowerCase().includes(query);
+        const matchesCategory = !adminCategoryFilter || product.category === adminCategoryFilter;
+        const matchesIngredient = !adminIngredientFilter || (product.ingredients || []).includes(adminIngredientFilter);
+        return matchesQuery && matchesCategory && matchesIngredient;
       });
       document.getElementById("mainContainer").innerHTML = `
         <div class="max-w-5xl mx-auto">
@@ -359,6 +366,14 @@
               <span class="px-3 py-1.5 rounded-full bg-[#EEF3EE] text-[#314634] text-sm font-bold">현재 ${selected.size}개 선택</span>
               <input value="${adminProductQuery}" oninput="filterAdminRecommendations(this.value)" placeholder="제품명·브랜드 검색"
                 class="w-full sm:w-72 bg-white border border-[#E8E4DB] rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4E6B52]">
+              <select onchange="setAdminCategoryFilter(this.value)" class="w-full sm:w-52 bg-white border border-[#E8E4DB] rounded-lg px-3 py-2 text-sm text-[#525B54] focus:outline-none focus:border-[#4E6B52]">
+                <option value="">전체 카테고리</option>
+                ${categories.map(category => `<option value="${adminAttr(category)}" ${category === adminCategoryFilter ? "selected" : ""}>${category}</option>`).join("")}
+              </select>
+              <select onchange="setAdminIngredientFilter(this.value)" class="w-full sm:w-56 bg-white border border-[#E8E4DB] rounded-lg px-3 py-2 text-sm text-[#525B54] focus:outline-none focus:border-[#4E6B52]">
+                <option value="">전체 성분</option>
+                ${ingredients.map(ingredient => `<option value="${adminAttr(ingredient)}" ${ingredient === adminIngredientFilter ? "selected" : ""}>${ingredient}</option>`).join("")}
+              </select>
             </div>
           </header>
           <div class="mt-5 divide-y divide-[#E8E4DB] bg-white rounded-2xl border border-[#E8E4DB] overflow-hidden">
@@ -383,6 +398,14 @@
     }
     function filterAdminRecommendations(value) {
       adminProductQuery = value;
+      showAdminRecommendations();
+    }
+    function setAdminCategoryFilter(value) {
+      adminCategoryFilter = value;
+      showAdminRecommendations();
+    }
+    function setAdminIngredientFilter(value) {
+      adminIngredientFilter = value;
       showAdminRecommendations();
     }
     function toggleAdminRecommendation(productId, checked) {
