@@ -653,6 +653,17 @@
 
       const sg = appData.sunscreen_guide;
       const main = document.getElementById("mainContainer");
+      const tableEnglish = [
+        { item: "How it blocks UV", phy: "Reflects UV rays like a mirror", chem: "Absorbs UV rays and changes them into heat" },
+        { item: "Key ingredients", phy: "Zinc oxide, titanium dioxide", chem: "Organic UV filters" },
+        { item: "When it starts working", phy: "Works right away", chem: "Apply 20–30 minutes before going outside" },
+        { item: "White cast", phy: "May leave a white cast", chem: "No white cast; goes on clear" },
+        { item: "Texture", phy: "Can feel dry or slightly thick", chem: "Usually smooth and moisturizing" },
+        { item: "Sensitive skin", phy: "Usually gentle and less irritating", chem: "May sting the eyes or sensitive skin" },
+        { item: "Cleansing", phy: "Needs thorough cleansing", chem: "Usually easy to wash off" },
+        { item: "Who may like it", phy: "Sensitive, red, or acne-prone skin", chem: "People who want a clear, light finish" }
+      ];
+      const bilingual = (ko, en) => `${ko}<span class="sunscreen-table-english">${en}</span>`;
 
       main.innerHTML = `
         <div class="max-w-5xl mx-auto space-y-6">
@@ -705,17 +716,17 @@
             </div>
             <!-- Mobile: one card per comparison item -->
             <div class="lg:hidden divide-y divide-[#E8E4DB]">
-              ${sg.table.map(row => `
+              ${sg.table.map((row, i) => `
                 <div class="p-4 space-y-2">
-                  <div class="text-xs font-extrabold text-[#1E2420]">${row.item}</div>
+                  <div class="text-xs font-extrabold text-[#1E2420]">${bilingual(row.item, tableEnglish[i].item)}</div>
                   <div class="grid grid-cols-2 gap-2">
                     <div class="p-2.5 rounded-lg bg-[#EEF3EE]/60">
                       <div class="text-[10px] font-bold text-[#314634] mb-0.5">무기자차</div>
-                      <div class="text-xs text-[#3A423D]">${row.phy}</div>
+                      <div class="text-xs text-[#3A423D]">${bilingual(row.phy, tableEnglish[i].phy)}</div>
                     </div>
                     <div class="p-2.5 rounded-lg bg-[#FAF2E3]/60">
                       <div class="text-[10px] font-bold text-[#8C6D23] mb-0.5">유기자차</div>
-                      <div class="text-xs text-[#3A423D]">${row.chem}</div>
+                      <div class="text-xs text-[#3A423D]">${bilingual(row.chem, tableEnglish[i].chem)}</div>
                     </div>
                   </div>
                 </div>
@@ -731,11 +742,11 @@
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#E8E4DB]">
-                  ${sg.table.map(row => `
+                  ${sg.table.map((row, i) => `
                     <tr class="hover:bg-[#FAF8F5]/80 transition">
-                      <td class="p-3 font-bold text-[#1E2420]">${row.item}</td>
-                      <td class="p-3 text-[#3A423D] bg-[#EEF3EE]/10">${row.phy}</td>
-                      <td class="p-3 text-[#3A423D] bg-[#FAF2E3]/10">${row.chem}</td>
+                      <td class="p-3 font-bold text-[#1E2420]">${bilingual(row.item, tableEnglish[i].item)}</td>
+                      <td class="p-3 text-[#3A423D] bg-[#EEF3EE]/10">${bilingual(row.phy, tableEnglish[i].phy)}</td>
+                      <td class="p-3 text-[#3A423D] bg-[#FAF2E3]/10">${bilingual(row.chem, tableEnglish[i].chem)}</td>
                     </tr>
                   `).join('')}
                 </tbody>
