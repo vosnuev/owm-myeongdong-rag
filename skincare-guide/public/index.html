@@ -347,6 +347,11 @@
       const query = adminProductQuery.trim().toLowerCase();
       const allProducts = getGuideProducts();
       const categories = [...new Set(allProducts.map(product => product.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
+      const categoryOrder = ["클렌저", "토너·미스트", "세럼·앰플", "크림·로션", "의약품", "선케어"];
+      const orderedCategories = [
+        ...categoryOrder.filter(category => categories.includes(category)),
+        ...categories.filter(category => !categoryOrder.includes(category))
+      ];
       const ingredients = [...new Set(allProducts.flatMap(product => product.ingredients || []))].sort((a, b) => a.localeCompare(b, "ko"));
       const products = allProducts.filter(product => {
         const matchesQuery = !query || `${product.brand} ${product.name} ${product.category}`.toLowerCase().includes(query);
@@ -366,19 +371,19 @@
               <span class="px-3 py-1.5 rounded-full bg-[#EEF3EE] text-[#314634] text-sm font-bold">현재 ${selected.size}개 선택</span>
               <input value="${adminProductQuery}" oninput="filterAdminRecommendations(this.value)" placeholder="제품명·브랜드 검색"
                 class="w-full sm:w-72 bg-white border border-[#E8E4DB] rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4E6B52]">
-              <select onchange="setAdminCategoryFilter(this.value)" class="w-full sm:w-52 bg-white border border-[#E8E4DB] rounded-lg px-3 py-2 text-sm text-[#525B54] focus:outline-none focus:border-[#4E6B52]">
-                <option value="">전체 카테고리</option>
-                ${categories.map(category => `<option value="${adminAttr(category)}" ${category === adminCategoryFilter ? "selected" : ""}>${category}</option>`).join("")}
-              </select>
+              <div class="w-full flex flex-wrap items-center gap-x-4 gap-y-2 text-sm" aria-label="카테고리 필터">
+                <button type="button" onclick="setAdminCategoryFilter('')" class="pb-1 border-b-2 ${!adminCategoryFilter ? "border-[#4E6B52] text-[#1E2420] font-bold" : "border-transparent text-[#737D76]"}">전체</button>
+                ${orderedCategories.map(category => `<button type="button" onclick="setAdminCategoryFilter('${adminAttr(category)}')" class="pb-1 border-b-2 ${category === adminCategoryFilter ? "border-[#4E6B52] text-[#1E2420] font-bold" : "border-transparent text-[#737D76]"}">${category}</button>`).join("")}
+              </div>
               <select onchange="setAdminIngredientFilter(this.value)" class="w-full sm:w-56 bg-white border border-[#E8E4DB] rounded-lg px-3 py-2 text-sm text-[#525B54] focus:outline-none focus:border-[#4E6B52]">
                 <option value="">전체 성분</option>
                 ${ingredients.map(ingredient => `<option value="${adminAttr(ingredient)}" ${ingredient === adminIngredientFilter ? "selected" : ""}>${ingredient}</option>`).join("")}
               </select>
             </div>
           </header>
-          <div class="mt-5 divide-y divide-[#E8E4DB] bg-white rounded-2xl border border-[#E8E4DB] overflow-hidden">
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-x-5 bg-white rounded-2xl border border-[#E8E4DB] overflow-hidden">
             ${products.map(product => `
-              <label class="flex items-center gap-3 px-4 py-3.5 cursor-pointer hover:bg-[#FAF8F5]">
+              <label class="flex items-center gap-3 px-4 py-3.5 border-b border-[#E8E4DB] cursor-pointer hover:bg-[#FAF8F5]">
                 <input type="checkbox" ${selected.has(product.id) ? "checked" : ""} onchange="toggleAdminRecommendation('${product.id}', this.checked)" class="w-4 h-4 accent-[#4E6B52]">
                 <span class="w-12 h-12 shrink-0 rounded-md overflow-hidden bg-[#F1EDE5]">${productImg(product)}</span>
                 <span class="min-w-0 flex-1">
