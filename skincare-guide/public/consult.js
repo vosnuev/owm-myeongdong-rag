@@ -41,7 +41,7 @@
     { step: "크림·로션", en: "Cream" },
     { step: "선케어", en: "Sunscreen (AM)" },
   ];
-  const TOP_PICK_CATEGORIES = ["토너·미스트", "세럼·앰플", "크림·로션", "선케어", "클렌저", "의약품"];
+  const TOP_PICK_CATEGORIES = ["토너·미스트", "앰플", "세럼", "크림", "로션", "선케어", "클렌저", "의약품"];
   const NOT_SKINCARE = ["이너뷰티", "의약품"];
   const RECOMMENDATION_STORAGE_KEY = "owm-admin-recommended-product-ids";
 
@@ -63,6 +63,12 @@
 
   const concernById = id => CONCERNS.find(c => c.id === id);
   const hitsConcern = (p, c) => (p.concerns || []).some(t => c.tags.includes(t));
+  function productForm(p) {
+    const text = `${p.name || ""} ${p.category || ""}`;
+    if (p.category === "세럼·앰플") return /앰플/.test(text) ? "앰플" : "세럼";
+    if (p.category === "크림·로션") return /로션|밀크/.test(text) ? "로션" : "크림";
+    return p.category;
+  }
 
   function buildGuide(appData, skinTypeId, concernIds, options = {}) {
     const type = SKIN_TYPES[skinTypeId] ? skinTypeId : null;
@@ -126,7 +132,7 @@
     const covered = p => concerns.filter(c => hitsConcern(p, c));
     const topPickPool = p => p.category !== "이너뷰티" && (!concerns.length || covered(p).length > 0);
     const topPicks = (concerns.length || type)
-      ? TOP_PICK_CATEGORIES.map(category => rank(products.filter(p => p.category === category && topPickPool(p)), [])[0]).filter(Boolean)
+      ? TOP_PICK_CATEGORIES.map(category => rank(products.filter(p => productForm(p) === category && topPickPool(p)), [])[0]).filter(Boolean)
       : [];
 
     const routine = (concerns.length || type) ? ROUTINE.map(r => {
@@ -139,7 +145,7 @@
     return { skinType: type, concerns, sections, topPicks, routine, coveredBy: covered };
   }
 
-  const api = { buildGuide, CONCERNS, SKIN_TYPES, ROUTINE, TOP_PICK_CATEGORIES, getRecommendedProductIds, setRecommendedProductIds, RECOMMENDATION_STORAGE_KEY };
+  const api = { buildGuide, CONCERNS, SKIN_TYPES, ROUTINE, TOP_PICK_CATEGORIES, productForm, getRecommendedProductIds, setRecommendedProductIds, RECOMMENDATION_STORAGE_KEY };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.Consult = api;
 

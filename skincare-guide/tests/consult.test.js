@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { buildGuide, CONCERNS, SKIN_TYPES } = require("../public/consult.js");
+const { buildGuide, CONCERNS, SKIN_TYPES, productForm } = require("../public/consult.js");
 
 // Real data: the appData object embedded in index.html
 const html = fs.readFileSync(path.join(__dirname, "../public/index.html"), "utf8");
@@ -66,7 +66,7 @@ test("top picks: up to 3, unique, prefer products covering several concerns", ()
 test("top picks show at most one product per skincare category", () => {
   const g = buildGuide(appData, "dry", ["dry", "sun"]);
   assert.ok(g.topPicks.every(p => !["이너뷰티", "마스크·패치·패드"].includes(p.category)));
-  assert.equal(new Set(g.topPicks.map(p => p.category)).size, g.topPicks.length);
+  assert.equal(new Set(g.topPicks.map(productForm)).size, g.topPicks.length);
 });
 
 test("sun concern uses sunscreen data, never the diet ingredient", () => {
