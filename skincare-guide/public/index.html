@@ -69,6 +69,10 @@
               <span class="w-2 h-2 rounded-full bg-[#4E6B52]"></span>
               <span>6대 카테고리 보기</span>
             </button>
+            <button onclick="selectIngredient('남성')" id="nav-men" class="w-full text-left px-3 py-2 rounded-lg text-[#525B54] hover:bg-[#FAF8F5] flex items-center gap-2 transition font-bold">
+              <span class="w-2 h-2 rounded-full bg-[#7B8FA1]"></span>
+              <span>7. 남성 스킨케어</span>
+            </button>
             <button onclick="showSunscreenGuide()" id="nav-sunscreen" class="w-full text-left px-3 py-2 rounded-lg bg-[#FAF8F5] text-[#1E2420] border border-[#E8E4DB] hover:bg-[#EEF3EE] hover:text-[#314634] flex items-center justify-between transition font-medium">
               <span class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-[#C29B38]"></span>
@@ -221,6 +225,9 @@
       ingredients: ["남성"],
       target: "면도 후 진정, 번들거림 관리, 간편한 올인원 보습"
     });
+    // 남성 스킨케어는 별도 가이드로 유지하고 6대 피부 고민군에는 포함하지 않습니다.
+    const coreCategories = appData.categories.filter(category => category.id !== "cat7");
+    appData.categories = coreCategories;
 
     // restored from generate_sidebar_app.py (was missing in final build → menus crashed)
     appData.special_views = {"qa_sheet": {"title": "고객 피부 고민별 즉문즉답 성분 매칭 치트시트", "qa_list": [{"q": "“세안 직후부터 피부가 찢어질 듯 당겨요”", "ings": "히알루론산 + 판테놀 + 엑토인", "why": "초저분자 속건조 충전 + B5 지질 합성 장벽 복구 + 엑토인 수분 증발 차단막", "prod": "메디테라피 부스터 세럼 + 센키악 판테놀 로션"}, {"q": "“피부과 레이저/필링 시술 후 재생이 필요해요”", "ings": "PDRN + 병풀·시카 + EGF + 무기자차", "why": "연어 DNA 세포 재생 + TECA 상처 회복 + 물리적 거울 자외선 차단", "prod": "닥터리쥬올 PDRN 세럼 + 랩비하인드 EGFs 앰플 + 씬 커버 쿠션"}, {"q": "“오래된 기미와 잡티가 절대 안 지워져요”", "ings": "트라넥삼산 + 글루타치온 + 나이아신아마이드 (극심시 히드로퀴논)", "why": "멜라닌 생성 자극 차단 + 산화 환원 + 표피 전이 3단계 봉쇄", "prod": "멜릭센다 크림 + 닥터리엔장 49 토닝 마스크 + 동아제약 멜라토닝"}, {"q": "“모공이 세로로 늘어지고 팔자주름이 깊어져요”", "ings": "레티날 + PDLLA(쥬베룩) + 펩타이드", "why": "각질 턴오버 28일 가속 + 자가 콜라겐 볼륨 유도 + 탄력 신호 부스팅", "prod": "닥터디퍼런트 레티날500 + 알엑스미 쥬베클 볼륨 크림"}, {"q": "“오후만 되면 번들거리고 좁쌀 여드름이 올라와요”", "ings": "BHA(살리실산) + 징크 + 마이크로바이옴", "why": "모공 속 피지 용해 + 여드름균 항균/항염 + 피부 유익균 밸런스 정상화", "prod": "동아제약 애크린 + 23yearsold 하트리프 쿠션 + 유이크 바이옴"}, {"q": "“얼굴이 칙칙하고 피곤해 보인다는 말을 들어요”", "ings": "비타민C + 글루타치온 + NMN·NAD", "why": "항산화 네트워크 활성화 + 세포 미토콘드리아 역노화 에너지 충전", "prod": "오쏘큘 비타민C+E 앰플 + 라티브 토마토샷 + NAD 립/앰플"}]}, "synergy": {"title": "성분 궁합 가이드: 환상의 시너지 조합 vs 주의해야 할 금기 조합", "synergies": [{"pair": "비타민C + 자외선 차단제 (무기자차)", "desc": "비타민C가 자외선 유해 활성산소를 중화하고, 차단제가 빛을 물리적으로 튕겨내어 2중 광노화 방어"}, {"pair": "레티놀/레티날 + 판테놀/세라마이드", "desc": "레티놀의 각질 탈락 자극과 건조함을 판테놀·세라마이드가 즉각 진정시켜 무자극 탄력 완성"}, {"pair": "글루타치온 + 비타민C + 트라넥삼산", "desc": "3중 항산화 네트워크가 가동되어 멜라닌 산화 환원과 기미 생성을 근원 차단"}, {"pair": "PDRN + PDLLA(쥬베룩) + 펩타이드", "desc": "PDRN이 기저 재생을 열고, PDLLA가 자가 콜라겐을 지탱하며 펩타이드가 신호를 지속 부여"}, {"pair": "히알루론산 + 엑토인 + 스쿠알란", "desc": "속수분 충전(히알루론산) + 방어막(엑토인) + 피지 밸런스 잠금(스쿠알란)의 3중 보습막"}], "conflicts": [{"pair": "레티놀 + 고함량 AHA / BHA 동시 사용", "desc": "과도한 각질 박리로 피부 장벽이 붕괴되어 접촉성 피부염 위험 (요일별 격일 분리 사용)"}, {"pair": "고함량 순수 비타민C + AHA / BHA 동시 사용", "desc": "강한 산성(low pH) 성분들이 중첩되어 극심한 따가움과 붉은기 유발 (아침/저녁 분리)"}, {"pair": "레티놀/레티날 + 낮 시간 자외선 노출", "desc": "비타민A 유도체는 빛에 산화되며 피부 감광성을 높임 (반드시 밤 사용, 낮 자외선 차단 필수)"}, {"pair": "히드로퀴논 + 물리적 스크럽제", "desc": "약국용 탈색 치료 성분으로 피부에 매우 강한 자극이 되므로 각질제거 병용 절대 금기"}, {"pair": "레티놀 + 임산부 / 수유부 사용", "desc": "비타민A 과다 흡수는 태아 건강에 위험할 수 있으므로 임산부 상담 시 무조건 제외"}]}, "strategy": {"title": "성공적인 고객 상담을 위한 3단계 추천 공식", "steps": [{"step": "STEP 1. 고객의 진짜 피부 고민(Root Cause) 진단", "desc": "단순히 ‘건조하다’는 말 뒤에 숨은 ‘세안 후 속당김’인지 ‘환절기 각질 들뜸’인지 원인을 먼저 파악합니다."}, {"step": "STEP 2. 메커니즘 기반의 2대 성분 페어링 처방", "desc": "문제를 해결할 주성분(Hero Ingredient)과 자극을 완충/증폭할 보조 성분(Buffer)을 짝지어 설명합니다. (예: 레티날+판테놀)"}, {"step": "STEP 3. 구체적인 데일리 루틴과 주의사항 안내", "desc": "아침/저녁 사용 순서, 자외선 차단제 필수 여부, 초기 2주 적응법을 함께 제시하여 고객의 만족도와 신뢰를 완성합니다."}]}};
