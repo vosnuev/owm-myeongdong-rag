@@ -28,7 +28,26 @@
 
 ## 배포
 - Vercel 정적 배포 (`public/` 폴더), 빌드 없음
+- Vercel 프로젝트는 `feat/skincare-guide-web` 브랜치를 보고 있음 (main에도 병합해 두 브랜치 모두 유지)
+
+## 데이터 (노션 제품 DB 연동)
+- 원본: 노션 제품 DB data source `f6c5efb5-ffaa-4723-bff9-c4b55f7dfbc9` (2026-12 기준 1,444행)
+- 제품 데이터는 `public/index.html`의 `const appData` 안에 직접 들어 있음 (빌드 없음 → 스크립트로 갱신)
+- 진열 위치는 `content/locations.json` → `public/locations.js` (`window.productOverrides`)로 분리
+- 제품 사진은 `public/img/{노션 페이지 id}.webp` (공개 노션 spotless-leotard-8ad 페이지에서 수집)
+
+### 갱신 방법
+```
+cd skincare-guide
+python3 tools/sync_notion.py --notion <노션 제품 DB 추출 JSON>
+python3 tools/notion_images.py <이미지 없는 제품 id 목록 JSON> public/img
+```
+- `sync_notion.py`는 26개 성분 섹션을 `핵심 성분` 기준으로 다시 맞추고 `total_prods`를 재계산하며,
+  위치 데이터와 `content/products_snapshot.json`을 함께 만든다. 노션이 비어 있는 값은 기존 값을 지우지 않는다.
+- 새 선케어 제품의 자차 구분은 `--sun-type <id>=무기자차|유기자차|혼합자차`로 고정한다.
 
 ## 알려진 한계
-- 제품 사진은 현재 Unsplash 임시 이미지 (Notion 실제 제품 사진 아님)
+- 제품 사진 3개(바하르 하이드로 페이셜 클렌저, 레필레오 비타민C 24 앰플·골드 콜라겐 5D 마스크)는
+  공개 노션에 사진이 없어 회색 자리로 표시됨
+- 노션에서 `한 줄 특징`이 비어 있는 신규 제품은 `핵심 성분·고민`을 그대로 옮긴 요약 문구를 표시
 - Tailwind CDN 사용 (운영용으로는 빌드 방식 권장)

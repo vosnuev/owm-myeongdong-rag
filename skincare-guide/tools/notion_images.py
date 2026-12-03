@@ -1,6 +1,6 @@
 """Find the first image block of each Notion product page (public site) and download it."""
 import json, sys, time, urllib.request, urllib.parse, os, ssl
-CTX = ssl.create_default_context(cafile='/etc/ssl/cert.pem')
+CTX = ssl.create_default_context()
 
 SITE = "https://spotless-leotard-8ad.notion.site"
 
