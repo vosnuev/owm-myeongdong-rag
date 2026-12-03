@@ -28,6 +28,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ingredient_rules as rules  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML = os.path.join(ROOT, "public", "index.html")
 LOCATIONS_JSON = os.path.join(ROOT, "content", "locations.json")
@@ -152,17 +155,8 @@ def main():
         known.add(pid)
         added.append(prod)
 
-    # ---- rebuild ingredient sections ----
-    section_added = 0
-    for ing, meta in data["ingredients"].items():
-        current = [p["id"] for p in meta.get("products", [])]
-        keep = [pid for pid in current if ing in (master.get(pid, {}).get("ingredients") or [])]
-        keep_set = set(keep)
-        append = [pid for pid in order
-                  if pid not in keep_set and ing in (master[pid].get("ingredients") or [])]
-        section_added += len(append)
-        meta["products"] = [dict(master[pid]) for pid in keep + append]
-        meta["total_prods"] = len(meta["products"])
+    # (ingredient sections are rebuilt further down, after every Notion row — including the
+    #  products we can place by product name — is in appData.all_products)
 
     # ---- pinned sun types - the product lands in the 선케어 cards and the 유기/무기/혼합 sections ----
     for spec in args.sun_type:
@@ -207,8 +201,46 @@ def main():
             if pid in images:
                 prod["image"] = f"/img/{pid}.webp"
         prod.setdefault("category", "미분류")  # display grouping only
+        if master.get(pid, {}).get("sun_type"):
+            prod["sun_type"] = master[pid]["sun_type"]
         all_products.append(prod)
     data["all_products"] = all_products
+
+    # ---- products without a Notion 핵심 성분: place what we can prove from the product name,
+    #      everything else into a 기타 group (tools/ingredient_rules.py holds the rules) ----
+    auto = {"placed": 0, "groups": {}}
+    for prod in all_products:
+        # 노션에 핵심 성분이 있는 행만 '노션 등록'으로 둔다. 없는 행은 규칙으로 다시 계산한다.
+        if (by_id.get(prod["id"]) or {}).get("핵심 성분"):
+            prod.pop("ing_source", None)
+            prod.pop("ing_evidence", None)
+            prod.pop("gsub", None)
+            continue
+        prod.pop("ingredients", None)
+        result = rules.classify(prod.get("name") or "", prod.get("brand") or "", prod.get("category") or "")
+        if result["ingredients"]:
+            prod["ingredients"] = result["ingredients"]
+            prod["ing_source"] = "inferred"
+            prod["ing_evidence"] = result["evidence"]
+            auto["placed"] += 1
+        else:
+            prod["gsub"] = result["group"]
+            auto["groups"][result["group"]] = auto["groups"].get(result["group"], 0) + 1
+
+    # ---- rebuild ingredient sections: curated order first, then new matches by brand/name ----
+    prod_by_id = {p["id"]: p for p in all_products}
+    section_added = 0
+    for ing, meta in data["ingredients"].items():
+        current = [p["id"] for p in meta.get("products", [])]
+        keep = [pid for pid in current
+                if pid in prod_by_id and ing in (prod_by_id[pid].get("ingredients") or [])]
+        keep_set = set(keep)
+        append = [p for p in all_products
+                  if p["id"] not in keep_set and ing in (p.get("ingredients") or [])]
+        append.sort(key=lambda p: f"{p.get('brand') or ''} {p.get('name') or ''}")
+        section_added += len(append)
+        meta["products"] = [dict(prod_by_id[pid]) for pid in keep] + [dict(p) for p in append]
+        meta["total_prods"] = len(meta["products"])
 
     # ---- locations: every row with a 진열 위치 ----
     locations = {}
@@ -236,6 +268,8 @@ def main():
         "all_products_without_ingredient": sum(1 for p in all_products if not p.get("ingredients")),
         "products_in_sections": sum(len(m["products"]) for m in data["ingredients"].values()),
         "sections": len(data["ingredients"]),
+        "auto_classified": auto["placed"],
+        "other_groups": auto["groups"],
         "added_products": len(added),
         "added_product_names": [p["name"] for p in added],
         "field_updates": updated,

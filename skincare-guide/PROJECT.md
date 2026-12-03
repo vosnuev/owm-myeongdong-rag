@@ -33,12 +33,22 @@
 ## 데이터 (노션 제품 DB 연동)
 - 원본: 노션 제품 DB data source `f6c5efb5-ffaa-4723-bff9-c4b55f7dfbc9` (2026-12 기준 1,444행)
 - 제품 데이터는 `public/index.html`의 `const appData` 안에 직접 들어 있음 (빌드 없음 → 스크립트로 갱신)
-- `appData.all_products` = 노션 1,444행 전량(핵심 성분 유무 무관). 왼쪽 메뉴 '전체 제품 목록'과 검색,
-  관리자 설정이 이 목록을 쓴다. 성분이 없는 제품은 값이 있는 항목(브랜드·제형·진열 위치)만 표시하고
-  `한 줄 특징`은 비워 둔다. 카테고리가 없는 행은 화면에서만 '미분류'로 묶는다.
-- `appData.ingredients` = 26개 성분 섹션(핵심 성분이 등록된 199개 제품만). 기존 가이드·치트시트·상담 UI는 그대로 이 데이터를 쓴다.
+- `appData.all_products` = 노션 1,444행 전량. 왼쪽 메뉴 '전체 제품 목록'과 검색,
+  관리자 설정이 이 목록을 쓴다.
+- `appData.ingredients` = 26개 성분 섹션. 노션 `핵심 성분`이 있는 199개 + 제품명·제조사 전성분으로
+  확인한 247개(2026-12 기준, `ing_source: "inferred"`)가 들어 있다.
+- 성분을 확인할 수 없는 998개는 `gsub`(med / supp / beauty / oral / life / etc)로 묶여
+  사이드바 '기타 · 일반/의약품 (성분 미분류)' 아래에 나온다(의약품·건강기능식품·구강·잡화·성분 미확인 화장품).
+- 검색: 사이드바(모바일 포함) 검색창에 입력하면 버튼 없이 오른쪽 화면에 1,444개 전체 결과가 바로 뜬다.
+  띄어쓰기·대소문자 무시(`칼슘본딩` → `칼슘 본딩`), 제품명·브랜드·제형·성분·고민·한 줄 특징을 검색한다.
 - 진열 위치는 `content/locations.json` → `public/locations.js` (`window.productOverrides`)로 분리
 - 제품 사진은 `public/img/{노션 페이지 id}.webp` (공개 노션 spotless-leotard-8ad 페이지에서 수집)
+
+### 자동 분류 규칙
+- `tools/ingredient_rules.py`: 제품명에 성분명이 있으면 해당 성분 섹션으로, 없으면 기타 묶음으로 보낸다.
+  의약품·의료기기·구강용품은 성분 섹션에 넣지 않는다. 추측 매칭 금지.
+- 제조사 전성분으로 확인한 제품은 `OVERRIDES`에 근거 문구와 함께 적는다(예: 닥터멜락신 칼슘 본딩 라인).
+- 분류 결과는 `content/ingredient_classification.json`에 제품별 근거와 함께 남는다.
 
 ### 갱신 방법
 ```
@@ -46,9 +56,10 @@ cd skincare-guide
 python3 tools/sync_notion.py --notion <노션 제품 DB 추출 JSON>
 python3 tools/notion_images.py <이미지 없는 제품 id 목록 JSON> public/img
 ```
-- `sync_notion.py`는 26개 성분 섹션을 `핵심 성분` 기준으로 다시 맞추고 `total_prods`를 재계산하며,
-  `appData.all_products`(전량)와 위치 데이터, `content/products_snapshot.json`을 함께 만든다.
+- `sync_notion.py`는 26개 성분 섹션을 `핵심 성분` + 자동 분류 결과로 다시 맞추고 `total_prods`를
+  재계산하며, `appData.all_products`(전량)와 위치 데이터, `content/products_snapshot.json`을 함께 만든다.
   노션이 비어 있는 값은 기존 값을 지우지 않는다.
+- 이미 들어 있는 데이터에 규칙만 다시 적용하려면 `python3 tools/apply_classification.py`.
 - 새 선케어 제품의 자차 구분은 `--sun-type <id>=무기자차|유기자차|혼합자차`로 고정한다.
 
 ## 알려진 한계
