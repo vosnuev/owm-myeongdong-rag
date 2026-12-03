@@ -33,6 +33,10 @@
 ## 데이터 (노션 제품 DB 연동)
 - 원본: 노션 제품 DB data source `f6c5efb5-ffaa-4723-bff9-c4b55f7dfbc9` (2026-12 기준 1,444행)
 - 제품 데이터는 `public/index.html`의 `const appData` 안에 직접 들어 있음 (빌드 없음 → 스크립트로 갱신)
+- `appData.all_products` = 노션 1,444행 전량(핵심 성분 유무 무관). 왼쪽 메뉴 '전체 제품 목록'과 검색,
+  관리자 설정이 이 목록을 쓴다. 성분이 없는 제품은 값이 있는 항목(브랜드·제형·진열 위치)만 표시하고
+  `한 줄 특징`은 비워 둔다. 카테고리가 없는 행은 화면에서만 '미분류'로 묶는다.
+- `appData.ingredients` = 26개 성분 섹션(핵심 성분이 등록된 199개 제품만). 기존 가이드·치트시트·상담 UI는 그대로 이 데이터를 쓴다.
 - 진열 위치는 `content/locations.json` → `public/locations.js` (`window.productOverrides`)로 분리
 - 제품 사진은 `public/img/{노션 페이지 id}.webp` (공개 노션 spotless-leotard-8ad 페이지에서 수집)
 
@@ -43,7 +47,8 @@ python3 tools/sync_notion.py --notion <노션 제품 DB 추출 JSON>
 python3 tools/notion_images.py <이미지 없는 제품 id 목록 JSON> public/img
 ```
 - `sync_notion.py`는 26개 성분 섹션을 `핵심 성분` 기준으로 다시 맞추고 `total_prods`를 재계산하며,
-  위치 데이터와 `content/products_snapshot.json`을 함께 만든다. 노션이 비어 있는 값은 기존 값을 지우지 않는다.
+  `appData.all_products`(전량)와 위치 데이터, `content/products_snapshot.json`을 함께 만든다.
+  노션이 비어 있는 값은 기존 값을 지우지 않는다.
 - 새 선케어 제품의 자차 구분은 `--sun-type <id>=무기자차|유기자차|혼합자차`로 고정한다.
 
 ## 알려진 한계
