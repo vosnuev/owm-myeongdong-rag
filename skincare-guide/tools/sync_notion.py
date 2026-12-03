@@ -11,9 +11,11 @@ What it does
 2. Adds Notion products that carry 핵심 성분 but are not in the guide yet.
 3. Rebuilds each of the 26 ingredient sections so that a product appears in exactly the
    sections of its 핵심 성분 list (existing order kept, new products appended).
-4. Writes content/locations.json (every Notion row with a 진열 위치) and
+4. Rebuilds appData.all_products — every Notion row (1,444), ingredient or not — so the
+   product index, search and admin settings can reach products without 핵심 성분.
+5. Writes content/locations.json (every Notion row with a 진열 위치) and
    public/locations.js (window.productOverrides) from the same export.
-5. Writes content/products_snapshot.json, the compact product snapshot used for review.
+6. Writes content/products_snapshot.json, the compact product snapshot used for review.
 
 Usage
 -----
@@ -182,6 +184,32 @@ def main():
     for p in data["sun_products"]:
         p.setdefault("sun_type", master[p["id"]].get("sun_type"))
 
+    # ---- every Notion row, ingredient or not: the full product index ----
+    # Products keep only the values Notion actually holds; nothing is invented.
+    all_products = []
+    for r in rows:
+        pid, props = r["id"], r["properties"]
+        base = master.get(pid)
+        if base:
+            prod = {k: base[k] for k in ("id", "name", "brand", "category", "feature", "concerns", "ingredients", "image", "sun_type") if base.get(k)}
+            prod["id"] = pid
+        else:
+            prod = {"id": pid, "name": props.get("제품명") or "",
+                    "brand": props.get("브랜드") or bracket_brand(props.get("제품명"))}
+            if props.get("카테고리"):
+                prod["category"] = props["카테고리"]
+            if props.get("핵심 성분"):
+                prod["ingredients"] = list(props["핵심 성분"])
+            if props.get("고민"):
+                prod["concerns"] = list(props["고민"])
+            if props.get("한 줄 특징"):
+                prod["feature"] = props["한 줄 특징"]
+            if pid in images:
+                prod["image"] = f"/img/{pid}.webp"
+        prod.setdefault("category", "미분류")  # display grouping only
+        all_products.append(prod)
+    data["all_products"] = all_products
+
     # ---- locations: every row with a 진열 위치 ----
     locations = {}
     for r in rows:
@@ -204,6 +232,8 @@ def main():
         "notion_rows": len(rows),
         "sun_products": len(data["sun_products"]),
         "guide_products": len(master),
+        "all_products": len(all_products),
+        "all_products_without_ingredient": sum(1 for p in all_products if not p.get("ingredients")),
         "products_in_sections": sum(len(m["products"]) for m in data["ingredients"].values()),
         "sections": len(data["ingredients"]),
         "added_products": len(added),
