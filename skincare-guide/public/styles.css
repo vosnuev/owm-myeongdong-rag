@@ -151,7 +151,9 @@ input {
   }
 
   /* no iOS zoom on focus */
-  #searchInput {
+  #searchInput,
+  #mainSearchInput,
+  #otherSearchInput {
     font-size: 16px !important;
     padding-top: 10px;
     padding-bottom: 10px;
