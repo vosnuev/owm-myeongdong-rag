@@ -374,6 +374,7 @@
       isSpecial = true;
       isSunscreenSpecial = false;
       lastView = { type: "admin" };
+      clearSearchInput();
       document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active-nav'));
       const navBtn = document.getElementById('nav-admin-recommendations');
       if (navBtn) navBtn.classList.add('active-nav');
@@ -487,6 +488,7 @@
       isSunscreenSpecial = false;
       isSearching = false;
       lastView = { type: "overview" };
+      clearSearchInput();
       activeKey = "overview";
       document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active-nav'));
       const navBtn = document.getElementById('nav-overview');
@@ -723,6 +725,7 @@
       isSunscreenSpecial = false;
       isSearching = false;
       lastView = { type: "all" };
+      clearSearchInput();
       document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active-nav'));
       const navBtn = document.getElementById('nav-all-products');
       if (navBtn) navBtn.classList.add('active-nav');
@@ -768,6 +771,7 @@
       isSunscreenSpecial = false;
       isSearching = false;
       lastView = { type: "ingredient", name: ingName };
+      clearSearchInput();
       activeKey = ingName;
       selectedTexture = "전체";
       const data = appData.ingredients[ingName];
@@ -890,6 +894,7 @@
       isSpecial = true;
       isSunscreenSpecial = true;
       lastView = { type: "sun" };
+      clearSearchInput();
 
       document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active-nav'));
       const activeBtn = document.getElementById('nav-sunscreen');
@@ -1097,6 +1102,7 @@
       isSpecial = true;
       isSunscreenSpecial = false;
       lastView = { type: "special", key: viewKey };
+      clearSearchInput();
       activeKey = viewKey;
 
       document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active-nav'));
@@ -1207,6 +1213,15 @@
         if (nextIdx >= allIngredients.length) nextIdx = 0;
         selectIngredient(allIngredients[nextIdx]);
       }
+    }
+
+    // 다른 화면으로 이동하면 검색어를 비운다 (사이드바 검색창과 결과 상태를 함께 정리)
+    function clearSearchInput() {
+      filteredQuery = "";
+      const side = document.getElementById("searchInput");
+      if (side && side.value) side.value = "";
+      if (isSearching) isSearching = false;
+      renderSidebar();
     }
 
     function handleSearch(val) {
@@ -1487,6 +1502,7 @@
       otherQuery = "";
       otherLimit = 60;
       lastView = { type: "other", key: otherGroup };
+      clearSearchInput();
       document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active-nav'));
       const navBtn = document.getElementById("nav-other-" + otherGroup);
       if (navBtn) navBtn.classList.add('active-nav');
