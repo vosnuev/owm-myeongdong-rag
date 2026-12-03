@@ -1,0 +1,739 @@
+/*
+  ================================================================
+  빠른 디자인 수정 안내
+  ================================================================
+
+  이 파일에서 바로 바꾸는 공통 디자인
+  - 전체 기본 폰트 / 기본 글자색: 아래 GLOBAL TYPOGRAPHY
+  - 스크롤바: CUSTOM SCROLLBAR
+  - 선택된 사이드바 메뉴: SIDEBAR NAVIGATION
+  - 모바일 메뉴 / 반응형 글자 크기: MOBILE / DESKTOP RESPONSIVE
+  - 모바일 하단 메뉴와 작용 단계 구분선: MOBILE BOTTOM NAV
+
+  참고: 화면 안쪽의 많은 글자는 index.html 안의 Tailwind 클래스로 꾸며져 있습니다.
+  - 글자색 검색: text-[#색상코드]
+  - 글자크기 검색: text-xs, text-sm, text-[15px] 등
+  - 폰트 굵기 검색: font-medium, font-bold, font-extrabold
+  - 주요 화면 위치: MOBILE HEADER / SIDEBAR / BREADCRUMB / MAIN CONTENT /
+    PRODUCT LIST / MOBILE BOTTOM NAV 주석을 index.html에서 검색하세요.
+*/
+
+/* ================================================================
+   GLOBAL TYPOGRAPHY · 전체 기본 폰트와 기본 글자색
+   body / button / input에 별도 폰트가 지정되지 않은 글자가 적용됩니다.
+   ================================================================ */
+body,
+button,
+input {
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', system-ui, Roboto, sans-serif;
+  background-color: #FAF8F5;
+  color: #1E2420;
+}
+
+/* ================================================================
+   CUSTOM SCROLLBAR · 사이드바와 본문 스크롤바
+   ================================================================ */
+.custom-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #D5CEBE;
+  border-radius: 4px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B8B0A0;
+}
+
+/* ================================================================
+   SIDEBAR NAVIGATION · 현재 선택된 왼쪽 메뉴와 필터 버튼
+   ================================================================ */
+.active-nav {
+  background-color: #EEF3EE !important;
+  color: #314634 !important;
+  font-weight: 700 !important;
+  border-left: 3px solid #4E6B52 !important;
+}
+
+.texture-pill-active {
+  background-color: #4E6B52 !important;
+  color: #FFFFFF !important;
+  border-color: #4E6B52 !important;
+}
+
+/* ================================================================
+   LAYOUT · 앱 전체 높이
+   ================================================================ */
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+
+/* Keep the nested content pane scrollable inside the fixed app shell. */
+.app-shell > .flex-grow,
+.app-shell main {
+  min-height: 0;
+}
+
+#mainContainer {
+  min-height: 0;
+  height: 0;
+  flex: 1 1 0%;
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+#sidebar {
+  height: calc(100dvh - var(--hdr, 0px));
+  max-height: calc(100dvh - var(--hdr, 0px));
+  min-height: 0;
+  overflow: hidden;
+}
+
+#sidebar nav {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* ================================================================
+   MOBILE RESPONSIVE · 모바일 헤더, 사이드바, 검색창, 하단 여백
+   1023px 이하 화면에 적용됩니다.
+   ================================================================ */
+@media (max-width: 1023px) {
+  .mobile-only {
+    display: block;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  html body {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* one step larger text for readability on phones */
+  html body .text-xs {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  html body .text-\[11px\] {
+    font-size: 12.5px;
+  }
+
+  html body .text-\[10px\] {
+    font-size: 11.5px;
+  }
+
+  html body .text-\[9px\] {
+    font-size: 11px;
+  }
+
+  html body .text-sm {
+    font-size: 15px;
+  }
+
+  /* no iOS zoom on focus */
+  #searchInput {
+    font-size: 16px !important;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  /* thumb-friendly sidebar items */
+  #sidebar button {
+    min-height: 44px;
+  }
+
+  #sidebar {
+    width: 86vw;
+    max-width: 360px;
+    height: calc(100dvh - var(--hdr, 0px));
+    max-height: calc(100dvh - var(--hdr, 0px));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  #sidebar nav {
+    height: 0;
+    flex: 1 1 auto;
+    overflow-y: scroll;
+    touch-action: pan-y;
+  }
+
+  /* drawer + overlay start below the header so the hamburger stays tappable */
+  #sidebar,
+  #mobileOverlay {
+    top: var(--hdr, 0px) !important;
+  }
+
+  body.sidebar-open .ham .i-menu {
+    display: none;
+  }
+
+  body.sidebar-open .ham .i-close {
+    display: block;
+  }
+
+  #textureFilterBar button {
+    padding: 8px 14px;
+  }
+
+  #mainContainer {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-header {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+
+  .mobile-scroll-x {
+    scrollbar-width: none;
+  }
+
+  .mobile-scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Plain framework navigation: active state uses text only, not a card. */
+#sidebar .nav-plain.active-nav {
+  background: transparent !important;
+  border-left: 0 !important;
+  color: #314634 !important;
+}
+
+/* MOBILE HEADER · 햄버거 버튼의 닫기 아이콘 */
+.ham .i-close {
+  display: none;
+}
+
+/* ================================================================
+   DESKTOP RESPONSIVE · PC에서 읽기 쉽게 조정하는 작은 글자
+   ================================================================ */
+@media (min-width: 1024px) {
+  html body .text-xs {
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  html body .text-\[11px\] {
+    font-size: 12.5px;
+  }
+
+  html body .text-\[10px\] {
+    font-size: 11.5px;
+  }
+
+  html body .text-\[9px\] {
+    font-size: 11px;
+  }
+
+  html body .text-sm {
+    font-size: 15px;
+  }
+}
+
+/* DESKTOP SIDEBAR · PC에서 왼쪽 사이드바 접기 */
+@media (min-width: 1024px) {
+  body.sidebar-collapsed #sidebar {
+    display: none !important;
+  }
+}
+
+/* ================================================================
+   MOBILE BOTTOM NAV · 모바일 하단 이전/카테고리/다음 메뉴
+   ================================================================ */
+.bottom-bar {
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+/* MECHANISM STEPS · 작용 원리 단계 사이의 점선 */
+.mech-step + .mech-step {
+  border-top: 1px dashed #E2DCCF;
+}
+
+/* ================================================================
+   OVERVIEW PAGE · 6대 피부 고민군 한눈에 보기
+   index.html의 showOverview()가 생성하는 화면입니다.
+   이 영역의 폰트·색상·카드 모양은 아래에서 직접 수정하세요.
+   ================================================================ */
+.overview-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* OVERVIEW TITLE · Framework Overview 작은 영문 제목 */
+.overview-eyebrow {
+  display: block;
+  color: #4E6B52;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* OVERVIEW TITLE · 6대 피부 고민군 메인 제목 */
+.overview-title {
+  margin: 0.25rem 0 0;
+  color: #1E2420;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+/* OVERVIEW DESCRIPTION · 제목 아래 설명 문장 */
+.overview-description {
+  margin: 0.2rem 0 0;
+  color: #525B54;
+  font-size: 14.4px;
+  line-height: 1.625;
+}
+
+/* OVERVIEW GRID · 카테고리 카드 배치 */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+/* OVERVIEW CARD · 각 피부 고민 카테고리 카드 */
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.25rem;
+  background: #FFFFFF;
+  border: 1px solid #E8E4DB;
+  border-radius: 0.8rem;
+  box-shadow: 0 1px 2px rgb(30 36 32 / 0.05);
+}
+
+/* OVERVIEW CARD TITLE · 카드 안 카테고리명 */
+.overview-card-title {
+  margin: 0;
+  color: #1E2420;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* OVERVIEW CARD TARGET · 핵심 타깃 설명 */
+.overview-card-target {
+  color: #525B54;
+  font-size: 14.4px;
+  line-height: 1.625;
+}
+
+.overview-card-target-label {
+  color: #4E6B52;
+  font-weight: 700;
+}
+
+/* OVERVIEW CARD INGREDIENTS · 포함 성분 영역 */
+.overview-card-ingredients {
+  padding-top: 0.7rem;
+  border-top: 1px solid #EFEBE2;
+}
+
+.overview-ingredient-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+/* OVERVIEW INGREDIENT BUTTON · 카드 안 성분 버튼 */
+.overview-ingredient-button {
+  padding: 0.375rem 0.75rem;
+  color: #1E2420;
+  font-size: 12.8px;
+  font-weight: 500;
+  line-height: 1.5;
+  background: #FAF8F5;
+  border: 1px solid #E8E4DB;
+  border-radius: 9999px;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.overview-ingredient-button:hover {
+  color: #314634;
+  background: #FFFFFF;
+  border-color: #4E6B52;
+}
+
+@media (max-width: 1279px) {
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .overview-page {
+    gap: 1rem;
+  }
+
+  .overview-title {
+    font-size: 24px;
+  }
+
+  .overview-description {
+    font-size: 13px;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================================================
+   INGREDIENT DETAIL PAGE · 성분을 눌렀을 때 나오는 상세 화면
+   제목·작용 원리·상담 요약·추천 제품 영역은 이 블록에서 수정하세요.
+   ================================================================ */
+.ingredient-page {
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+.ingredient-header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid #E8E4DB;
+}
+
+.ingredient-header-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px;
+}
+
+.ingredient-category {
+  color: #4E6B52;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ingredient-title {
+  margin: 4px 0 0;
+  color: #1E2420;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.ingredient-subtitle {
+  margin-top: 4px;
+  color: #737D76;
+  font-size: 16px;
+}
+
+.ingredient-concerns {
+  margin-top: 16px;
+}
+
+.ingredient-concerns-label {
+  margin-bottom: 6px;
+  color: #737D76;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ingredient-concerns-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.ingredient-concern-tag {
+  padding: 4px 12px;
+  color: #1E2420;
+  font-size: 14px;
+  background: #FFFFFF;
+  border: 1px solid #E8E4DB;
+  border-radius: 6px;
+}
+
+.texture-filter-hint {
+  display: none;
+  margin-top: 6px;
+  color: #737D76;
+  font-size: 11px;
+  text-align: right;
+}
+
+.ingredient-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+}
+
+.ingredient-section {
+  padding: 24px 0;
+}
+
+.ingredient-section--guidance,
+.ingredient-section--counsel {
+  border-bottom: 1px solid #E8E4DB;
+}
+
+.ingredient-section-heading {
+  margin-bottom: 12px;
+}
+
+.ingredient-section-eyebrow {
+  color: #4E6B52;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ingredient-section-title {
+  margin: 2px 0 0;
+  color: #1E2420;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.ingredient-mechanism-list,
+.ingredient-counsel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ingredient-mechanism-step {
+  display: flex;
+  gap: 12px;
+}
+
+.ingredient-mechanism-number {
+  flex: 0 0 28px;
+  color: #4E6B52;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ingredient-mechanism-ko,
+.ingredient-effect-ko {
+  color: #1E2420;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ingredient-mechanism-en,
+.ingredient-effect-en {
+  margin-top: 2px;
+  color: #737D76;
+  font-size: 15px;
+}
+
+.ingredient-effect {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #E8E4DB;
+}
+
+.ingredient-effect-label,
+.ingredient-counsel-label {
+  margin-bottom: 2px;
+  color: #4E6B52;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ingredient-counsel-ko,
+.ingredient-counsel-en {
+  color: #1E2420;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.ingredient-counsel-en {
+  color: #737D76;
+  font-size: 15px;
+}
+
+.ingredient-texture-filter {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  overflow-x: auto;
+  border-bottom: 1px solid #E8E4DB;
+}
+
+.ingredient-texture-filter-button {
+  flex-shrink: 0;
+  padding: 0 0 6px;
+  color: #737D76;
+  font-size: 15px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ingredient-texture-filter-button:hover,
+.ingredient-texture-filter-button.is-active {
+  color: #1E2420;
+}
+
+.ingredient-texture-filter-button.is-active {
+  border-bottom-color: #4E6B52;
+  font-weight: 700;
+}
+
+.ingredient-products-grid {
+  border-top: 0;
+}
+
+.ingredient-mechanism-mobile {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  background: #FAF8F5;
+  border: 1px solid #EFEBE2;
+  border-radius: 12px;
+}
+
+.ingredient-mechanism-mobile-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.ingredient-mechanism-mobile-number {
+  flex: 0 0 24px;
+  color: #4E6B52;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ingredient-mechanism-mobile-ko {
+  color: #1E2420;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ingredient-mechanism-mobile-en {
+  margin-top: 2px;
+  color: #737D76;
+  font-size: 12px;
+}
+
+.ingredient-mechanism-summary {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: rgb(238 243 238 / 60%);
+  border-radius: 12px;
+}
+
+.ingredient-mechanism-summary-label {
+  margin-bottom: 2px;
+  color: #4E6B52;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ingredient-mechanism-summary-text {
+  color: #1E2420;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+@media (max-width: 1023px) {
+  .ingredient-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ingredient-section--counsel {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .ingredient-header-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .ingredient-concern-tag {
+    padding: 3px 7px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .texture-filter-hint {
+    display: block;
+  }
+
+  .sunscreen-recommend-heading {
+    display: block;
+  }
+
+  .sunscreen-recommend-heading span {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  #textureFilterBar {
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+
+  #textureFilterBar button {
+    scroll-snap-align: start;
+  }
+
+  .ingredient-title {
+    font-size: 30px;
+  }
+}
+
+/* SUNSCREEN COMPARISON TABLE · 한국어 아래에 손님용 영어를 함께 표시 */
+.sunscreen-table-english {
+  display: block;
+  margin-top: 3px;
+  color: #737D76;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.sunscreen-table-subline {
+  color: #737D76;
+  font-size: 11px;
+  font-weight: 400;
+}
