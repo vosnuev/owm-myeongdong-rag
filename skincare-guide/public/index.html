@@ -1450,6 +1450,8 @@
       searchQuery = q;
       searchMatched = searchProducts(q);
       searchLimit = 60;
+      const mainInput = document.getElementById("mainSearchInput");
+      if (mainInput && !opts.keepFocus && mainInput.value !== q) mainInput.value = q;
       document.getElementById("breadcrumbCat").textContent = "SEARCH";
       document.getElementById("breadcrumbIng").textContent = `‘${q}’ 전체 제품 검색`;
       afterRender();
