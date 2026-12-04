@@ -620,7 +620,7 @@
       const list = (names || []).filter(Boolean).slice(0, limit);
       if (!list.length) return "";
       return `<div class="ing-chips ${extraClass}">${list.map(name =>
-        `<button type="button" class="ing-tag" onclick="event.stopPropagation(); selectIngredient('${adminAttr(name)}')"
+        `<button type="button" class="ing-tag" onclick="event.stopPropagation(); closeProductDetail(); selectIngredient('${adminAttr(name)}')"
           title="${adminAttr(name)} 성분 가이드" aria-label="${adminAttr(name)} 성분 가이드 열기">${adminAttr(ingTagLabel(name))}</button>`).join("")}</div>`;
     }
     function productRow(p) {

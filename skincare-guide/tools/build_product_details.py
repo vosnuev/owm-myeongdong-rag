@@ -84,6 +84,11 @@ def short(text, n=72):
     return cut.rstrip(' ,·-') + '…'
 
 
+def upper_first(text):
+    text = (text or '').strip()
+    return text[:1].upper() + text[1:] if text else text
+
+
 def strip_bullet(s):
     return re.sub(r'^[•·\-\s]+', '', s).strip()
 
@@ -440,7 +445,7 @@ def build(app, notion, parsed):
             for i, ko in enumerate(pairs[:2]):
                 pair_ko.append(short(ko, 80))
                 if i < len(pairs_en) and pairs_en[i]:
-                    pair_en.append(short(pairs_en[i], 100))
+                    pair_en.append(upper_first(short(pairs_en[i], 150)))
 
         # ---- 2) 성분이 등록된 제품
         if not fx_ko and ings:
