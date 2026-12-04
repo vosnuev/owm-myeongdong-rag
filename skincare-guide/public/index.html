@@ -610,13 +610,27 @@
     function isAdminRecommended(productId) {
       return typeof Consult !== "undefined" && Consult.getRecommendedProductIds().includes(productId);
     }
+    // 핵심 성분 태그(카드·상세 공용) — 최대 3개, 누르면 성분 가이드로 이동
+    function ingTagLabel(name) {
+      const base = String(name || "").split("(")[0].trim();
+      const short = base.length > 7 && base.includes("·") ? base.split("·")[0].trim() : base;
+      return short.length > 9 ? short.slice(0, 8) + "…" : short;
+    }
+    function ingChips(names, limit = 3, extraClass = "") {
+      const list = (names || []).filter(Boolean).slice(0, limit);
+      if (!list.length) return "";
+      return `<div class="ing-chips ${extraClass}">${list.map(name =>
+        `<button type="button" class="ing-tag" onclick="event.stopPropagation(); selectIngredient('${adminAttr(name)}')"
+          title="${adminAttr(name)} 성분 가이드" aria-label="${adminAttr(name)} 성분 가이드 열기">${adminAttr(ingTagLabel(name))}</button>`).join("")}</div>`;
+    }
     function productRow(p) {
       const cat = p.category || "미분류";
       return `
-        <div class="product-row py-4 flex items-start gap-4" data-id="${p.id}" onclick="typeof openProductEditor === 'function' && openProductEditor('${p.id}')">
+        <div class="product-row py-4 flex items-start gap-4" data-id="${p.id}" role="button" tabindex="0" onclick="openProductDetail('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${p.id}')}">
           <div class="w-28 shrink-0 text-center">
             <div class="w-28 h-28 rounded-md overflow-hidden bg-[#F1EDE5]">${productImg(p)}</div>
             <div class="mt-2 ${p.category ? "text-[15px] font-semibold" : "text-[13px] font-medium text-[#A3ADA5]"}" style="${p.category ? `color:${categoryColor(cat)}` : ""}">${cat}${p.sun_type ? `<br>${p.sun_type === "혼합자차" ? "Hybrid · 혼합자차" : p.sun_type}` : ""}</div>
+            ${ingChips(p.ingredients, 3, "mt-1.5")}
           </div>
           <div class="min-w-0 flex-grow">
             <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
@@ -1602,6 +1616,99 @@
         </div>`;
     }
 
+    // ---------- 제품 상세 (한글 · English) ----------
+    let pdCache = null, pdPromise = null, pdToken = 0;
+    const PD_SECTIONS = [
+      ["fx", "효과 · 기능", "Effects & Benefits"],
+      ["who", "추천 대상", "Recommended for"],
+      ["pair", "같이 쓰면 좋은 제품", "Pairs well with"]
+    ];
+    function loadProductDetails() {
+      if (pdCache) return Promise.resolve(pdCache);
+      if (!pdPromise) {
+        pdPromise = fetch("product-details.json", { cache: "force-cache" })
+          .then(r => (r.ok ? r.json() : {}))
+          .then(json => (pdCache = json || {}))
+          .catch(() => (pdCache = {}));
+      }
+      return pdPromise;
+    }
+    function productById(id) {
+      return ALL_PRODUCTS.find(product => product.id === id) || null;
+    }
+    function pdList(items, cls) {
+      const list = (items || []).filter(line => line && String(line).trim());
+      if (!list.length) return "";
+      return `<ul class="${cls}">${list.map(line => `<li>${adminAttr(line)}</li>`).join("")}</ul>`;
+    }
+    function renderProductDetail(p, d) {
+      const cat = p.category || "미분류";
+      const price = d && d.price ? `${Number(d.price).toLocaleString("ko-KR")}원` : "";
+      const loc = typeof productLocationValue === "function" ? productLocationValue(p.id) : "";
+      const ings = (p.ingredients || []);
+      const fallback = {
+        fx: { ko: [p.feature || ""], en: [] },
+        who: { ko: (p.concerns || []), en: [] },
+        pair: { ko: [], en: [] }
+      };
+      const data = d || fallback;
+      const sections = PD_SECTIONS.map(([key, koTitle, enTitle]) => {
+        const block = data[key] || {};
+        return `<section class="pd-sec">
+          <h3 class="pd-sec-title">${koTitle}<span>${enTitle}</span></h3>
+          ${pdList(block.ko, "pd-ko")}
+          ${pdList(block.en, "pd-en")}
+        </section>`;
+      }).join("");
+      return `
+        <div class="pd-head">
+          <div class="pd-thumb">${productImg(p)}</div>
+          <div class="pd-headtext">
+            <div class="pd-brand">${adminAttr(p.brand || "")}</div>
+            <h2 id="pdTitle" class="pd-name">${adminAttr(p.name || "")}</h2>
+            <div class="pd-meta">
+              <span class="pd-cat" style="color:${categoryColor(cat)}">${adminAttr(cat)}${p.sun_type ? ` · ${adminAttr(p.sun_type)}` : ""}</span>
+              ${price ? `<span class="pd-price">${price}</span>` : ""}
+            </div>
+            ${loc ? `<div class="pd-loc">📍 ${adminAttr(loc)}</div>` : `<div class="pd-loc pd-loc-empty">진열 위치 미등록</div>`}
+          </div>
+        </div>
+        ${ings.length ? `<div class="pd-tags">${ingChips(ings, 6)}</div>` : ""}
+        ${sections.replace('<ul class="pd-ko"></ul>', "")}
+        ${d && d.note ? `<p class="pd-note">${adminAttr(d.note)}</p>` : ""}
+        <p class="pd-foot">성분 태그를 누르면 해당 성분 가이드로 이동합니다. · Tap an ingredient to open its guide.</p>`;
+    }
+    function openProductDetail(id) {
+      const p = productById(id);
+      if (!p) return;
+      const overlay = document.getElementById("pdOverlay");
+      const body = document.getElementById("pdBody");
+      if (!overlay || !body) return;
+      const token = ++pdToken;
+      body.innerHTML = `<div class="pd-loading">제품 정보를 불러오는 중…</div>`;
+      overlay.hidden = false;
+      requestAnimationFrame(() => overlay.classList.add("open"));
+      document.body.classList.add("pd-lock");
+      loadProductDetails().then(map => {
+        if (token !== pdToken) return;
+        body.innerHTML = renderProductDetail(p, map[id] || null);
+        body.scrollTop = 0;
+        const closeBtn = overlay.querySelector(".pd-close");
+        if (closeBtn) try { closeBtn.focus({ preventScroll: true }); } catch (e) {}
+      });
+    }
+    function closeProductDetail() {
+      const overlay = document.getElementById("pdOverlay");
+      if (!overlay || overlay.hidden) return;
+      pdToken++;
+      overlay.classList.remove("open");
+      document.body.classList.remove("pd-lock");
+      setTimeout(() => { if (!overlay.classList.contains("open")) overlay.hidden = true; }, 180);
+    }
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeProductDetail();
+    });
+
     // Init
     const allProductTotal = ALL_PRODUCTS.length;
     const navAllCount = document.getElementById("navAllCount");
@@ -1611,6 +1718,14 @@
     renderSidebar();
     showOverview();
   </script>
+  <!-- PRODUCT DETAIL (한글 · English) -->
+  <div id="pdOverlay" class="pd-overlay" hidden onclick="if (event.target === this) closeProductDetail()">
+    <div class="pd-sheet" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+      <div class="pd-grab" aria-hidden="true"></div>
+      <button type="button" class="pd-close" onclick="closeProductDetail()" aria-label="닫기 / Close">✕</button>
+      <div id="pdBody" class="pd-body"></div>
+    </div>
+  </div>
   <script src="consult.js"></script>
 </body>
 </html>

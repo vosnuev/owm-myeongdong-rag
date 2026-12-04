@@ -67,3 +67,22 @@ python3 tools/notion_images.py <이미지 없는 제품 id 목록 JSON> public/i
   공개 노션에 사진이 없어 회색 자리로 표시됨
 - 노션에서 `한 줄 특징`이 비어 있는 신규 제품은 `핵심 성분·고민`을 그대로 옮긴 요약 문구를 표시
 - Tailwind CDN 사용 (운영용으로는 빌드 방식 권장)
+
+## 제품 상세 (한글 · English) — 2026-12-04
+
+- 제품 카드(검색 결과·성분별 목록·전체 목록·기타 목록)를 누르면 상세 모달이 열린다.
+  상단에 사진·브랜드·제품명·카테고리·가격·진열 위치·핵심 성분 태그, 본문에
+  **효과·기능 / 추천 대상 / 같이 쓰면 좋은 제품**을 한글과 영어로 함께 보여 준다.
+- 카드 왼쪽 사진 아래 카테고리 밑에 핵심 성분 태그를 최대 3개 표시하고, 태그를 누르면
+  해당 성분 가이드(`selectIngredient`)로 이동한다(`event.stopPropagation()`으로 모달과 분리).
+- 상세 데이터는 `public/product-details.json`(1,444개, 약 870KB)이고 첫 클릭 때 한 번만 받아 캐시한다.
+  각 항목: `price`, `src`, `fx`/`who`/`pair` 각각 `{ko:[], en:[]}`, 성분 미등록 제품은 `note`.
+- 생성 근거(`src`): 노션 페이지 본문 파싱 234 · 핵심 성분 가이드 지식 240 · 제품명 제형 인식 376 ·
+  품목 인식 393 · 그룹 기본 안내 201. 노션 본문이 없는 제품은 지어내지 않고
+  제품명·카테고리·성분 가이드 범위에서만 쓴다.
+- 다시 만들기:
+  ```
+  python3 tools/build_product_details.py            # public/index.html + content/notion_details.json + content/notion_prices.json
+  ```
+  `content/notion_details.json`은 노션 제품 DB 페이지 본문(`notion pages inspect`)에서 뽑은
+  상담 포인트·추천 대상·함께 쓰면 좋은 제품·성분표이고, `content/notion_prices.json`은 노션 `가격` 값이다.

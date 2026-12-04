@@ -739,3 +739,311 @@ input {
   font-size: 11px;
   font-weight: 400;
 }
+
+/* ---------- 제품 카드 성분 태그 ---------- */
+.ing-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+}
+
+.ing-tag {
+  display: block;
+  max-width: 100%;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid #D7E2D3;
+  background: #EEF3EE;
+  color: #3D6642;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ing-tag:active {
+  background: #DDE9DB;
+}
+
+/* ---------- 제품 상세 (한글 · English) ---------- */
+body.pd-lock {
+  overflow: hidden;
+}
+
+.pd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(30, 36, 32, 0.45);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.pd-overlay[hidden] {
+  display: none;
+}
+
+.pd-overlay.open {
+  opacity: 1;
+}
+
+.pd-sheet {
+  position: relative;
+  width: 100%;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  background: #FAF8F5;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -8px 32px rgba(30, 36, 32, 0.18);
+  transform: translateY(12px);
+  transition: transform 0.18s ease;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pd-overlay.open .pd-sheet {
+  transform: translateY(0);
+}
+
+.pd-grab {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: #D8D2C6;
+  margin: 8px auto 2px;
+  flex: none;
+}
+
+.pd-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid #E4DFD4;
+  background: #FFFFFF;
+  color: #525B54;
+  font-size: 15px;
+  line-height: 1;
+  z-index: 2;
+}
+
+.pd-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 10px 18px 22px;
+}
+
+.pd-loading {
+  padding: 48px 0 56px;
+  text-align: center;
+  color: #737D76;
+  font-size: 14px;
+}
+
+.pd-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding-right: 34px;
+}
+
+.pd-thumb {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #F1EDE5;
+}
+
+.pd-headtext {
+  min-width: 0;
+  flex: 1;
+}
+
+.pd-brand {
+  font-size: 12px;
+  color: #737D76;
+}
+
+.pd-name {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #1E2420;
+}
+
+.pd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+
+.pd-cat {
+  font-weight: 700;
+}
+
+.pd-price {
+  font-weight: 800;
+  color: #1E2420;
+}
+
+.pd-loc {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #4E6B52;
+  line-height: 1.45;
+}
+
+.pd-loc-empty {
+  font-weight: 500;
+  color: #A3ADA5;
+}
+
+.pd-tags {
+  margin-top: 12px;
+}
+
+.pd-tags .ing-chips {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pd-tags .ing-tag {
+  max-width: 46%;
+  font-size: 11.5px;
+  padding: 3px 9px;
+  background: #FFFFFF;
+}
+
+.pd-sec {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #ECE7DC;
+}
+
+.pd-sec-title {
+  margin: 0 0 7px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #314634;
+}
+
+.pd-sec-title span {
+  display: block;
+  margin-top: 1px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8FA08F;
+}
+
+.pd-ko,
+.pd-en {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pd-ko li {
+  position: relative;
+  padding-left: 11px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #1E2420;
+}
+
+.pd-ko li + li {
+  margin-top: 4px;
+}
+
+.pd-ko li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #A3B59D;
+}
+
+.pd-en {
+  margin-top: 6px;
+}
+
+.pd-en li {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #737D76;
+}
+
+.pd-en li + li {
+  margin-top: 2px;
+}
+
+.pd-note {
+  margin: 14px 0 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #F4F0E8;
+  border: 1px solid #E8E4DB;
+  font-size: 11.5px;
+  color: #8C6D23;
+}
+
+.pd-foot {
+  margin: 14px 0 0;
+  font-size: 11px;
+  color: #A3ADA5;
+}
+
+@media (min-width: 768px) {
+  .pd-overlay {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .pd-sheet {
+    max-width: 560px;
+    max-height: 82vh;
+    border-radius: 16px;
+  }
+
+  .pd-grab {
+    display: none;
+  }
+}
+
+.product-row {
+  cursor: pointer;
+}
+
+.product-row:hover {
+  background: #F7F4EC;
+}
+
+@media (max-width: 767px) {
+  .ing-tag {
+    font-size: 10px;
+    padding: 1px 4px;
+  }
+}
