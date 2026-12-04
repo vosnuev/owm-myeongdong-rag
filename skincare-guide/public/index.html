@@ -1626,7 +1626,7 @@
     function loadProductDetails() {
       if (pdCache) return Promise.resolve(pdCache);
       if (!pdPromise) {
-        pdPromise = fetch("product-details.json", { cache: "force-cache" })
+        pdPromise = fetch("product-details.json", { cache: "no-cache" })
           .then(r => (r.ok ? r.json() : {}))
           .then(json => (pdCache = json || {}))
           .catch(() => (pdCache = {}));
