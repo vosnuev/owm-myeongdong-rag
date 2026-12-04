@@ -468,8 +468,8 @@ def build(app, notion, parsed):
                     src = 'item'
                     label, kfx, kfx_en, kwho, kwho_en = item
                     item_label = label
-                    fx_ko.append(f'{label} — {kfx}')
-                    fx_en.append(f'{label}: {kfx_en}')
+                    fx_ko.append(kfx)
+                    fx_en.append(upper_first(kfx_en))
                     who_ko.append(kwho)
                     who_en.append(kwho_en)
                 else:
@@ -503,8 +503,8 @@ def build(app, notion, parsed):
                     src = 'item'
                     label, kfx, kfx_en, kwho, kwho_en = item
                     item_label = label
-                    fx_ko.append(f'{label} — {kfx}')
-                    fx_en.append(f'{label}: {kfx_en}')
+                    fx_ko.append(kfx)
+                    fx_en.append(upper_first(kfx_en))
                     who_ko.append(kwho)
                     who_en.append(kwho_en)
                 else:
@@ -547,7 +547,16 @@ def build(app, notion, parsed):
                     pair_ko.append(st[0])
                     pair_en.append(st[1])
             if not pair_ko:
-                if item_label in HYGIENE_ITEMS:
+                if item_label == '붙이는 진통·소염 패치':
+                    pair_ko.append('같은 성분의 먹는 진통제·다른 파스와 겹치지 않게 약사에게 확인해 주세요.')
+                    pair_en.append('Ask the pharmacist so it does not overlap with oral painkillers or other patches.')
+                elif item_label == '점안액':
+                    pair_ko.append('콘택트렌즈를 빼고 넣은 뒤, 다른 점안약과는 5분 이상 간격을 두세요.')
+                    pair_en.append('Take out contact lenses first, and leave at least 5 minutes between different eye drops.')
+                elif item_label in ('반창고(밴드)', '하이드로콜로이드 상처 보호 패치'):
+                    pair_ko.append('상처를 깨끗이 씻고 말린 뒤 붙이고, 진물이 차면 바로 교체해 주세요.')
+                    pair_en.append('Clean and dry the wound before applying, and replace it when it fills with fluid.')
+                elif item_label in HYGIENE_ITEMS:
                     pair_ko.append('사용 전 손을 씻고, 사용 후에는 위생적으로 보관해 주세요.')
                     pair_en.append('Wash your hands before use and store it hygienically afterwards.')
                 elif gsub == 'supp' or item_label in SUPP_LABELS:
