@@ -331,7 +331,7 @@
     return map;
   }
   const nationClass = on => `px-3 py-2 rounded-lg border text-[14px] font-bold transition ${on ? "bg-[#4E6B52] border-[#4E6B52] text-white" : "bg-white border-[#E8E4DB] text-[#525B54] hover:border-[#4E6B52]"}`;
-  const buyRowClass = on => `buy-toggle shrink-0 w-12 mt-4 rounded-xl border-2 flex flex-col items-center justify-center gap-0.5 py-2 transition ${on ? "bg-[#4E6B52] border-[#4E6B52] text-white" : "bg-white border-[#D5CEBE] text-[#A3ADA5] hover:border-[#4E6B52]"}`;
+  const buyRowClass = on => `buy-toggle shrink-0 w-12 h-12 mt-4 self-start rounded-xl border-2 flex flex-col items-center justify-center gap-0.5 transition ${on ? "bg-[#4E6B52] border-[#4E6B52] text-white" : "bg-white border-[#D5CEBE] text-[#A3ADA5] hover:border-[#4E6B52]"}`;
   const buyRowInner = on => `<span class="text-[16px] font-extrabold leading-none">${on ? "✓" : "+"}</span><span class="text-[10px] font-bold leading-none">구매</span>`;
   const buyMiniClass = on => `buy-toggle shrink-0 w-9 h-9 rounded-lg border-2 flex items-center justify-center text-[15px] font-extrabold transition ${on ? "bg-[#4E6B52] border-[#4E6B52] text-white" : "bg-white border-[#D5CEBE] text-[#A3ADA5] hover:border-[#4E6B52]"}`;
   const buyMiniInner = on => (on ? "✓" : "+");
@@ -347,7 +347,7 @@
   }
 
   function consultRow(p, extra = "") {
-    return `<div class="flex items-stretch gap-2">
+    return `<div class="flex items-start gap-2">
       ${buyButton(p)}
       <div class="min-w-0 flex-grow">${productRow(p)}${extra}</div>
     </div>`;
