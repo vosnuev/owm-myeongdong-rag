@@ -149,7 +149,7 @@
   </div>
 
   <!-- MOBILE BOTTOM NAV (thumb zone) -->
-  <nav class="bottom-bar lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FAF8F5]/95 backdrop-blur border-t border-[#E8E4DB] px-3 pt-2.5 grid grid-cols-3 gap-2">
+  <nav id="bottomBar" aria-label="모바일 하단 탐색" class="bottom-bar lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FAF8F5]/95 backdrop-blur border-t border-[#E8E4DB] px-3 pt-2.5 grid grid-cols-3 gap-2">
     <button onclick="navigateIngredient(-1)" class="py-2.5 rounded-lg bg-[#F4F0E8] border border-[#E8E4DB] text-sm font-bold text-[#4E6B52]">‹ 이전</button>
     <button onclick="showOverview()" class="py-2.5 rounded-lg bg-[#4E6B52] text-sm font-bold text-white">카테고리</button>
     <button onclick="navigateIngredient(1)" class="py-2.5 rounded-lg bg-[#F4F0E8] border border-[#E8E4DB] text-sm font-bold text-[#4E6B52]">다음 ›</button>
@@ -354,6 +354,41 @@
       document.getElementById('mobileTitle').textContent = document.getElementById('breadcrumbIng').textContent;
       document.getElementById('mainContainer').scrollTop = 0;
       closeMobileSidebar();
+      refreshBottomBar();
+    }
+
+    // ---------- 모바일 하단 고정 바 ----------
+    // 성분/검색/전체목록 등 기본 화면은 '이전 · 카테고리 · 다음',
+    // 손님 맞춤 상담(activeKey === 'consult')은 단계에 따라 다른 버튼을 쓴다.
+    const BAR_SOFT = "py-2.5 rounded-lg bg-[#F4F0E8] border border-[#E8E4DB] text-sm font-bold text-[#4E6B52]";
+    const BAR_PRIMARY = "py-2.5 rounded-lg bg-[#4E6B52] text-sm font-bold text-white";
+    const BAR_MUTED = "py-2.5 rounded-lg bg-[#F4F0E8] border border-[#E8E4DB] text-sm font-bold text-[#A3ADA5]";
+    const barBtn = (label, onclick, cls) => `<button type="button" onclick="${onclick}" class="${cls}">${label}</button>`;
+    function refreshBottomBar() {
+      const bar = document.getElementById('bottomBar');
+      if (!bar) return;
+      const consult = typeof activeKey !== 'undefined' && activeKey === 'consult' && window.__consultBar;
+      if (!consult) {
+        bar.innerHTML = barBtn("‹ 이전", "navigateIngredient(-1)", BAR_SOFT)
+          + barBtn("카테고리", "showOverview()", BAR_PRIMARY)
+          + barBtn("다음 ›", "navigateIngredient(1)", BAR_SOFT);
+        return;
+      }
+      const info = window.__consultBar;
+      const n = info.count || 0;
+      if (info.step === 1) {
+        bar.innerHTML = barBtn("‹ 카테고리", "showOverview()", BAR_SOFT)
+          + barBtn("건너뛰기", "Consult.pickSkin(null)", BAR_SOFT)
+          + barBtn("고민 선택 ›", "Consult.editConcerns()", BAR_PRIMARY);
+      } else if (info.step === 2) {
+        bar.innerHTML = barBtn("‹ 이전", "Consult.start()", BAR_SOFT)
+          + barBtn("고민 건너뛰기", "Consult.showGuide()", BAR_SOFT)
+          + barBtn(`가이드 보기${n ? ` (${n})` : ""}`, "Consult.showGuide()", info.canGuide ? BAR_PRIMARY : BAR_MUTED);
+      } else {
+        bar.innerHTML = barBtn("‹ 고민 수정", "Consult.editConcerns()", BAR_SOFT)
+          + barBtn("카테고리", "showOverview()", BAR_SOFT)
+          + barBtn("새 손님 ↺", "Consult.reset()", BAR_PRIMARY);
+      }
     }
 
     let adminProductQuery = "";

@@ -123,3 +123,44 @@ test("admin recommended products win close recommendation ties", () => {
   const g = buildGuide(data, null, ["dry"], { recommendedIds: ["preferred"] });
   assert.equal(g.sections[0].products[0].id, "preferred");
 });
+
+// ---- 구매 체크 · 고민상담 DB 기록 ----
+const { boughtIngredients, buildConsultPayload } = require("../public/consult.js");
+const sampleProducts = [
+  { id: "p1", name: "제품1", brand: "브랜드A", category: "크림·로션", ingredients: ["히알루론산", "판테놀"] },
+  { id: "p2", name: "제품2", brand: "브랜드B", category: "세럼·앰플", ingredients: ["판테놀", "나이아신아마이드"] }
+];
+
+test("bought ingredients are deduped in purchase order", () => {
+  assert.deepEqual(boughtIngredients(sampleProducts), ["히알루론산", "판테놀", "나이아신아마이드"]);
+  assert.deepEqual(boughtIngredients([]), []);
+  assert.deepEqual(boughtIngredients([null, { name: "x" }]), []);
+});
+
+test("consult payload keeps the consultation fields the DB expects", () => {
+  const p = buildConsultPayload({
+    skinTypeId: "sensitive", concernIds: ["tone", "calm"], products: sampleProducts,
+    nationality: " 일본 ", notes: " 레티놀 제외 ", date: "2026-12-10T06:00:00.000Z"
+  });
+  assert.deepEqual(Object.keys(p), ["date", "nationality", "skinType", "concerns", "boughtProducts", "boughtIngredients", "notes"]);
+  assert.equal(p.date, "2026-12-10T06:00:00.000Z");
+  assert.equal(p.nationality, "일본");
+  assert.equal(p.skinType, "민감성");
+  assert.deepEqual(p.concerns, ["미백·잡티", "붉은기·진정"]);
+  assert.deepEqual(p.boughtProducts, [
+    { id: "p1", name: "제품1", brand: "브랜드A", category: "크림·로션" },
+    { id: "p2", name: "제품2", brand: "브랜드B", category: "세럼·앰플" }
+  ]);
+  assert.deepEqual(p.boughtIngredients, ["히알루론산", "판테놀", "나이아신아마이드"]);
+  assert.equal(p.notes, "레티놀 제외");
+});
+
+test("consult payload tolerates a skipped skin type and no purchases", () => {
+  const p = buildConsultPayload({ concernIds: ["unknown"] });
+  assert.equal(p.skinType, "");
+  assert.deepEqual(p.concerns, []);
+  assert.deepEqual(p.boughtProducts, []);
+  assert.deepEqual(p.boughtIngredients, []);
+  assert.equal(p.nationality, "");
+  assert.ok(!Number.isNaN(Date.parse(p.date)));
+});
