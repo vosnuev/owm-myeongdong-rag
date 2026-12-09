@@ -500,7 +500,9 @@
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `owm-consult-${new Date().toISOString().slice(0, 10)}.csv`;
+    const now = new Date();
+    const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    a.download = `owm-consult-${stamp}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
