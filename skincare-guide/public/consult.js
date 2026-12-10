@@ -4,19 +4,24 @@
 (function (root) {
   "use strict";
 
-  // 6 concerns = the site's 6 categories. `tags` are the product concern tags that count as a match.
+  // 8 concerns = the site's 8 categories (건조 · 진정 · 미백 · 글로우 · 주름 · 각질/트러블 · 모공 · 자외선).
+  // `tags` are the product concern tags that count as a match.
   const CONCERNS = [
     { id: "dry", cat: "cat1", ko: "건조·장벽", en: "Dryness & Barrier", icon: "💧",
       tags: ["속건조·보습", "장벽 강화", "유수분 밸런스"] },
     { id: "calm", cat: "cat2", ko: "붉은기·진정", en: "Redness & Calming", icon: "🌿",
       tags: ["민감·진정", "시술 후 회복", "흉터"] },
     { id: "tone", cat: "cat3", ko: "미백·잡티", en: "Brightening & Spots", icon: "✨",
-      tags: ["미백·톤업", "기미·잡티", "색소침착"] },
-    { id: "wrinkle", cat: "cat4", ko: "주름·탄력", en: "Wrinkles & Firming", icon: "🌀",
+      tags: ["기미·잡티", "색소침착"] },
+    { id: "glow", cat: "cat4", ko: "글로우·광채", en: "Glow & Radiance", icon: "🌟",
+      tags: ["미백·톤업", "광채", "글로우"] },
+    { id: "wrinkle", cat: "cat5", ko: "주름·탄력", en: "Wrinkles & Firming", icon: "🌀",
       tags: ["탄력·주름", "눈가 케어"] },
-    { id: "pore", cat: "cat5", ko: "모공·트러블", en: "Pores & Breakouts", icon: "🔍",
-      tags: ["모공·피지", "여드름·트러블"] },
-    { id: "sun", cat: "cat6", ko: "자외선 차단", en: "Sun Protection", icon: "☀️",
+    { id: "trouble", cat: "cat6", ko: "각질·트러블", en: "Flaking & Breakouts", icon: "🩹",
+      tags: ["여드름·트러블"] },
+    { id: "pore", cat: "cat7", ko: "모공·피지", en: "Pores & Sebum", icon: "🔍",
+      tags: ["모공·피지"] },
+    { id: "sun", cat: "cat8", ko: "자외선 차단", en: "Sun Protection", icon: "☀️",
       tags: ["자외선 차단"], onlyIngredients: ["무기자차"] },
   ];
 

@@ -13,10 +13,17 @@ const appData = JSON.parse(line.trim().replace(/^const appData = /, "").replace(
 const tagsOf = id => CONCERNS.find(c => c.id === id).tags;
 const hits = (p, id) => (p.concerns || []).some(t => tagsOf(id).includes(t));
 
-test("6 concerns, each mapped to one category", () => {
-  assert.equal(CONCERNS.length, 6);
+test("8 concerns (incl. glow & pore), each mapped to one category", () => {
+  assert.equal(CONCERNS.length, 8);
   const catIds = appData.categories.map(c => c.id);
   CONCERNS.forEach(c => assert.ok(catIds.includes(c.cat), c.id));
+  // 한 고민 = 한 카테고리, 중복 없음
+  assert.equal(new Set(CONCERNS.map(c => c.cat)).size, CONCERNS.length);
+  // 글로우와 모공은 독립된 고민 항목
+  assert.ok(CONCERNS.some(c => c.id === "glow"));
+  assert.ok(CONCERNS.some(c => c.id === "pore"));
+  assert.notEqual(CONCERNS.find(c => c.id === "glow").cat, CONCERNS.find(c => c.id === "tone").cat);
+  assert.notEqual(CONCERNS.find(c => c.id === "pore").cat, CONCERNS.find(c => c.id === "trouble").cat);
 });
 
 test("no skin type or concern selected -> empty guide", () => {
