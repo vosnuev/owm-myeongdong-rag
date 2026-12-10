@@ -86,3 +86,14 @@ python3 tools/notion_images.py <이미지 없는 제품 id 목록 JSON> public/i
   ```
   `content/notion_details.json`은 노션 제품 DB 페이지 본문(`notion pages inspect`)에서 뽑은
   상담 포인트·추천 대상·함께 쓰면 좋은 제품·성분표이고, `content/notion_prices.json`은 노션 `가격` 값이다.
+
+## 손님 맞춤 상담 (`public/consult.js`) — 2026-12-10
+
+- 흐름: 피부 타입(건너뛰기 가능) → 고민(다중 선택) → 맞춤 스킨케어 가이드. 순수 계산은 `buildGuide()`이고
+  `tests/consult.test.js`가 검사한다.
+- 제품 카드의 **구매** 버튼으로 산 제품을 체크하면 맨 아래 '손님 상담 기록'에 모이고, 국적·특이사항을 적어
+  `POST /api/consult-log`로 노션 고민상담 DB에 보낸다(실패하면 이 기기 `localStorage`에 남고 CSV로 내보낼 수 있다).
+- 3단계 가이드 상단 카드에는 **손님 상담 기록 바로가기 ↓** 버튼이 있다. 구매 체크가 있으면
+  `(N개)`가 함께 보이고(`recordJumpLabel()`), 누르면 `Consult.jumpToRecord()`가
+  `#consultRecord` 섹션으로 `scrollIntoView({ behavior: "smooth", block: "start" })` 이동한 뒤
+  `.consult-jump-flash`로 테두리를 한 번 강조한다(모션 최소화 설정에서는 강조 생략).
