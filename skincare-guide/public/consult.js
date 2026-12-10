@@ -95,6 +95,12 @@
     };
   }
 
+  // 가이드 상단 '상담 기록 바로가기' 버튼 문구. 구매 체크가 있으면 개수도 함께 보여 준다.
+  function recordJumpLabel(count) {
+    const n = Number(count) || 0;
+    return n > 0 ? `손님 상담 기록 바로가기 (${n}개) ↓` : "손님 상담 기록 바로가기 ↓";
+  }
+
   function buildGuide(appData, skinTypeId, concernIds, options = {}) {
     const type = SKIN_TYPES[skinTypeId] ? skinTypeId : null;
     const st = type ? SKIN_TYPES[type] : { boost: [], caution: [], sun: null };
@@ -170,7 +176,7 @@
     return { skinType: type, concerns, sections, topPicks, routine, coveredBy: covered };
   }
 
-  const api = { buildGuide, CONCERNS, SKIN_TYPES, ROUTINE, TOP_PICK_CATEGORIES, productForm, boughtIngredients, buildConsultPayload, getRecommendedProductIds, setRecommendedProductIds, RECOMMENDATION_STORAGE_KEY };
+  const api = { buildGuide, CONCERNS, SKIN_TYPES, ROUTINE, TOP_PICK_CATEGORIES, productForm, boughtIngredients, buildConsultPayload, recordJumpLabel, getRecommendedProductIds, setRecommendedProductIds, RECOMMENDATION_STORAGE_KEY };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.Consult = api;
 
@@ -270,6 +276,7 @@
           ${g.concerns.map(c => chip(`${c.icon} ${c.en} · ${c.ko}`)).join("")}
         </div>
         <p class="text-[13px] text-[#4E6B52] font-bold mt-3">손님이 산 제품은 <b>구매</b> 버튼으로 체크해 두세요 — 맨 아래 상담 기록에 모입니다.</p>
+        ${jumpButtonHTML()}
       </div>
 
       ${g.topPicks.length ? `
@@ -362,16 +369,26 @@
       <div class="mt-1 flex flex-wrap gap-1.5">${ings.map(n => `<span class="px-2 py-1 rounded-md bg-white border border-[#D5E0D5] text-[12.5px] font-bold text-[#314634]">${esc(n)}</span>`).join("")}</div>`;
   }
 
+  // 가이드 맨 위에서 상담 기록 섹션으로 내려가는 버튼 (구매 체크 개수를 함께 보여 준다)
+  function jumpButtonHTML() {
+    return `<button type="button" id="consultJumpBtn" onclick="Consult.jumpToRecord()" aria-controls="consultRecord"
+      class="mt-4 w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-white border border-[#D5E0D5] text-[14px] font-bold text-[#314634] hover:bg-[#F7FAF7] hover:border-[#4E6B52] active:scale-[0.99] transition">
+      <span id="consultJumpLabel">${esc(recordJumpLabel(state.bought.size))}</span>
+    </button>`;
+  }
+
   function renderBuySummary() {
     const box = document.getElementById("consultBuySummary");
     if (box) box.innerHTML = buySummaryHTML();
     const count = document.getElementById("consultBuyCount");
     if (count) count.textContent = String(state.bought.size);
+    const jumpLabel = document.getElementById("consultJumpLabel");
+    if (jumpLabel) jumpLabel.textContent = recordJumpLabel(state.bought.size);
   }
 
   function recordSectionHTML() {
     return `
-      <section class="mt-12 pt-8 border-t-2 border-[#E8E4DB]">
+      <section id="consultRecord" class="mt-12 pt-8 border-t-2 border-[#E8E4DB]">
         <div class="text-[13px] font-bold tracking-wider uppercase text-[#4E6B52]">Customer record</div>
         <h3 class="text-xl md:text-2xl font-extrabold">손님 상담 기록</h3>
         <p class="text-[14px] text-[#525B54] mt-1">구매한 제품을 체크하고 국적·특이사항을 적은 뒤 저장하면 노션 고민상담 DB에 기록됩니다.</p>
@@ -531,6 +548,16 @@
         el.innerHTML = mini ? buyMiniInner(on) : buyRowInner(on);
       });
       renderBuySummary();
+    },
+    // 가이드 맨 위 버튼 → 맨 아래 '손님 상담 기록'으로 부드럽게 이동
+    jumpToRecord() {
+      const el = document.getElementById("consultRecord");
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.classList.remove("consult-jump-flash");
+      void el.offsetWidth;
+      el.classList.add("consult-jump-flash");
+      setTimeout(() => el.classList.remove("consult-jump-flash"), 1300);
     },
     setNationality(value) {
       state.nationality = String(value || "");

@@ -125,7 +125,7 @@ test("admin recommended products win close recommendation ties", () => {
 });
 
 // ---- 구매 체크 · 고민상담 DB 기록 ----
-const { boughtIngredients, buildConsultPayload } = require("../public/consult.js");
+const { boughtIngredients, buildConsultPayload, recordJumpLabel } = require("../public/consult.js");
 const sampleProducts = [
   { id: "p1", name: "제품1", brand: "브랜드A", category: "크림·로션", ingredients: ["히알루론산", "판테놀"] },
   { id: "p2", name: "제품2", brand: "브랜드B", category: "세럼·앰플", ingredients: ["판테놀", "나이아신아마이드"] }
@@ -153,6 +153,21 @@ test("consult payload keeps the consultation fields the DB expects", () => {
   ]);
   assert.deepEqual(p.boughtIngredients, ["히알루론산", "판테놀", "나이아신아마이드"]);
   assert.equal(p.notes, "레티놀 제외");
+});
+
+test("record jump label shows the purchase count only when something is checked", () => {
+  assert.equal(recordJumpLabel(0), "손님 상담 기록 바로가기 ↓");
+  assert.equal(recordJumpLabel(undefined), "손님 상담 기록 바로가기 ↓");
+  assert.equal(recordJumpLabel(3), "손님 상담 기록 바로가기 (3개) ↓");
+});
+
+// 파일 안에서 화면 구조(버튼 → 기록 섹션)가 같이 유지되는지 가볍게 확인한다.
+test("guide top has a jump button that targets the record section", () => {
+  const src = fs.readFileSync(path.join(__dirname, "../public/consult.js"), "utf8");
+  assert.match(src, /id="consultRecord"/);
+  assert.match(src, /Consult\.jumpToRecord\(\)/);
+  assert.match(src, /scrollIntoView\(\{ behavior: "smooth", block: "start" \}\)/);
+  assert.match(src, /\$\{jumpButtonHTML\(\)\}/);
 });
 
 test("consult payload tolerates a skipped skin type and no purchases", () => {

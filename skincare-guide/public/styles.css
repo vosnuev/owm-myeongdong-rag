@@ -1047,3 +1047,27 @@ body.pd-lock {
     padding: 1px 4px;
   }
 }
+
+/* ================================================================
+   손님 맞춤 상담 · 상단 '상담 기록 바로가기' 버튼
+   ================================================================ */
+#consultRecord {
+  scroll-margin-top: 12px;
+  border-radius: 14px;
+}
+
+/* 이동 직후 어디로 왔는지 잠깐 보이도록 테두리를 한 번 번지게 한다. */
+@keyframes consultJumpFlash {
+  0%   { box-shadow: 0 0 0 0 rgba(78, 107, 82, 0.38); }
+  100% { box-shadow: 0 0 0 14px rgba(78, 107, 82, 0); }
+}
+
+.consult-jump-flash {
+  animation: consultJumpFlash 1.2s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consult-jump-flash {
+    animation: none;
+  }
+}
