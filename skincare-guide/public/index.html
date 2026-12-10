@@ -341,6 +341,17 @@
 
     // Sync compact mobile header from breadcrumb, reset scroll, close drawer
     function afterRender() {
+      // 다른 화면을 그릴 때는 검색 상태도 함께 정리한다.
+      // (검색 화면은 결과만 다시 그리므로 afterRender 를 쓰지 않는다.)
+      if (typeof isSearching !== 'undefined' && isSearching) {
+        isSearching = false;
+        searchQuery = "";
+        searchMatched = [];
+        filteredQuery = "";
+        const sideInput = document.getElementById("searchInput");
+        if (sideInput && sideInput.value) sideInput.value = "";
+        renderSidebar();
+      }
       document.getElementById('mobileCat').textContent = document.getElementById('breadcrumbCat').textContent;
       document.getElementById('mobileTitle').textContent = document.getElementById('breadcrumbIng').textContent;
       document.getElementById('mainContainer').scrollTop = 0;
@@ -358,8 +369,10 @@
     function refreshBottomBar() {
       const bar = document.getElementById('bottomBar');
       if (!bar) return;
-      // 검색 화면: 뒤로 가는 건 '이전 화면' 버튼으로만, 지우기는 검색 화면에 머문 채로.
-      if (typeof isSearching !== 'undefined' && isSearching) {
+      // 검색 화면(결과 목록이 화면에 있는 상태)에서만 검색용 버튼을 쓴다.
+      const onSearchScreen = typeof isSearching !== 'undefined' && isSearching
+        && !!document.getElementById('searchResultsList');
+      if (onSearchScreen) {
         bar.innerHTML = barBtn("‹ 이전 화면", "backFromSearch()", BAR_SOFT)
           + barBtn("검색어 지우기", "clearSearchChars()", BAR_SOFT)
           + barBtn("카테고리", "showOverview()", BAR_PRIMARY);
