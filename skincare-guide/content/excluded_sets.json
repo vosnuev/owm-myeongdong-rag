@@ -1,0 +1,434 @@
+{
+ "문서": "성분 미확인 세트·기획(묶음) 상품 제외 목록 (2026-12-11). 사용자 지시 '세트제품은 다 빼도 돼'에 따라 사이트(all_products)에서 뺀 제품. sync_notion.py · apply_excluded_sets.py 가 이 목록을 읽어 다시 들어오지 않게 한다. 노션 제품 DB 행은 삭제하지 않는다.",
+ "removed": [
+  {
+   "id": "433a1444-1ada-81f4-9ddd-eb607d4bf9bc",
+   "name": "스트레스세트",
+   "brand": "",
+   "category": "기타",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "433a1444-1ada-8131-a8e4-f144ef7c4c1d",
+   "name": "블루CPR xmas 기획 세트",
+   "brand": "",
+   "category": "기타",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8113-8be3-f5b248334a32",
+   "name": "붓기2일세트 (6회분)",
+   "brand": "",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8163-aeb9-ff5fec2296d6",
+   "name": "붓기게어 1회 세트",
+   "brand": "",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-81da-a486-c10227b5967d",
+   "name": "붓기 1일 세트(3회분)",
+   "brand": "",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-810e-95d7-cbb9ad605c23",
+   "name": "트러블 + 흉터 3종세트",
+   "brand": "",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-816b-bcd9-c82334510ed2",
+   "name": "트래블 세트",
+   "brand": "",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-818a-bd06-e2faf185bdee",
+   "name": "피더린 세트",
+   "brand": "",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-81b5-97c5-dc0b4197ba39",
+   "name": "피더린 크리스마스세트",
+   "brand": "",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-81b4-a368-f8d13599e1fc",
+   "name": "에띠어리 피부과 관리세트 MAX",
+   "brand": "",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8163-bda3-c8b69a2807c1",
+   "name": "블랑뮤즈 하이드라 액티브 앰플 세트",
+   "brand": "",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "433a1444-1ada-815e-b394-f88d3ff6398a",
+   "name": "옵티팜립세럼 세트",
+   "brand": "옵티팜",
+   "category": "립",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8102-885c-ccad9cc9f0d3",
+   "name": "[옵티팜] 센서티브스킨 루틴 세트 (OWM 픽세트 9)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8126-b65f-fb990e00ef3d",
+   "name": "[옵티팜] 추천 장벽 보습 세트 (OWM 픽세트 12)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8129-89ea-ea4706c13df3",
+   "name": "[옵티팜] 민감피부클렌징세트 (OWM 픽세트 10)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-816b-accc-ce1c794f51a1",
+   "name": "[옵티팜] K-베스트마스크팩 (OWM 픽세트 3)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8170-a255-d9a1a5ea92d4",
+   "name": "[옵티팜] 스테로이드포함 아토 세트 (OWM 픽세트 5)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8175-bfc1-d0a98be58fb3",
+   "name": "[옵티팜] 수분진정물광 부스터 세트 (OWM 픽세트 15)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-817a-9d33-fdbe29839d9f",
+   "name": "[옵티팜] 약사 큐레이션 립케어 세트 (OWM 픽세트 14)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8191-afc1-c6af8a429600",
+   "name": "[옵티팜] 스칼프안티에이징세트 (OWM 픽세트 6)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-819f-a3d8-dfdfbbbc3ea8",
+   "name": "[옵티팜] 모공 탄력 관리 세트 (OWM 픽세트 2)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-81c7-826b-edf2d50e5fa7",
+   "name": "[옵티팜] 트러블케어 세트 (OWM 픽세트 4)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-81ca-94d2-c647d8470649",
+   "name": "[옵티팜] 기미 & 케어 세트 (OWM 픽세트 1)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-81d8-a010-c20b0e119abd",
+   "name": "[옵티팜] 특별기획더마효과프리미엄세트 (OWM 픽세트 8)",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-811b-bacf-c99e742d6400",
+   "name": "[기획세트] 수분크림 세콜지 듀오 홀리데이 에디션",
+   "brand": "옵티팜",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8153-93d6-cacba369e59d",
+   "name": "[트러블레스] 인비저블 플러스 스팟 패치 세트 얼리 SOS + 애프터 케어 96패치",
+   "brand": "트러블레스",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-81f4-b4d7-ef241fad5255",
+   "name": "[트러블레스] 클리어 화이트헤드 필링 페이셜 시트 마스크 세트 25ml*5개입",
+   "brand": "트러블레스",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-81f9-9d9b-e2d93ae287ae",
+   "name": "[트러블레스] 클리어 레드마크 수딩 페이셜 시트 마스크 세트 25ml*5개입",
+   "brand": "트러블레스",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-819f-acbf-ed043801caf9",
+   "name": "[토코보] 비타 소프트 데일리 선 로션 3종 기획세트",
+   "brand": "토코보",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-81b1-8f79-e5897ca6b522",
+   "name": "[데이셀] 닥터비타 비타민 핸드크림 30ml [1+1]",
+   "brand": "데이셀",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "433a1444-1ada-812a-90ee-e05f1ebdf4cc",
+   "name": "텐더가든 스킨 리뉴얼 듀얼 부스팅 세트 옐로우",
+   "brand": "텐더가든",
+   "category": "기타",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "433a1444-1ada-81b0-991b-fa8245955f67",
+   "name": "텐더가든 스킨 리뉴얼 듀얼 부스팅 세트 03 블루",
+   "brand": "텐더가든",
+   "category": "기타",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "433a1444-1ada-810e-b6b3-d8e0c1759eea",
+   "name": "텐더가든 스킨 리뉴얼 듀얼 부스팅 세트 02 레드",
+   "brand": "텐더가든",
+   "category": "기타",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8127-a8c6-ded302404c69",
+   "name": "[하루휴가] 글레이징 테크닉 블랙 시트마스크 세트 (5매입*24g)",
+   "brand": "하루휴가",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8144-893b-fb44650a7a25",
+   "name": "[하루휴가] 풀세트(세럼+선크림+클렌저+립밤+시트마스크세트)",
+   "brand": "하루휴가",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-81b4-b781-dbdbd7ed894f",
+   "name": "[닥터리쥬진] 마스터 프로그램 선물세트 (4종+쇼핑백)",
+   "brand": "닥터리쥬진",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-813b-953d-c9904c9e7e74",
+   "name": "[리도르셀] 셀러리티 세트",
+   "brand": "리도르셀",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-817d-a5ed-f93387cc879d",
+   "name": "[MIP] UV 쉴드 선크림 2개입",
+   "brand": "미프(MIP)",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "433a1444-1ada-819e-84b0-d5dcd349a2d6",
+   "name": "에띠어리 크리스마스세트",
+   "brand": "에띠어리",
+   "category": "기타",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "433a1444-1ada-8116-af07-e8bc1348eaf5",
+   "name": "에띠어리 더마42 세트",
+   "brand": "에띠어리",
+   "category": "기타",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8115-ba73-d4ce018dc3ed",
+   "name": "[기획세트] OWM 베스트셀러 홀리데이 패키지",
+   "brand": "OWM",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 구성품이 여러 개라 단일 전성분표가 없음",
+   "source": "content/UNCONFIRMED_2026-12-11.md"
+  },
+  {
+   "id": "42aa1444-1ada-8189-a746-f0d162a5139f",
+   "name": "[리포데이] 글로우핏(15/10) 크림75ml 이너뷰티 3종 Set",
+   "brand": "리포데이",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 제품명에 Set 표기, 구성품이 여러 개",
+   "source": "추가 확인(41건 목록 누락분)"
+  },
+  {
+   "id": "42aa1444-1ada-81bb-b81a-c5afee80f39f",
+   "name": "에띠어리 Daily Sync Set",
+   "brand": "",
+   "category": "미분류",
+   "group": "beauty",
+   "reason": "세트·기획(묶음) 상품 — 제품명에 Set 표기, 구성품이 여러 개",
+   "source": "추가 확인(41건 목록 누락분)"
+  }
+ ],
+ "kept_candidates": [
+  {
+   "name": "[트러블레스] 마이크로-포인트 패치 리미티드 밸류팩 18패치",
+   "why": "같은 패치 1종의 다량 포장이라 단일 SKU로 보고 유지"
+  },
+  {
+   "name": "[옵티팜] PDRN 리쥬부스터 세트 (OWM 픽세트 13)",
+   "why": "이미 성분 분류가 끝난 세트 — 손대지 않음"
+  },
+  {
+   "name": "[옵티팜] 레티놀진정케어세트 (OWM 픽세트 7)",
+   "why": "이미 성분 분류가 끝난 세트 — 손대지 않음"
+  },
+  {
+   "name": "[토코보] [기획 세트] 토코보 시카 카밍 트래블 키트 (30ml+5ml+15ml+10ml+1ea)",
+   "why": "이미 성분 분류가 끝난 세트 — 손대지 않음"
+  },
+  {
+   "name": "[유이크] 엑소좀 회복 기획세트(리쥬바이옴 아이크림 + EX 리프팅 앰플)",
+   "why": "이미 성분 분류가 끝난 세트 — 손대지 않음"
+  },
+  {
+   "name": "[유이크] 바이옴 레미디 카밍스팟패치_기획세트",
+   "why": "이미 성분 분류가 끝난 세트 — 손대지 않음"
+  },
+  {
+   "name": "리쥬올 립세럼세트 / 리쥬올_모이스처·다크스팟·헤어 세트 / 닥터리쥬올 3스텝어드밴스드세트",
+   "why": "이미 성분 분류가 끝난 세트 — 손대지 않음"
+  },
+  {
+   "name": "[셋트상품]  프로-캄 클레어진 200mL ( 50mL 추가증정)",
+   "why": "같은 제품 200mL에 50mL를 더 준 증정 행(성분 미확인 묶음 '기타' 그룹)이라 화장품 수치와 무관 — 유지"
+  },
+  {
+   "name": "생리통 세트 / 소화 세트 / 숙면루틴세트 / 효과 빠른 비염 세트",
+   "why": "약국 복약 상담용 의약품 묶음(화장품 아님) — 유지"
+  },
+  {
+   "name": "[글로우엠] HPC 수분 진정 마스크 25g*10ea 등 '25g*10ea'·'5개입' 표기",
+   "why": "같은 제품의 다량 포장(단일 SKU)이라 세트로 보지 않음"
+  }
+ ]
+}

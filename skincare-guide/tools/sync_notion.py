@@ -11,8 +11,10 @@ What it does
 2. Adds Notion products that carry 핵심 성분 but are not in the guide yet.
 3. Rebuilds each of the 26 ingredient sections so that a product appears in exactly the
    sections of its 핵심 성분 list (existing order kept, new products appended).
-4. Rebuilds appData.all_products — every Notion row (1,444), ingredient or not — so the
+4. Rebuilds appData.all_products — every Notion row, ingredient or not — so the
    product index, search and admin settings can reach products without 핵심 성분.
+   content/dedupe.json(중복·빈 행)과 content/excluded_sets.json(성분 미확인 세트·기획 상품)
+   에 있는 행은 이 단계에서 빠진다.
 5. Writes content/locations.json (every Notion row with a 진열 위치) and
    public/locations.js (window.productOverrides) from the same export.
 6. Writes content/products_snapshot.json, the compact product snapshot used for review.
@@ -82,6 +84,11 @@ def main():
     if os.path.exists(dedupe_path):
         dropped = {item["id"]: item for item in json.load(open(dedupe_path, encoding="utf-8"))["removed"]}
     rows = [r for r in rows if r["id"] not in dropped]
+    # 성분 미확인 세트·기획(묶음) 상품(content/excluded_sets.json)도 사이트 데이터로 가져오지 않는다.
+    excluded_path = os.path.join(ROOT, "content", "excluded_sets.json")
+    if os.path.exists(excluded_path):
+        excluded = {item["id"] for item in json.load(open(excluded_path, encoding="utf-8"))["removed"]}
+        rows = [r for r in rows if r["id"] not in excluded]
     by_id = {r["id"]: r["properties"] for r in rows}
 
     src, body_start, end, data = load_appdata(HTML)

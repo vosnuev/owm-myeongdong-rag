@@ -15,6 +15,7 @@ const all = appData.all_products;
 const EVIDENCE = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content", "ingredient_evidence.json"), "utf8"));
 
 // 2026-12-11 팜포털 신규 등록 상품(노션 제품 DB 신규 행)
+// 세트·기획 상품은 content/excluded_sets.json 으로 사이트에서 빠졌으므로 목록에서 뺐다.
 const NEW_FROM_PORTAL = [
   "ASCE엑소밤",
   "그레이스 데이 보톡스 마스크팩",
@@ -25,28 +26,20 @@ const NEW_FROM_PORTAL = [
   "리쥬올 립세럼세트",
   "맥스콘드로이틴30포",
   "바이오 하야치 민트치실",
-  "블루CPR xmas 기획 세트",
   "아르베 버터버터 핸드 밤",
   "아르베 유자 핸드 밤",
   "아즈렌에스크림",
   "앱솔루트콜라겐 9.0 (30포)",
-  "에띠어리 더마42 세트",
   "에띠어리 리쥬엑토(50+50+30)",
-  "에띠어리 크리스마스세트",
-  "옵티팜립세럼 세트",
   "컨디션스틱젤리그린애플맛10입",
   "컨디션스틱형 (그린애플맛)",
   "컨디션스틱형 제로 (망고맛)",
   "컨디션스틱형 제로 (샤인머스캣맛)",
   "코자아 오리지널 드링크",
   "테이핑발목밴드L DR-A090",
-  "텐더가든 스킨 리뉴얼 듀얼 부스팅 세트 02 레드",
-  "텐더가든 스킨 리뉴얼 듀얼 부스팅 세트 03 블루",
-  "텐더가든 스킨 리뉴얼 듀얼 부스팅 세트 옐로우",
   "텐더가든 스킨 리뉴얼 선 세럼",
   "텐더가든 스킨 리뉴얼 크림 시트 마스크 30g 5매",
   "판피린큐액 5병",
-  "스트레스세트",
   "에바치온180cap(병)",
   "치간칫솔-10P SSS",
   "치간칫솔-7P SS",
@@ -55,11 +48,11 @@ const NEW_FROM_PORTAL = [
 
 const byName = new Map(all.map(p => [p.name, p]));
 
-test("전체 제품 수는 노션 제품 DB 1,479행에서 중복·빈 행 17건을 뺀 1,462건이다", () => {
-  assert.equal(all.length, 1462);
+test("전체 제품 수는 노션 제품 DB 1,479행에서 중복·빈 행 17건과 성분 미확인 세트·기획 43건을 뺀 1,419건이다", () => {
+  assert.equal(all.length, 1419);
 });
 
-test("팜포털 신규 상품 35건이 모두 카테고리와 함께 들어와 있다", () => {
+test("팜포털 신규 상품 27건(세트·기획 8건 제외)이 모두 카테고리와 함께 들어와 있다", () => {
   const missing = NEW_FROM_PORTAL.filter(n => !byName.has(n));
   assert.deepEqual(missing, [], `빠진 신규 상품: ${missing.join(", ")}`);
   NEW_FROM_PORTAL.forEach(n => {
