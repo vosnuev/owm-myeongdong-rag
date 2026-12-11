@@ -1364,6 +1364,65 @@
    "category": "크림·로션",
    "evidence": "닥터디퍼런트 공식몰 전성분: 세라마이드 확인",
    "source": "https://drdifferent.com/product/detail.html?product_no=20"
+  },
+  {
+   "id": "42aa1444-1ada-8138-a003-e6765e49e2fd",
+   "name": "[달바] 워터풀 마일드 선크림 50ml",
+   "actives": [
+    "무기자차",
+    "병풀·시카(TECA)",
+    "히알루론산"
+   ],
+   "category": "선케어",
+   "evidence": "달바 공식몰 전성분 표기(무기자차 티타늄디옥사이드·병풀추출물·마데카소사이드·하이드롤라이즈드하이알루로닉애씨드 등 58종)",
+   "source": "https://beautyinfo.co.kr/products/sunscreen/%EB%8B%AC%EB%B0%94-%EC%9B%8C%ED%84%B0%ED%92%80-%EB%A7%88%EC%9D%BC%EB%93%9C-%EC%84%A0%ED%81%AC%EB%A6%BC"
+  },
+  {
+   "id": "42aa1444-1ada-818a-b1c1-d3cb5ce34c74",
+   "name": "[트러블레스] 클리어 플러스 배리어 부스터 세럼 30ml",
+   "actives": [
+    "나이아신아마이드",
+    "병풀·시카(TECA)",
+    "판테놀",
+    "히알루론산",
+    "세라마이드",
+    "마이크로바이옴·발효"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "전성분: 나이아신아마이드·센텔라아시아티카(잎/뿌리추출물·마데카소사이드)·판테놀·히알루론산 6종·세라마이드NP·비피다/락토코쿠스/락토바실러스/사카로미세스 발효",
+   "source": "https://skinsort.com/products/troubless/clear-plus-barrier-booster-serum"
+  },
+  {
+   "id": "42aa1444-1ada-8186-b700-e3e675c1c998",
+   "name": "[라뮤즈] 시그니처 리페어 마스크 5매입",
+   "actives": [
+    "나이아신아마이드",
+    "히알루론산",
+    "아데노신",
+    "판테놀",
+    "병풀·시카(TECA)",
+    "세라마이드",
+    "스쿠알란",
+    "PDRN",
+    "펩타이드"
+   ],
+   "category": "마스크·패치·패드",
+   "evidence": "전성분: 나이아신아마이드·소듐하이알루로네이트·아데노신·판테놀·병풀추출물·세라마이드NP·스쿠알란·소듐디엔에이·아세틸헥사펩타이드-8·카퍼트라이펩타이드-1",
+   "source": "https://www.glowpick.com/products/185536/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-8133-90fb-de925ffdd42a",
+   "name": "[가쉬] CDS 마스크 트리플 슈퍼 리페어(그린) 80ml",
+   "actives": [
+    "나이아신아마이드",
+    "병풀·시카(TECA)",
+    "아데노신",
+    "PDRN",
+    "사이토카인·EGF"
+   ],
+   "category": "마스크·패치·패드",
+   "evidence": "전성분: 나이아신아마이드·병풀잎수·병풀추출물·아데노신·소듐디엔에이·벼 sh-올리고펩타이드-1 (그린=트리플 슈퍼 리페어)",
+   "source": "https://www.glowpick.com/products/183427/details?tab=ingredients"
   }
  ]
 }
