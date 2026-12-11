@@ -108,6 +108,9 @@ def main():
         for extra_key in ("card_fx", "card_who"):
             if item.get(extra_key):
                 p[extra_key] = item[extra_key]
+        # 사진이 이미 있거나 받을 예정이면 카드 사진 경로를 연결한다.
+        if item.get("image_url") or os.path.exists(os.path.join(IMG_DIR, item["id"] + ".webp")):
+            p["image"] = "/img/" + item["id"] + ".webp"
         p.pop("gsub", None)
         if item.get("category") and p.get("category") in (None, "", "미분류", "기타"):
             p["category"] = item["category"]
