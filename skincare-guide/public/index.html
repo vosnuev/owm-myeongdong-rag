@@ -1330,7 +1330,7 @@
 
       const counsel = easy ? `
           <ul class="space-y-2 sm:space-y-3.5">
-            ${Object.entries(easy.bullets).filter(([k]) => labels[k]).map(([k, [ko, en]]) => `
+            ${Object.entries(easy.bullets).filter(([k]) => labels[k] && !["target", "talk"].includes(k)).map(([k, [ko, en]]) => `
               <li>
                 <div class="text-[15px] sm:text-[17px] font-extrabold text-[#4E6B52] mb-0">${labels[k][0]}</div>
                 <div class="text-[15px] sm:text-[16px] text-[#1E2420] leading-snug">- ${ko}</div>
