@@ -853,11 +853,12 @@
     "마이크로바이옴·발효"
    ],
    "category": "세럼·앰플",
-   "evidence": "스킨부스터 박스형(동일 포뮬러) — 전성분은 스킨부스터와 같고, 박스 개입 수는 공개 자료에서 확인되지 않음",
+   "evidence": "스킨부스터 박스형(동일 포뮬러) 전성분은 스킨부스터와 같음. 구성: 1박스 20개입(4.3ml × 20개) — 매장(사용자) 확인 2026-12-11, 낱개 용량 4.3ml는 공식몰 표기와 일치",
    "source": "https://lediffer.com/product/skinbooster-by-lediffer-rx/50/category/1/display/2/",
    "image_url": "https://cdn-optimized.imweb.me/upload/S20230215a76019cc052c1/4d4a8cd2757e8.png?w=750",
    "card_fx": "바른 직후 톤업·광채, 수분 충전과 탄력 관리",
-   "card_who": "칙칙한 톤·광채가 고민인 고객"
+   "card_who": "칙칙한 톤·광채가 고민인 고객",
+   "pack": "1박스 20개입 (4.3ml × 20개)"
   },
   {
    "id": "42aa1444-1ada-8107-9e34-f9406f52cec1",
@@ -1423,6 +1424,710 @@
    "category": "마스크·패치·패드",
    "evidence": "전성분: 나이아신아마이드·병풀잎수·병풀추출물·아데노신·소듐디엔에이·벼 sh-올리고펩타이드-1 (그린=트리플 슈퍼 리페어)",
    "source": "https://www.glowpick.com/products/183427/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-815c-b7b9-c6a8cd59e27c",
+   "name": "프레티 베이비 풋 힐 패치",
+   "actives": [
+    "판테놀",
+    "AHA·BHA·PHA"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '프레티 베이비 풋 힐 패치 10매' 전성분 39종 기준",
+   "source": "https://price.enuri.com/catalog/56525672"
+  },
+  {
+   "id": "42aa1444-1ada-812f-bd92-d69d0e749859",
+   "name": "아이팔트 아이백 크림 10ml (추천) (1EA)",
+   "actives": [
+    "세라마이드",
+    "사이토카인·EGF",
+    "나이아신아마이드",
+    "알부틴",
+    "아데노신",
+    "펩타이드"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '닥터멜락신 아이팔트 아이백 크림 10ml' 전성분 22종 기준",
+   "source": "https://price.enuri.com/catalog/122805987"
+  },
+  {
+   "id": "42aa1444-1ada-8104-aa64-f318884f6580",
+   "name": "리들샷 헤어앰플 100",
+   "actives": [
+    "판테놀",
+    "병풀·시카(TECA)",
+    "PDRN",
+    "나이아신아마이드",
+    "비타민C",
+    "펩타이드",
+    "AHA·BHA·PHA"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '브이티코스메틱 피디알엔 리들샷 헤어 앰플 100dL 15ml' 전성분 76종 기준",
+   "source": "https://price.enuri.com/catalog/141924704"
+  },
+  {
+   "id": "42aa1444-1ada-810a-98c0-d0523e754ad5",
+   "name": "[편강율] 아토 크림 블루라벨 120ml",
+   "actives": [
+    "세라마이드",
+    "펩타이드"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '편강 율 아토크림 블루라벨 120ml' 전성분 26종 기준",
+   "source": "https://price.enuri.com/catalog/44086090"
+  },
+  {
+   "id": "42aa1444-1ada-812d-a8cb-d8b411a39ff7",
+   "name": "[하루휴가] 클리어 베어 클렌저 100ml",
+   "actives": [
+    "히알루론산",
+    "세라마이드",
+    "병풀·시카(TECA)"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '하루휴가 클리어 베어 클렌저 100ml' 전성분 32종 기준",
+   "source": "https://price.enuri.com/catalog/149357456"
+  },
+  {
+   "id": "42aa1444-1ada-8147-aa2b-fe255c436a50",
+   "name": "[편강율] 아토 마일드 선크림 75ml",
+   "actives": [
+    "세라마이드",
+    "무기자차"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '편강율 아토 마일드 선크림 75ml' 전성분 33종 기준",
+   "source": "https://price.enuri.com/catalog/96158621"
+  },
+  {
+   "id": "42aa1444-1ada-81df-8591-dbfbc34e8b16",
+   "name": "[하루휴가] 글레이징 테크닉 세럼 30ml",
+   "actives": [
+    "히알루론산",
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "아데노신"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '하루휴가 글레이징 테크닉 세럼 30ml' 전성분 29종 기준",
+   "source": "https://price.enuri.com/catalog/149357469"
+  },
+  {
+   "id": "42aa1444-1ada-8118-bc3a-ec2880d1882b",
+   "name": "[오우즈너리] 비타 3 시트 마스크 10매",
+   "actives": [
+    "판테놀",
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "비타민C",
+    "아데노신"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '오우즈너리 비타3 시트 마스크' 전성분 50종 기준",
+   "source": "https://price.enuri.com/catalog/148751512"
+  },
+  {
+   "id": "42aa1444-1ada-817f-829f-f6f8b8a7c2b6",
+   "name": "[오우즈너리] 비타 3 푸딩 크림 50ml",
+   "actives": [
+    "판테놀",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "비타민C",
+    "아데노신"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '오우즈너리 비타3 푸딩 크림 50ml' 전성분 46종 기준",
+   "source": "https://price.enuri.com/catalog/148147430"
+  },
+  {
+   "id": "42aa1444-1ada-81a0-a526-c4eb45aac282",
+   "name": "[오우즈너리] 비타 3 오로라 미스트 60ml",
+   "actives": [
+    "판테놀",
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "비타민C",
+    "아데노신"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '오우즈너리 비타3 오로라 미스트 60ml' 전성분 48종 기준",
+   "source": "https://price.enuri.com/catalog/143527779"
+  },
+  {
+   "id": "42aa1444-1ada-81ff-864e-db37be151708",
+   "name": "[오우즈너리] 비타 3 오로라 토너 200ml",
+   "actives": [
+    "판테놀",
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "비타민C",
+    "아데노신"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '오우즈너리 수분광채 비타3 오로라 토너 200ml' 전성분 48종 기준",
+   "source": "https://price.enuri.com/catalog/147103402"
+  },
+  {
+   "id": "42aa1444-1ada-81f2-9a99-eb5fae3d9c11",
+   "name": "[아베르데] 프린서플 내추럴 리치 하이드레이티드 세럼 50ml",
+   "actives": [
+    "판테놀",
+    "병풀·시카(TECA)",
+    "사이토카인·EGF",
+    "비타민C",
+    "펩타이드"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '아베르데 프린서플 내추럴 리치 하이드레이티드 세럼' 전성분 26종 기준",
+   "source": "https://price.enuri.com/catalog/115896832"
+  },
+  {
+   "id": "42aa1444-1ada-81fe-87a5-e0c58cbbc20e",
+   "name": "[순수자아] 원스텝 워터 클렌징패드 100매입",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "병풀·시카(TECA)",
+    "콜라겐"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '순수자아 원스텝 워터 클렌징패드 100매' 전성분 27종 기준",
+   "source": "https://price.enuri.com/catalog/101921164"
+  },
+  {
+   "id": "42aa1444-1ada-81aa-bf51-c38bdfa75ad2",
+   "name": "[믹순] 콩 하이드로겔 아이패치 60매",
+   "actives": [
+    "판테놀",
+    "나이아신아마이드",
+    "비타민C",
+    "알부틴",
+    "아데노신",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '믹순 콩 하이드로겔 아이패치 60매' 전성분 34종 기준",
+   "source": "https://price.enuri.com/catalog/125587232"
+  },
+  {
+   "id": "42aa1444-1ada-81c9-b73d-f54a4c465207",
+   "name": "[마미케어] 들깨 미백크림 플러스 50g",
+   "actives": [
+    "판테놀",
+    "세라마이드",
+    "나이아신아마이드",
+    "트라넥삼산",
+    "알부틴",
+    "아데노신",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '마미케어 들깨 미백 크림 플러스 50g' 전성분 42종 기준",
+   "source": "https://price.enuri.com/catalog/136073809"
+  },
+  {
+   "id": "42aa1444-1ada-8106-abb1-d49b7eb4548b",
+   "name": "[라곰] 셀럽 젤 투 워터 클렌저 220ml",
+   "actives": [
+    "비타민C"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '라곰 셀럽 젤 투 워터 클렌저 220ml' 전성분 38종 기준 (매장 220ml 표기, 성분표는 220ml 제품)",
+   "source": "https://price.enuri.com/catalog/14677546"
+  },
+  {
+   "id": "42aa1444-1ada-811b-9bf2-e711944a39b2",
+   "name": "[라곰] 에어리 벨벳 선 스틱 18g",
+   "actives": [
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '라곰 에어리 벨벳 선스틱 18g' 전성분 55종 기준",
+   "source": "https://price.enuri.com/catalog/124142429"
+  },
+  {
+   "id": "42aa1444-1ada-8121-9bce-fce9b7c475c5",
+   "name": "[라곰] 셀럽 마이크로 포어 클렌징 오일 200ml",
+   "actives": [
+    "AHA·BHA·PHA",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '라곰 셀럽 마이크로 포어 클렌징오일 200ml' 전성분 22종 기준",
+   "source": "https://price.enuri.com/catalog/137464137"
+  },
+  {
+   "id": "42aa1444-1ada-812a-b923-e02d50706542",
+   "name": "[레스노베] 루트 바이탈리티 볼륨 샴푸 300ml",
+   "actives": [
+    "판테놀",
+    "나이아신아마이드",
+    "AHA·BHA·PHA",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '레스노베 루트 바이탈리티 볼륨 샴푸 300ml' 전성분 61종 기준",
+   "source": "https://price.enuri.com/catalog/140346500"
+  },
+  {
+   "id": "42aa1444-1ada-8134-b62e-c91226790c4e",
+   "name": "[데이셀] 5000 에스테니끄 달팽이 크림 50ml",
+   "actives": [
+    "판테놀",
+    "세라마이드",
+    "스쿠알란",
+    "병풀·시카(TECA)",
+    "사이토카인·EGF",
+    "비타민C",
+    "아데노신",
+    "펩타이드",
+    "콜라겐"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '데이셀 5000 에스테니끄 달팽이 크림 50ml' 전성분 55종 기준",
+   "source": "https://price.enuri.com/catalog/2559941"
+  },
+  {
+   "id": "42aa1444-1ada-813d-a03b-c7515ec60e5e",
+   "name": "[레스노베] 엑스퍼트 샷 스칼프 앰플 15ml*3ea",
+   "actives": [
+    "히알루론산",
+    "줄기세포·인체세포배양액",
+    "비타민C",
+    "펩타이드",
+    "콜라겐",
+    "AHA·BHA·PHA"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '레스노베 엑스퍼트 샷 스칼프 앰플 15ml' 전성분 47종 기준",
+   "source": "https://price.enuri.com/catalog/140346509"
+  },
+  {
+   "id": "42aa1444-1ada-816a-adf1-e0bb0e66f6ca",
+   "name": "[라뮤즈] 안티 헤어 로스 샴푸 400ml",
+   "actives": [
+    "판테놀",
+    "펩타이드",
+    "AHA·BHA·PHA"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '안티 헤어 로스 샴푸 400ml' 전성분 42종 기준",
+   "source": "https://price.enuri.com/catalog/148063531"
+  },
+  {
+   "id": "42aa1444-1ada-8171-b9f1-d71610fdd15f",
+   "name": "[데이셀] 닥터비타 비타 A (비타민크림) 30ml",
+   "actives": [
+    "아데노신",
+    "레티놀·레티날",
+    "펩타이드"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '데이셀 닥터비타 비타민 크림 A 30ml' 전성분 33종 기준",
+   "source": "https://price.enuri.com/catalog/25098230"
+  },
+  {
+   "id": "42aa1444-1ada-8184-9040-e94df67f0fbd",
+   "name": "[라뮤즈] 펩틴 리페어 트리트먼트 200g",
+   "actives": [
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '라뮤즈 펩틴 리페어 트리트먼트 200g' 전성분 40종 기준",
+   "source": "https://price.enuri.com/catalog/148074493"
+  },
+  {
+   "id": "42aa1444-1ada-81a9-90eb-f698356fbf2e",
+   "name": "[라곰] 오트 미셀라 클렌징 밀크 200ml",
+   "actives": [
+    "판테놀",
+    "병풀·시카(TECA)",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '라곰 오트 미셀라 클렌징밀크 200ml 1개' 전성분 40종 기준",
+   "source": "https://price.enuri.com/catalog/148065053"
+  },
+  {
+   "id": "42aa1444-1ada-81f1-b440-cd2467b30cb4",
+   "name": "[레스노베] 엑스퍼트 샷 스칼프 앰플 15ml",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "줄기세포·인체세포배양액",
+    "비타민C",
+    "펩타이드",
+    "콜라겐",
+    "AHA·BHA·PHA"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '레스노베 엑스퍼트 샷 스칼프 앰플 15ml' 전성분 53종 기준",
+   "source": "https://price.enuri.com/catalog/140346509"
+  },
+  {
+   "id": "42aa1444-1ada-8123-a2e2-f5bbef7c7bb2",
+   "name": "[닥터엘시아] 345 릴리프 크림",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "나이아신아마이드"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '닥터엘시아 345 릴리프 크림 50ml' 전성분 32종 기준",
+   "source": "https://price.enuri.com/catalog/130640719"
+  },
+  {
+   "id": "42aa1444-1ada-812b-9137-d94975877f95",
+   "name": "[더마라인] 바쿠치올 퍼밍 솔루션 앰플",
+   "actives": [
+    "판테놀",
+    "병풀·시카(TECA)",
+    "아데노신"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '더마라인 디렉소 바쿠치올 퍼밍 솔루션 앰플 35ml' 전성분 23종 기준",
+   "source": "https://price.enuri.com/catalog/134582382"
+  },
+  {
+   "id": "42aa1444-1ada-812f-a319-d0083e3eca14",
+   "name": "[달바] 화이트 트러플 비건 더블 세럼 앤 크림 70g",
+   "actives": [
+    "히알루론산",
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "아데노신",
+    "콜라겐"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '달바 화이트 트러플 더블 세럼 앤 크림 70ml' 전성분 57종 기준 (매장 '비건' 표기, 성분표는 동일 라인 70ml)",
+   "source": "https://price.enuri.com/catalog/81092604"
+  },
+  {
+   "id": "42aa1444-1ada-813b-8aed-c356042c8320",
+   "name": "[닥터딥] 아크파 티트리 스킨토너 200ml",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "엑토인",
+    "병풀·시카(TECA)",
+    "AHA·BHA·PHA",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '닥터딥 아크파 티트리 스킨토너 200ml' 전성분 36종 기준",
+   "source": "https://price.enuri.com/catalog/101873142"
+  },
+  {
+   "id": "42aa1444-1ada-813b-b652-cfa02ec08749",
+   "name": "[달바] 비타 캡슐 안티에이징 선크림 50ml",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "아데노신",
+    "콜라겐",
+    "석시닉"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '달바 비타 캡슐 안티에이징 선크림 50ml' 전성분 48종 기준",
+   "source": "https://price.enuri.com/catalog/135830943"
+  },
+  {
+   "id": "42aa1444-1ada-818e-bb08-e79b319cf8f4",
+   "name": "[닥터딥] 아크파 티트리 로션 120ml",
+   "actives": [
+    "병풀·시카(TECA)",
+    "콜라겐",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '닥터딥 아크파 티트리 로션 120ml' 전성분 25종 기준",
+   "source": "https://price.enuri.com/catalog/142930443"
+  },
+  {
+   "id": "42aa1444-1ada-81f0-be58-f0b48f289862",
+   "name": "[달바] 화이트 트러플 퍼스트 아로마틱 스프레이 세럼 120ml",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "아데노신",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '달바 화이트 트러플 퍼스트 아로마틱 스프레이 세럼 120ml' 전성분 60종 기준",
+   "source": "https://price.enuri.com/catalog/104839419"
+  },
+  {
+   "id": "42aa1444-1ada-8103-bd62-d80ad7fa278e",
+   "name": "[K-BEAUTY 전용] 제나벨 멜라케어 인텐시브 크림",
+   "actives": [
+    "나이아신아마이드",
+    "트라넥삼산",
+    "아데노신"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '제나벨 멜라케어 인텐시브 크림 50ml' 전성분 27종 기준",
+   "source": "https://price.enuri.com/catalog/99896353"
+  },
+  {
+   "id": "42aa1444-1ada-8153-927c-eab83cb7ab7b",
+   "name": "[MIP] 비타맥스 올인원 로션",
+   "actives": [
+    "판테놀",
+    "스쿠알란",
+    "나이아신아마이드",
+    "비타민C",
+    "아데노신"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '미프 비타맥스 올인원 본품+리필' 전성분 42종 기준",
+   "source": "https://price.enuri.com/catalog/28290342"
+  },
+  {
+   "id": "42aa1444-1ada-81c8-b4d9-d8f1500b8fa1",
+   "name": "[MIP] 비타 에너지 클렌징폼",
+   "actives": [
+    "판테놀",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "비타민C"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보(성분표) '미프 비타 에너지 클렌징폼 150ml' 전성분 30종 기준",
+   "source": "https://price.enuri.com/catalog/32171605"
+  },
+  {
+   "id": "42aa1444-1ada-8199-b11d-e86ad10d318b",
+   "name": "[라곰] 셀러스 딥 모이스쳐 크림 60ml",
+   "actives": [
+    "판테놀",
+    "세라마이드"
+   ],
+   "category": "",
+   "evidence": "올리브영 성분DB(kbeauty-digest) '[수분밀착/장벽케어] 라곰 셀러스 딥 모이스쳐 크림 60ml 라곰 (Lagom) 24,320원 ★ 4.9 제품 상세 보기' 전성분 52종 기준",
+   "source": "https://kbeauty-digest.com/olive/A000000241909"
+  },
+  {
+   "id": "42aa1444-1ada-812b-bc99-fbf03e703318",
+   "name": "[닥터엘시아] 147 베리어 크림",
+   "actives": [
+    "히알루론산",
+    "세라마이드",
+    "엑토인",
+    "스쿠알란",
+    "병풀·시카(TECA)",
+    "NMN·NAD"
+   ],
+   "category": "",
+   "evidence": "올리브영 성분DB(kbeauty-digest) 'No Image 닥터엘시아 147 베리어 크림 50ml 닥터엘시아 (Dr.Althea) 20,830원 평점 미제공 제품 상세 보기' 전성분 49종 기준",
+   "source": "https://kbeauty-digest.com/olive/A000000259044"
+  },
+  {
+   "id": "42aa1444-1ada-8107-80f0-c756ce830553",
+   "name": "[순수자아] 원스텝 워터 클렌징패드 20매입",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "병풀·시카(TECA)",
+    "콜라겐"
+   ],
+   "category": "",
+   "evidence": "동일 제품 100매입 에누리 성분표(히알루론산·판테놀·병풀·콜라겐) 기준",
+   "source": "https://price.enuri.com/catalog/101921164"
+  },
+  {
+   "id": "42aa1444-1ada-8108-927a-c2da55140b65",
+   "name": "[데이셀] 닥터비타 마스크 팩 B 25g*10ea",
+   "actives": [
+    "나이아신아마이드",
+    "히알루론산"
+   ],
+   "category": "",
+   "evidence": "글로우픽 전성분 25종(나이아신아마이드·소듐하이알루로네이트·달팽이점액여과물 등) 기준",
+   "source": "https://www.glowpick.com/products/191447/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-81d2-902a-c164de18258a",
+   "name": "[데이셀] 닥터비타 비타민 선크림 커버 60g [1+1]",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "히알루론산",
+    "비타민C",
+    "글루타치온",
+    "병풀·시카(TECA)"
+   ],
+   "category": "",
+   "evidence": "에누리 상품정보 성분표(티타늄디옥사이드·징크옥사이드 무기자차 + 유기자차 혼합, 나이아신아마이드·아데노신·아스코빅애씨드·글루타치온·소듐하이알루로네이트·병풀추출물)",
+   "source": "https://price.enuri.com/catalog/19158862"
+  },
+  {
+   "id": "42aa1444-1ada-8108-9013-f38f4bd95c03",
+   "name": "[가쉬] 타겟티드 브라이트닝 토너(투명) 100ml",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "히알루론산",
+    "글루타치온"
+   ],
+   "category": "",
+   "evidence": "함(haamlab) 전성분 30종(나이아신아마이드·아데노신·히알루론산 3종·글루타티온)",
+   "source": "https://haamlab.com/p/6fbbe71656"
+  },
+  {
+   "id": "42aa1444-1ada-817b-a8cd-cd6f1f674459",
+   "name": "[가쉬] 타겟티드 블래미쉬 토너(옐로우) 100ml",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "히알루론산",
+    "석시닉"
+   ],
+   "category": "",
+   "evidence": "Kotiful 올리브영 라벨 전성분 38종(나이아신아마이드·아데노신·히알루론산·석시닉애씨드)",
+   "source": "https://kotiful.app/p/A000000251814"
+  },
+  {
+   "id": "42aa1444-1ada-8188-ad30-e9fef9715a9d",
+   "name": "[가쉬] 타겟티드 포어 토너(레드) 100ml",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "히알루론산",
+    "AHA·BHA·PHA"
+   ],
+   "category": "",
+   "evidence": "함(haamlab) 전성분 38종(나이아신아마이드·아데노신·히알루론산·시트릭애씨드·글루코노락톤·살리실릭애씨드)",
+   "source": "https://haamlab.com/p/449e565bca"
+  },
+  {
+   "id": "42aa1444-1ada-8156-948e-f8efcf04ba2b",
+   "name": "[가쉬] CDS 마스크 퍼펙트 멜라 제로(오렌지) 80ml",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "세라마이드",
+    "콜라겐",
+    "엑토인",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "순샵 상품고시 전성분(나이아신아마이드·아데노신·엑토인·세라마이드 5종·하이드롤라이즈드콜라겐·락토페린·바실러스발효물)",
+   "source": "https://www.soonshop.co.kr/goods/goods_view.php?goodsNo=1000005314"
+  },
+  {
+   "id": "414a1444-1ada-819c-a927-d052be86d1ef",
+   "name": "[트러블레스] 클리어 플러스 포어 미니마이징 세럼",
+   "actives": [
+    "나이아신아마이드",
+    "병풀·시카(TECA)",
+    "판테놀",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "브랜드 수출몰 공개 전성분(나이아신아마이드 15%·병풀잎추출물·판테놀·비피다/락토코커스/락토바실러스 발효물)",
+   "source": "https://degjinbeauty.com/p/troubless-clear-plus-pore-minimizing-serum-30ml"
+  },
+  {
+   "id": "42aa1444-1ada-810e-8cd4-d36dacb1cf98",
+   "name": "[라뮤즈] 클리어 베일 UV 프로텍팅 세럼 50ml",
+   "actives": [
+    "판테놀",
+    "엑토인",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "아데노신",
+    "펩타이드",
+    "콜라겐"
+   ],
+   "category": "",
+   "evidence": "뷰덕 공개 전성분 26종(판테놀·엑토인·병풀·나이아신아마이드·아데노신·펩타이드·콜라겐)",
+   "source": "https://viewduc.com/ko/product/la-muse-clear-veil-uv-protecting-serum-spf-50-pa"
+  },
+  {
+   "id": "42aa1444-1ada-8116-a552-f3922ff5735d",
+   "name": "[라뮤즈] 스킨 프로텍션 글로우 쿠션 20호 퓨어아이보리(본품) 13g",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "세라마이드",
+    "히알루론산",
+    "병풀·시카(TECA)",
+    "콜라겐",
+    "펩타이드"
+   ],
+   "category": "",
+   "evidence": "글로우픽 전성분(나이아신아마이드·아데노신·세라마이드엔피·히알루론산 4종·병풀추출물·하이드롤라이즈드콜라겐·카퍼트라이펩타이드-1·아세틸헥사펩타이드-8)",
+   "source": "https://www.glowpick.com/products/168514/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-81fc-9487-fa4b1d889706",
+   "name": "[라뮤즈] 스킨 프로텍션 글로우 쿠션 22호 뉴트럴베이지(본품) 13g",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "세라마이드",
+    "히알루론산",
+    "병풀·시카(TECA)",
+    "콜라겐",
+    "펩타이드"
+   ],
+   "category": "",
+   "evidence": "글로우픽 전성분(20호와 동일 포뮬러·색상만 다름)",
+   "source": "https://www.glowpick.com/products/168514/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-8143-81da-effa797ca184",
+   "name": "[달바] 화이트 트러플 리프레쉬 아쿠아 세럼 100ml",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "콜라겐",
+    "히알루론산",
+    "마이크로바이옴·발효"
+   ],
+   "category": "",
+   "evidence": "함(haamlab) 전성분 63종(나이아신아마이드·아데노신·콜라겐추출물·히알루론산 8종·효모발효물)",
+   "source": "https://haamlab.com/p/95744b851c"
+  },
+  {
+   "id": "42aa1444-1ada-81fd-9a4d-e530892f0b26",
+   "name": "[달바] 워터풀 톤업 선크림 (핑크) 50ml",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "히알루론산",
+    "판테놀",
+    "병풀·시카(TECA)"
+   ],
+   "category": "",
+   "evidence": "달바부티크 상품고시 전성분(티타늄디옥사이드+유기자차 4종 혼합자차, 나이아신아마이드·아데노신·소듐하이알루로네이트·판테놀·병풀추출물)",
+   "source": "https://dalba.co.kr/goods/goods_view.php?goodsNo=1000000544"
+  },
+  {
+   "id": "42aa1444-1ada-81f9-b0ef-c3da7ba5f637",
+   "name": "[트러블레스] 하이드로 수딩 모이스처 크림 80ml",
+   "actives": [
+    "판테놀"
+   ],
+   "category": "",
+   "evidence": "화해 성분표 18종 중 판테놀 확인(나머지 항목은 비로그인 열람 제한)",
+   "source": "https://www.hwahae.com/en/products/Troubless-HYDRO-SOOTHING-MOISTURE-CREAM/2122235/ingredients"
   }
  ]
 }
