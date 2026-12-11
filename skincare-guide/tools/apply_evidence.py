@@ -109,7 +109,7 @@ def main():
             if item.get(extra_key):
                 p[extra_key] = item[extra_key]
         p.pop("gsub", None)
-        if item.get("category") and p.get("category") in (None, "", "미분류"):
+        if item.get("category") and p.get("category") in (None, "", "미분류", "기타"):
             p["category"] = item["category"]
             cats += 1
         applied += 1
