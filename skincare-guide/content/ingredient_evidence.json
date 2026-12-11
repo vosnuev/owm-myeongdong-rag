@@ -1,0 +1,255 @@
+{
+ "문서": "화장품 성분 미확인 제품 중 제조사 공식몰·마켓컬리 상품고시 전성분으로 확인한 분류 근거 (2026-12-11)",
+ "확인일": "2026-12-11",
+ "items": [
+  {
+   "id": "42aa1444-1ada-812f-9d14-fdc9fa123fe3",
+   "name": "[1O7] 마이크로 드리즐 하이드로 토너 155ml",
+   "actives": [
+    "히알루론산",
+    "판테놀"
+   ],
+   "category": "토너·미스트",
+   "evidence": "원오세븐 공식몰(107beauty.co.kr) 전성분: 하이드롤라이즈드하이알루로닉애씨드·소듐하이알루로네이트·판테놀",
+   "source": "https://107beauty.co.kr/product/detail.html?product_no=98"
+  },
+  {
+   "id": "42aa1444-1ada-812d-954f-daf752efe62c",
+   "name": "[1O7] 더블 레이어 밀키 세럼 50ml",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "히알루론산",
+    "마이크로바이옴·발효"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "원오세븐 공식몰 전성분: 나이아신아마이드·아데노신·하이드롤라이즈드하이알루로닉애씨드·락토바실러스발효물",
+   "source": "https://107beauty.co.kr/product/detail.html?product_no=187"
+  },
+  {
+   "id": "42aa1444-1ada-81d9-99b9-cd7bc08648f2",
+   "name": "[1O7] 스칼프 쿨링 브리즈 샴푸 380ml",
+   "actives": [
+    "히알루론산",
+    "마이크로바이옴·발효"
+   ],
+   "category": "두피·헤어",
+   "evidence": "원오세븐 공식몰 전성분: 소듐하이알루로네이트·락토바실러스발효물",
+   "source": "https://107beauty.co.kr/product/detail.html?product_no=175"
+  },
+  {
+   "id": "42aa1444-1ada-818b-82e5-d64812799750",
+   "name": "[1O7] 스칼프 퓨리파잉 마이크로바이옴 샴푸 380ml",
+   "actives": [
+    "나이아신아마이드",
+    "판테놀",
+    "마이크로바이옴·발효",
+    "AHA·BHA·PHA",
+    "병풀·시카(TECA)"
+   ],
+   "category": "두피·헤어",
+   "evidence": "원오세븐 공식몰 전성분: 나이아신아마이드·덱스판테놀·락토바실러스발효물·비피다발효용해물·살리실릭애씨드·병풀잎추출물",
+   "source": "https://107beauty.co.kr/product/detail.html?product_no=137"
+  },
+  {
+   "id": "42aa1444-1ada-81a8-8f2b-fd2fae8167c8",
+   "name": "[1O7] 차가 젤리 약산성 클렌저 120ml",
+   "actives": [
+    "마이크로바이옴·발효",
+    "병풀·시카(TECA)"
+   ],
+   "category": "클렌저",
+   "evidence": "원오세븐 공식몰 전성분: 락토바실러스발효물·비피다발효용해물·병풀추출물",
+   "source": "https://107beauty.co.kr/product/detail.html?product_no=96"
+  },
+  {
+   "id": "42aa1444-1ada-8187-9c40-e0224bee83d0",
+   "name": "[1O7] 에브리데이 플럼프 하이드로 크림 50ml",
+   "actives": [
+    "세라마이드",
+    "히알루론산",
+    "판테놀",
+    "스쿠알란",
+    "마이크로바이옴·발효",
+    "병풀·시카(TECA)"
+   ],
+   "category": "크림·로션",
+   "evidence": "원오세븐 공식몰 전성분: 세라마이드엔피·소듐하이알루로네이트·판테놀·스쿠알란·락토바실러스발효물·병풀추출물",
+   "source": "https://107beauty.co.kr/product/detail.html?product_no=101"
+  },
+  {
+   "id": "42aa1444-1ada-8124-aa5a-f2d83534be86",
+   "name": "[1O7] 아보카도 커들 시트 마스크 5매",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "히알루론산"
+   ],
+   "category": "마스크·패치·패드",
+   "evidence": "원오세븐 공식몰 전성분: 나이아신아마이드·아데노신·소듐하이알루로네이트",
+   "source": "https://107beauty.co.kr/product/detail.html?product_no=102"
+  },
+  {
+   "id": "42aa1444-1ada-8135-814b-e322d0a953ef",
+   "name": "[1O7] 원오세븐 베리어 레스큐 모이스처 크림 50ml",
+   "actives": [
+    "PDRN",
+    "나이아신아마이드",
+    "펩타이드",
+    "아데노신",
+    "히알루론산",
+    "스쿠알란",
+    "엑토인",
+    "마이크로바이옴·발효",
+    "병풀·시카(TECA)"
+   ],
+   "category": "크림·로션",
+   "evidence": "원오세븐 공식몰 전성분: 소듐디엔에이(PDRN)·나이아신아마이드·카퍼트라이펩타이드-1 등 펩타이드·아데노신·소듐하이알루로네이트·스쿠알란·엑토인·비피다발효용해물·병풀캘러스세포외소포",
+   "source": "https://107beauty.co.kr/product/detail.html?product_no=210"
+  },
+  {
+   "id": "42aa1444-1ada-81c5-b3a9-e09cd8cf47bb",
+   "name": "[1O7] 모이스처 밤 마일드 선스틱 (SPF50+/PA++++) 18g",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "히알루론산",
+    "판테놀",
+    "스쿠알란",
+    "엑토인",
+    "마이크로바이옴·발효"
+   ],
+   "category": "선케어",
+   "evidence": "원오세븐 공식몰 전성분: 나이아신아마이드·아데노신·하이드롤라이즈드하이알루로닉애씨드·판테놀·스쿠알란·엑토인·락토바실러스발효물",
+   "source": "https://107beauty.co.kr/product/detail.html?product_no=155"
+  },
+  {
+   "id": "42aa1444-1ada-81e1-a1c2-cdf0e0fd2d85",
+   "name": "[1O7] 헤어 앤 스칼프 하이드레이팅 마이크로바이옴 트리트먼트 180ml",
+   "actives": [
+    "판테놀",
+    "마이크로바이옴·발효",
+    "병풀·시카(TECA)"
+   ],
+   "category": "두피·헤어",
+   "evidence": "원오세븐 공식몰 전성분: 판테놀·락토바실러스발효물·병풀잎추출물",
+   "source": "https://107beauty.co.kr/product/detail.html?product_no=146"
+  },
+  {
+   "id": "42aa1444-1ada-8127-b22b-f079bbb6ba09",
+   "name": "[아로마티카] 로즈마리 스칼프 스크럽 165g",
+   "actives": [
+    "나이아신아마이드",
+    "판테놀",
+    "마이크로바이옴·발효",
+    "AHA·BHA·PHA"
+   ],
+   "category": "두피·헤어",
+   "evidence": "아로마티카 공식몰 전성분: 나이아신아마이드·덱스판테놀·비피다발효용해물·락토바실러스발효물·살리실릭애씨드",
+   "source": "https://aromatica.co.kr/product/detail.html?product_no=1412"
+  },
+  {
+   "id": "42aa1444-1ada-819a-9315-d2422ab59cc4",
+   "name": "[아로마티카] 로즈마리 솔트스크럽 샴푸 300g",
+   "actives": [
+    "나이아신아마이드",
+    "판테놀",
+    "마이크로바이옴·발효",
+    "AHA·BHA·PHA"
+   ],
+   "category": "두피·헤어",
+   "evidence": "아로마티카 공식몰 전성분: 나이아신아마이드·덱스판테놀·비피다발효용해물·락토바실러스발효물·살리실릭애씨드",
+   "source": "https://aromatica.co.kr/product/detail.html?product_no=2026"
+  },
+  {
+   "id": "42aa1444-1ada-81fa-8c27-d9190056fa92",
+   "name": "[아로마티카] 로즈마리 스칼프 스케일링 샴푸 180ml",
+   "actives": [
+    "나이아신아마이드",
+    "판테놀",
+    "마이크로바이옴·발효",
+    "AHA·BHA·PHA"
+   ],
+   "category": "두피·헤어",
+   "evidence": "아로마티카 공식몰 같은 라인(400ml/750ml·리필 500ml) 전성분: 나이아신아마이드·덱스판테놀·비피다발효용해물·락토바실러스발효물·살리실릭애씨드",
+   "source": "https://aromatica.co.kr/product/detail.html?product_no=1409"
+  },
+  {
+   "id": "42aa1444-1ada-815d-88d0-c5e0218263bd",
+   "name": "[아로마티카] 티트리 퓨리파잉 샴푸 180ml",
+   "actives": [
+    "나이아신아마이드",
+    "판테놀",
+    "마이크로바이옴·발효",
+    "AHA·BHA·PHA"
+   ],
+   "category": "두피·헤어",
+   "evidence": "아로마티카 공식몰 티트리 퓨리파잉 샴푸 180ML 전성분: 나이아신아마이드·덱스판테놀·비피다발효용해물·락토바실러스발효물·살리실릭애씨드",
+   "source": "https://aromatica.co.kr/product/detail.html?product_no=1430"
+  },
+  {
+   "id": "42aa1444-1ada-817f-a3d1-ce98a61fdf2e",
+   "name": "Blue CPR 수딩글로우크림 (물광크림)",
+   "actives": [
+    "PDRN",
+    "아데노신",
+    "세라마이드",
+    "히알루론산",
+    "판테놀",
+    "스쿠알란",
+    "엑토인",
+    "병풀·시카(TECA)"
+   ],
+   "category": "크림·로션",
+   "evidence": "블루CPR 공식몰 전성분: 소듐디엔에이(PDRN)·아데노신·세라마이드엔피·하이드롤라이즈드하이알루로닉애씨드·판테놀·스쿠알란·엑토인·병풀캘러스세포외소포",
+   "source": "https://bluecpr.com/product/detail.html?product_no=20"
+  },
+  {
+   "id": "42aa1444-1ada-8162-a55d-d652d9e50c60",
+   "name": "Blue CPR 팩클렌저",
+   "actives": [
+    "PDRN",
+    "세라마이드",
+    "판테놀",
+    "병풀·시카(TECA)"
+   ],
+   "category": "클렌저",
+   "evidence": "블루CPR 공식몰 전성분: 소듐디엔에이(PDRN)·세라마이드엔피·판테놀·병풀잎소포",
+   "source": "https://bluecpr.com/product/detail.html?product_no=9"
+  },
+  {
+   "id": "42aa1444-1ada-8124-b1ac-fc0d3820d490",
+   "name": "[달바] 워터풀 톤업 선크림 (퍼플) 50ml",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "스쿠알란",
+    "글루타치온",
+    "판테놀",
+    "히알루론산",
+    "병풀·시카(TECA)",
+    "마이크로바이옴·발효"
+   ],
+   "category": "선케어",
+   "evidence": "마켓컬리 상품고시 전성분(화장품법 기재 전성분): 나이아신아마이드·아데노신·스쿠알란·글루타티온·판테놀·하이드롤라이즈드하이알루로닉애씨드·병풀추출물·락토바실러스발효물, 혼합자차(티타늄디옥사이드+유기자차)",
+   "source": "https://www.kurly.com/goods/1000593185"
+  },
+  {
+   "id": "433a1444-1ada-8116-874d-ded0ffd2f822",
+   "name": "리들톡스 2스텝 리프팅 마스크팩",
+   "actives": [
+    "나이아신아마이드",
+    "펩타이드",
+    "아데노신",
+    "콜라겐",
+    "히알루론산",
+    "마이크로바이옴·발효",
+    "병풀·시카(TECA)",
+    "PDLLA"
+   ],
+   "category": "마스크·패치·패드",
+   "evidence": "블루CPR 공식몰 전성분(1제 코어 앰플+2제 리프팅 마스크): 나이아신아마이드·트라이펩타이드-1 등 펩타이드·아데노신·콜라겐·소듐하이알루로네이트·락토바실러스발효물·병풀캘러스세포외소포·폴리락틱애씨드(PDLLA)",
+   "source": "https://bluecpr.com/product/detail.html?product_no=12"
+  }
+ ]
+}

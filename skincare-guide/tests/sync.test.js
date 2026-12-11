@@ -7,8 +7,12 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readAppData } = require("./helpers/page");
 
+const fs = require("node:fs");
+const path = require("node:path");
+
 const appData = readAppData();
 const all = appData.all_products;
+const EVIDENCE = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content", "ingredient_evidence.json"), "utf8"));
 
 // 2026-12-11 팜포털 신규 등록 상품(노션 제품 DB 신규 행)
 const NEW_FROM_PORTAL = [
@@ -90,6 +94,33 @@ test("성분 섹션의 모든 제품은 해당 성분을 갖고 있다", () => {
     });
     assert.equal(meta.total_prods, meta.products.length, `${ing}: total_prods 불일치`);
   });
+});
+
+test("공식 전성분으로 확인한 제품은 근거 파일과 같은 성분·카테고리를 갖고 그 성분 섹션에 들어간다", () => {
+  const byId = new Map(all.map(p => [p.id, p]));
+  const missing = [];
+  EVIDENCE.items.forEach(it => {
+    const p = byId.get(it.id);
+    assert.ok(p, `제품 없음: ${it.name}`);
+    it.actives.forEach(ing => {
+      assert.ok(p.ingredients.includes(ing), `${it.name}: ${ing} 성분 없음`);
+      const meta = appData.ingredients[ing];
+      assert.ok(meta, `${ing} 성분 섹션 없음`);
+      if (!meta.products.some(x => x.id === it.id)) missing.push(`${it.name} → ${ing}`);
+    });
+    if (it.category) assert.equal(p.category, it.category, `${it.name}: 카테고리 불일치`);
+    assert.ok(it.evidence && it.source, `${it.name}: 근거·출처 비어 있음`);
+  });
+  assert.deepEqual(missing, [], "성분 섹션 누락");
+});
+
+test("공식 전성분 근거가 있는 제품은 '성분 미확인'이나 의약품 묶음에 남아 있지 않다", () => {
+  const byId = new Map(all.map(p => [p.id, p]));
+  const stuck = EVIDENCE.items.filter(it => {
+    const p = byId.get(it.id);
+    return p && p.gsub;
+  }).map(it => it.name);
+  assert.deepEqual(stuck, [], "분류가 반영되지 않은 제품");
 });
 
 test("'기타' 묶음 제품은 성분 섹션에 중복으로 들어가지 않는다", () => {
