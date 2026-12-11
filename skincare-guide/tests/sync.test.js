@@ -130,3 +130,34 @@ test("'기타' 묶음 제품은 성분 섹션에 중복으로 들어가지 않�
   const dup = grouped.filter(p => inSections.has(p.id));
   assert.deepEqual(dup.map(p => p.name), []);
 });
+
+test("세바식·석시닉이 각각 독립 성분 섹션으로 있고 카테고리 6에 속한다", () => {
+  assert.equal(Object.keys(appData.ingredients).length, 28);
+  const cat6 = appData.categories.find(c => c.id === "cat6");
+  ["세바식", "석시닉"].forEach(name => {
+    const meta = appData.ingredients[name];
+    assert.ok(meta, `${name} 섹션 없음`);
+    assert.equal(meta.cat, cat6.name);
+    assert.ok(cat6.ingredients.includes(name));
+    assert.ok(meta.en && meta.en.toLowerCase().includes(name === "세바식" ? "sebacic" : "succinic"));
+    assert.ok(meta.infographic && meta.infographic.title_ko, `${name}: 인포그래픽 없음`);
+    assert.ok(Array.isArray(meta.bullets) && meta.bullets.length >= 4, `${name}: 상담 불릿 없음`);
+    assert.ok(meta.easy && meta.easy.effect, `${name}: easy 설명 없음`);
+  });
+});
+
+test("세바식·석시닉 섹션에 실제 제품이 연결되고 제품도 해당 성분을 갖는다", () => {
+  const expects = {
+    세바식: "[루미잘] 세바식+PDRN 크림",
+    석시닉: "[루미잘] PDRN+석시닉애씨드 세럼",
+  };
+  Object.entries(expects).forEach(([ing, name]) => {
+    const meta = appData.ingredients[ing];
+    assert.ok(meta.total_prods >= 1, `${ing}: 연결 제품 없음`);
+    const p = meta.products.find(x => x.name === name);
+    assert.ok(p, `${ing}: ${name} 미연결`);
+    assert.ok(p.ingredients.includes(ing), `${name}: ${ing} 성분 없음`);
+    const inAll = all.find(x => x.id === p.id);
+    assert.ok(inAll.ingredients.includes(ing));
+  });
+});
