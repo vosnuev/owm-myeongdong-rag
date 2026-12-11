@@ -199,7 +199,7 @@ test("구매 체크는 카드 오른쪽의 작은 체크박스이고, 제품명 
   // consultRow 는 제품 행에 체크박스를 넘겨 오른쪽 위에 붙인다
   assert.match(html, /productRow\(p, buyButton\(p\)\)/);
   // 위치 배지는 모바일에서 제품명 아래 줄(w-full), 넓은 화면에서 오른쪽
-  assert.match(page, /block w-full text-left sm:w-auto sm:text-right/);
+  assert.match(page, /block min-w-0 flex-1 text-left sm:flex-none sm:text-right/);
   // 모바일에서 '위치 미등록'은 카드마다 줄을 차지하지 않는다
   assert.match(page, /hidden sm:inline-block text-\[11px\] text-\[#A3ADA5\]/);
   // 긴 단어도 세로로 꺾이지 않게 break-keep

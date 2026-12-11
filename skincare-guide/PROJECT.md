@@ -123,3 +123,21 @@ python3 tools/notion_images.py <이미지 없는 제품 id 목록 JSON> public/i
   `(N개)`가 함께 보이고(`recordJumpLabel()`), 누르면 `Consult.jumpToRecord()`가
   `#consultRecord` 섹션으로 `scrollIntoView({ behavior: "smooth", block: "start" })` 이동한 뒤
   `.consult-jump-flash`로 테두리를 한 번 강조한다(모션 최소화 설정에서는 강조 생략).
+
+## 성분 섹션 확장 · 중복 정리 · 검색 개선 — 2026-12-11
+
+- **성분 섹션 2개 추가**(카테고리 2): `줄기세포·인체세포배양액`(인체줄기세포배양액·캘러스배양 3종),
+  `리투오 ECM`(엘라비에 리투오 코스메틱 3종, `pin: true` 고정 섹션). 섹션은 30개.
+  `pin` 섹션은 sync_notion·apply_classification·apply_evidence 의 자동 재구성에서 제외된다.
+- **근거 기반 분류**: `content/ingredient_evidence.json`(47건) + `tools/apply_evidence.py`.
+  공식몰·글로우픽·에누리 상품고시의 전성분만 근거로 쓰고, 근거가 없으면 넣지 않는다.
+  `tools/ingredient_extract.py`(전성분 추출·28대 성분 매핑), `tools/record_evidence.py`(근거 JSONL 기록).
+- **중복·빈 행 정리**: `content/dedupe.json` 목록을 `tools/apply_dedupe.py` 와 `sync_notion.py` 가 읽어 제외한다.
+  가격·단위가 다른 쌍(당쉼 단품/박스, 강한방, 닥터멜락신 일반/K-BEAUTY)은 `protected` 로 남긴다.
+- **검색**: 영문 약어 ↔ 한글 음차 동의어(`SEARCH_SYNONYMS`, CPR↔씨피알·VT↔브이티·RE2O↔리투오 등)와
+  한글 초성 검색(`ㅂㅇㅌ`→브이티)을 `productMatches()` 하나로 통일해 전체 검색·사이드바·기타 목록·
+  관리자 설정 검색이 함께 쓴다.
+- **관리자 설정 화면**은 검색 중 `#adminProductSearch` 를 다시 만들지 않고 `#adminProductList`·
+  `#adminCountBadge`·`#adminMoreArea` 만 갱신한다(iOS 한글 IME 조합 유지).
+- **모바일(390px) 카드**: 썸네일 74px, 제품명 열 `flex-1`, 진열 위치는 모바일에서 제품명 아래 줄,
+  구매 체크는 카드 오른쪽 24px 체크박스. 모든 화면 위에 `goHome()` 홈 아이콘 버튼이 있다.

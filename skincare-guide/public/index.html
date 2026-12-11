@@ -862,7 +862,7 @@
       if (!loc) return `<span class="hidden sm:inline-block text-[11px] text-[#A3ADA5] text-right whitespace-nowrap">위치 미등록</span>`;
       // 모바일(390px)에서는 제품명 아래 줄에, 넓은 화면에서는 오른쪽에 놓는다.
       // 위치가 길어도 글자가 세로로 꺾이지 않게 ' · ' 로 이어 한 줄씩 흐르게 한다.
-      return `<span class="block w-full text-left sm:w-auto sm:text-right text-[11px] font-bold text-[#4E6B52] leading-snug break-keep">📍 ${loc.split(" / ").join(" · ")}</span>`;
+      return `<span class="block min-w-0 flex-1 text-left sm:flex-none sm:text-right text-[11px] font-bold text-[#4E6B52] leading-snug break-keep">📍 ${loc.split(" / ").join(" · ")}</span>`;
     }
     function isAdminRecommended(productId) {
       return typeof Consult !== "undefined" && Consult.getRecommendedProductIds().includes(productId);
