@@ -882,7 +882,7 @@
     }
     function productRow(p, headerExtra = "") {
       if (!p) return "";
-      // .map(productRow) 처럼 배열 콜백으로 넘어오면 두 번째 인자가 인덱스(0,1,2…)이므로 무시한다.
+      // 배열 콜백으로 그대로 넘기면 두 번째 인자가 인덱스(0,1,2…)이므로 문자열일 때만 출력한다.
       const extra = typeof headerExtra === "string" ? headerExtra : "";
       const cat = p.category || "미분류";
       return `
