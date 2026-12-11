@@ -112,6 +112,19 @@
     <!-- ============================================== -->
     <main class="flex-grow flex min-h-0 flex-col h-full overflow-hidden bg-[#FAF8F5]">
 
+      <!-- 본문 상단 상시 검색창: 돋보기를 누르지 않고 바로 검색 -->
+      <div id="topSearchBar" class="shrink-0 px-3 md:px-6 py-2 border-b border-[#E8E4DB] bg-[#FAF8F5]">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[#8C968E]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <input type="text" id="topSearchInput" oninput="handleTopSearch(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();revealSearchResults();}"
+            placeholder="성분, 고민, 제품 검색..." aria-label="성분, 고민, 제품 검색" autocomplete="off"
+            class="block w-full bg-[#FFFFFF] border border-[#E8E4DB] rounded-xl pl-9 pr-9 py-2.5 text-sm text-[#1E2420] placeholder-[#8C968E] focus:outline-none focus:border-[#4E6B52] transition">
+          <button onclick="handleTopSearch('')" aria-label="검색어 지우기" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-md text-[#8C968E] hover:text-[#4E6B52]">
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+          </button>
+        </div>
+      </div>
+
       <!-- Top Breadcrumbs & Nav Bar -->
       <div class="desktop-only px-6 py-3 border-b border-[#E8E4DB] bg-[#FAF8F5] flex items-center justify-between text-xs text-[#737D76]">
         <div id="breadcrumb" class="flex items-center gap-2">
@@ -1500,11 +1513,27 @@
       scheduleSearch(q);
     }
 
+    // 본문 상단 상시 검색창: 사이드바·검색화면 입력과 같은 상태를 쓴다.
+    function handleTopSearch(val) {
+      const q = String(val == null ? "" : val);
+      filteredQuery = q.trim();
+      renderSidebar();
+      const top = document.getElementById("topSearchInput");
+      if (top && document.activeElement !== top && top.value !== q) top.value = q;
+      const side = document.getElementById("searchInput");
+      if (side && document.activeElement !== side && side.value !== q) side.value = q;
+      const main = document.getElementById("mainSearchInput");
+      if (main && document.activeElement !== main && main.value !== q) main.value = q;
+      scheduleSearch(q);
+    }
+
     // 검색어를 비우고 검색 화면 그대로 둔다 (뒤로 가지 않는다).
     function clearSearchChars() {
       filteredQuery = "";
       const side = document.getElementById("searchInput");
       if (side) side.value = "";
+      const top = document.getElementById("topSearchInput");
+      if (top) top.value = "";
       const main = document.getElementById("mainSearchInput");
       if (main) {
         main.value = "";
