@@ -48,17 +48,10 @@
       
       <!-- Brand & Search Header -->
       <div class="p-5 border-b border-[#E8E4DB]">
-        <div class="flex items-center justify-between">
-          <div>
-            <h1 class="text-base font-extrabold text-[#1E2420] tracking-tight mt-0.5">K-뷰티 성분</h1>
-          </div>
-
-        <!-- Clean Minimal Search -->
-        <div class="mt-4">
-          <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="성분, 고민, 제품 검색..." 
-            class="w-full bg-[#FFFFFF] border border-[#E8E4DB] rounded-lg px-3 py-1.5 text-xs text-[#1E2420] placeholder-[#8C968E] focus:outline-none focus:border-[#4E6B52] transition">
-        </div>
-      </div>
+        <!-- Clean Minimal Search (제목 없이 검색창이 폭 전체를 쓴다) -->
+        <h1 class="sr-only">K-뷰티 성분</h1>
+        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="성분, 고민, 제품 검색..." aria-label="성분, 고민, 제품 검색"
+          class="block w-full bg-[#FFFFFF] border border-[#E8E4DB] rounded-lg px-3 py-2 text-xs text-[#1E2420] placeholder-[#8C968E] focus:outline-none focus:border-[#4E6B52] transition">
       </div>
 
       <!-- Navigation Tree (Scrollable) -->
