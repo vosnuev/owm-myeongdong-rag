@@ -385,6 +385,9 @@ def who_phrase_en(text):
     s = re.sub(r'^Recommended (?:if|when) you (?:want|need|are looking) (?:to |for )?', '', s, flags=re.I)
     s = re.sub(r'^(?:People|Customers) who want (.+?) but are wary of (.+)$',
                lambda m: m.group(1) + ' — wary of ' + m.group(2), s, flags=re.I)
+    s = re.sub(r'^(?:Customers|People|Users|Shoppers|Those) who want to '
+               r'(?:build|start|add|try|use|choose|get|find|make|keep|protect|avoid|reduce|manage|care for)\s+'
+               r'(?:a |an |the )?(.+)$', lambda m: m.group(1), s, flags=re.I)
     s = re.sub(r'^(?:Customers|People|Users|Shoppers|Those) (?:concerned|worried) (?:about|with)\s+', '', s, flags=re.I)
     s = re.sub(r'^(?:Customers|People|Users|Shoppers|Those) whose\s+', '', s, flags=re.I)
     s = re.sub(r'^(?:Customers|People|Users|Shoppers|Those) who want to\s+', '', s, flags=re.I)
