@@ -88,6 +88,7 @@ function makeSearchSandbox(appData) {
   const stubs = `
     function productRow(p) { return '<div class="product-row">' + (p && p.name) + '</div>'; }
     function renderSidebar() {}
+    function syncSidebarSearchRow() {}
     function refreshBottomBar() {}
     function closeMobileSidebar() {}
     function isDesktop() { return false; }

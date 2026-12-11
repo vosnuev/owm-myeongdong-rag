@@ -10,6 +10,8 @@
 """
 import argparse, json, os, re
 
+import ingredient_glossary as glossary
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP_HTML = os.path.join(BASE, 'public', 'index.html')
 
@@ -69,19 +71,17 @@ STEP = {
 
 
 def short(text, n=72):
+    """글자를 중간에서 자르지 않는다. 길면 문장이 끝나는 곳까지만 쓴다."""
     text = re.sub(r'\s+', ' ', (text or '').replace('\\~', '~').replace('\\', '')).strip()
     text = text.replace('<', '').replace('>', '')
     if len(text) <= n:
         return text
-    cut = text[:n]
-    for sep in ('. ', '! ', '? ', ', '):
-        idx = cut.rfind(sep)
-        if idx > n * 0.55:
-            return cut[:idx + 1].strip()
-    # 괄호 안에서 끊기지 않게
-    if cut.count('(') > cut.count(')'):
-        cut = cut[:cut.rfind('(')]
-    return cut.rstrip(' ,·-') + '…'
+    window = text[:int(n * 1.6)]
+    m = re.search(r'[.!?。](?:\s|$)', window)
+    if m and m.start() >= n * 0.4:
+        return text[:m.start() + 1].strip()
+    # 문장이 하나뿐이면 통째로 둔다 (단어/구를 잘라 내지 않는다).
+    return text
 
 
 def upper_first(text):
@@ -345,6 +345,86 @@ HYGIENE_ITEMS = {'상처 보호·고정용품', '구강 위생용품', '위생�
 
 
 # 성분표 셀에서 핵심 성분을 찾을 때 쓰는 별칭
+# ---------------------------------------------------------------- who 문구
+# '추천 대상'은 문장이 아니라, 매장에서 한눈에 읽는 짧은 구로 보여준다.
+def who_phrase_ko(text):
+    s = str(text or '').strip().rstrip('.')
+    if not s:
+        return ''
+    s = re.sub(r'\s*(?:고객|분|손님|사람)에게\s*추천(?:해요|드려요|합니다)$', '', s)
+    s = re.sub(r'\s*(?:이|가)?\s*필요한\s*(?:고객|분|손님|사람)$', ' 필요', s)
+    s = re.sub(r'\s*(?:을|를)?\s*찾는\s*(?:고객|분|손님|사람)$', ' 필요', s)
+    s = re.sub(r'\s*(?:을|를)?\s*원하는\s*(?:고객|분|손님|사람)$', ' 희망', s)
+    s = re.sub(r'\s*(?:을|를)\s*하고\s*싶은\s*(?:고객|분|손님|사람)$', '', s)
+    s = re.sub(r'\s*([가-힣]*)고\s*싶은\s*(?:고객|분|손님|사람)$', lambda m: ' ' + m.group(1) + '기', s)
+    s = re.sub(r'\s*(?:이|가)?\s*고민인\s*(?:고객|분|손님|사람)$', ' 고민', s)
+    s = re.sub(r'\s*(?:이|가)\s*있는\s*(?:고객|분|손님|사람)$', ' 있음', s)
+    s = re.sub(r'\s*(?:이|가)\s*없는\s*(?:고객|분|손님|사람)$', ' 없음', s)
+    s = re.sub(r'\s*(?:을|를)?\s*해야\s*하는\s*(?:고객|분|손님|사람)$', ' 필요', s)
+    s = re.sub(r'\s*(?:이|가)?\s*어려운\s*(?:고객|분|손님|사람)$', ' 어려움', s)
+    s = re.sub(r'\s*(?:이|가)?\s*더딘\s*(?:고객|분|손님|사람)$', ' 더딤', s)
+    s = re.sub(r'\s*([가-힣]*)려는\s*(?:고객|분|손님|사람)$', lambda m: ' ' + m.group(1) + '기', s)
+    s = re.sub(r'\s*([가-힣]*)실\s*(?:고객|분|손님|사람)$', lambda m: ' ' + m.group(1) + '기', s)
+    s = re.sub(r'\s*(?:고객|분|손님|사람)$', '', s)
+    s = re.sub(r'^([가-힣A-Za-z0-9·()]+)(?:을|를)\s+([가-힣]+기)$', r'\1 \2', s)
+    s = s.strip()
+    # 아직 '~한/는/인'으로 끝나면 피부/고객을 붙여 명사구로 마무리한다.
+    if re.search(r'(?:[한는인던은운]|쉬운|어려운)$', s):
+        s += ' 피부' if re.search(r'피부|톤|모공|주름|건조|민감|여드름|잡티|각질|수분|탄력', s) else ' 고객'
+    return s
+
+
+def who_phrase_en(text):
+    s = str(text or '').strip().rstrip('.')
+    if not s:
+        return ''
+    s = re.sub(r'^Recommended for (?:customers|people|users|shoppers|those) (?:concerned|worried) (?:about|with)\s+', '', s, flags=re.I)
+    s = re.sub(r'^Recommended for (?:customers|people|users|shoppers|those) whose\s+', '', s, flags=re.I)
+    s = re.sub(r'^Recommended for (?:customers|people|users|shoppers|those) who\s+', '', s, flags=re.I)
+    s = re.sub(r'^Recommended for (?:customers|people|users|shoppers|those) (?:wanting|looking for)\s+', '', s, flags=re.I)
+    s = re.sub(r'^Recommended (?:if|when) you (?:want|need|are looking) (?:to |for )?', '', s, flags=re.I)
+    s = re.sub(r'^(?:People|Customers) who want (.+?) but are wary of (.+)$',
+               lambda m: m.group(1) + ' — wary of ' + m.group(2), s, flags=re.I)
+    s = re.sub(r'^(?:Customers|People|Users|Shoppers|Those) (?:concerned|worried) (?:about|with)\s+', '', s, flags=re.I)
+    s = re.sub(r'^(?:Customers|People|Users|Shoppers|Those) whose\s+', '', s, flags=re.I)
+    s = re.sub(r'^(?:Customers|People|Users|Shoppers|Those) who want to\s+', '', s, flags=re.I)
+    s = re.sub(r'^(?:Customers|People|Users|Shoppers|Those) who (?:want|need)\s+', '', s, flags=re.I)
+    s = re.sub(r'^(?:Customers|People|Users|Shoppers|Those) who\s+', '', s, flags=re.I)
+    s = re.sub(r'^(?:Customers|People|Users|Shoppers|Those) (?:wanting|looking for)\s+', '', s, flags=re.I)
+    s = re.sub(r'^(?:Customers|People|Users|Shoppers|Those) with\s+', '', s, flags=re.I)
+    s = re.sub(r'^(?:Customers|People) (?:caring for|managing|protecting|covering|carrying)\s+', '', s, flags=re.I)
+    s = re.sub(r'^(.+?)\s+who\s+(?:want|wants|need|needs)\s+(?:to\s+)?(.+)$',
+               lambda m: m.group(1) + ' — ' + m.group(2), s, flags=re.I)
+    s = re.sub(r'^Have used (.+?) and are looking for the next step$',
+               lambda m: m.group(1) + '-experienced — next step', s, flags=re.I)
+    s = re.sub(r'^(?:People |Customers )?(.{8,70}?) looking for (.+)$',
+               lambda m: m.group(1).rstrip(' and') + ' — ' + m.group(2), s, flags=re.I)
+    s = s.strip()
+    s = WHO_EN_FIX.get(s, s)
+    if len(s) > 72:
+        for sep in (', ', ' — ', ' that ', ' which ', ' needing ', ' looking for ', ' with '):
+            idx = s.find(sep, 30)
+            if 0 < idx <= 76:
+                s = s[:idx].strip()
+                break
+    return s[:1].upper() + s[1:] if s else s
+
+
+WHO_EN_FIX = {
+    'Should check their symptom, medicines and allergies with the pharmacist':
+        'Symptom, medicine & allergy check with pharmacist',
+    'May lack vitamins in their diet': 'Vitamin gaps in diet',
+    'May lack magnesium': 'Magnesium gaps in diet',
+    'Eat lots of rice, bread, noodles and worry about belly fat':
+        'Rice·bread·noodle-heavy diet, belly fat concerns',
+    'A wound or supporting a joint': 'Wound protection & joint support',
+    'Help with sleep': 'Sleep support',
+    'A skin concern in that area': 'Target-area skin concern',
+    'People carrying purchased items': 'Carrying purchased items',
+    'Pharmacist advice for their symptom': 'Symptom advice from pharmacist',
+}
+
+
 ALIAS = {
     '히알루론산': r'히알루론|히알루로닉|HA\b',
     '판테놀': r'판테놀|D-판테놀|덱스판테놀',
@@ -375,9 +455,165 @@ ALIAS = {
 }
 
 
+def core_gloss(core, name):
+    if not name or name not in core:
+        return None
+    meta = core[name]
+    easy = meta.get('easy') or {}
+    effect = easy.get('effect') or ['', '']
+    return {
+        'ko_name': name,
+        'en_name': meta.get('en') or name,
+        'ko_role': effect[0] or '성분 케어',
+        'en_role': effect[1] or 'Skin care benefit',
+    }
+
+
+def gloss_for(head):
+    return glossary.lookup(head)
+
+
+# 성분이 아니라 제품 표기·구성 정보인 줄의 영어
+UNIT_EN = {'병': 'bottles', '포': 'sachets', '회분': 'servings', '정': 'tablets',
+           '개입': 'pieces', '매': 'sheets', '박스': 'boxes', '개': 'pieces', 'ml': 'ml'}
+
+
+def struct_pair(head, role):
+    """차단 지수·수량·가격처럼 성분이 아닌 줄을 한국어·영어 짝으로 만든다."""
+    h, r = head.strip(), role.strip()
+    price = re.search(r'([\d,]+)\s*원', r)
+    price_en = f"{price.group(1)} KRW" if price else ''
+    flavor = {'블루베리맛': 'Blueberry', '샤인머스캣맛': 'Shine Muscat', '파인애플맛': 'Pineapple',
+              '레몬맛': 'Lemon', '소다맛': 'Soda', '20대 여성': 'Women in their 20s',
+              '30대 남성': 'Men in their 30s', '30대 여성': 'Women in their 30s'}
+    if price and re.fullmatch(r'[\d,]+\s*원', r):
+        qm = re.match(r'^(\d+)\s*(병|포|회분|정|개입|매|박스|개)', h)
+        if qm:
+            unit = UNIT_EN.get(qm.group(2), qm.group(2))
+            tail = h[qm.end():].strip()
+            en_head = f'{qm.group(1)} {unit}' + (' ' + tail if tail.startswith('(') else '')
+        else:
+            en_head = flavor.get(h, h)
+        return f'{h} — {r}', f'{en_head} — {price_en}'
+    if re.match(r'^차단\s*지수$', h):
+        return f'{h} — {r}', f'UV protection level — {r}'
+    if re.match(r'^차단\s*방식$', h):
+        kind = 'Chemical (absorbs UV, releases heat)' if '유기' in r else 'Mineral (reflects UV)' if '무기' in r else 'Hybrid (mineral + chemical)'
+        return f'{h} — {r}', f'UV filter type — {kind}'
+    if re.match(r'^주요\s*차단\s*성분$', h):
+        return f'{h} — {r}', 'Key UV filters — organic and mineral filters for broad-spectrum protection'
+    if re.match(r'^기능성$', h):
+        claims = []
+        if '미백' in r: claims.append('brightening')
+        if '주름' in r: claims.append('wrinkle care')
+        if '자외선' in r: claims.append('UV protection')
+        return f'{h} — {r}', 'Functional claims — ' + (', '.join(claims) if claims else 'multi-functional cosmetic')
+    if re.match(r'^세트\s*구성$', h):
+        return f'{h} — {r}', 'Set configuration'
+    m = re.match(r'^STEP\s*(\d+)$', h, re.I)
+    if m:
+        return f'{h} — {r}', f'Step {m.group(1)} — {r}'
+    m = re.match(r'^([①②③④⑤])\s*(.*)$', h)
+    if m:
+        n = '①②③④⑤'.index(m.group(1)) + 1
+        rest = m.group(2)
+        return f'{h} — {r}', f'Step {n} — {rest}'
+    m = re.match(r'^(\d+)\s*(병|포|회분|정|개입|매|박스|개)', h)
+    if m:
+        unit = UNIT_EN.get(m.group(2), m.group(2))
+        tail = h[m.end():].strip()
+        en = f'{m.group(1)} {unit}'
+        if tail.startswith('(') and tail.endswith(')'):
+            en += ' ' + tail
+        if price_en:
+            en += f' — {price_en}'
+        return f'{h} — {r}', en
+    if re.match(r'^1박스\s*20개입', h):
+        return f'{h} — {r}', '1 box of 20 — store box pack'
+    return None
+
+
+def role_phrase_ko(text):
+    """'~에 도움을 줘요' 같은 문장 꾸밈을 떼어 짧은 구로 만든다."""
+    s = re.sub(r'\s+', ' ', str(text or '')).strip()
+    s = re.sub(r'\s*(?:에|을|를)?\s*도움(?:을|이)?\s*(?:줘요|줍니다|주어요|준다)\.?$', '', s)
+    s = re.sub(r'\s*하는\s*데\.?$', '', s)
+    s = re.sub(r'\s*(?:도와줘요|도와줍니다)\.?$', '', s)
+    s = re.sub(r'\s*(?:해요|합니다|입니다|이에요|예요)\.?$', '', s)
+    return s.rstrip(' .')
+
+
+def brief(text, limit=70):
+    """길면 쉼표·가운뎃점 같은 구 경계에서만 줄인다 (단어 중간은 자르지 않음)."""
+    s = str(text or '').strip()
+    if len(s) <= limit:
+        return s
+    for sep in (', ', '·', '; '):
+        idx = s.rfind(sep, 0, limit + 12)
+        if idx >= limit * 0.5:
+            return s[:idx].rstrip(' ,·')
+    return s
+
+
+def fx_pair(name_cell, role, core, matched, type_en):
+    """표 한 줄을 한국어·영어 짝으로 만든다 (성분이 무엇인지 설명하는 구)."""
+    head = re.sub(r'\s+', ' ', str(name_cell or '')).strip()
+    role_txt = re.sub(r'\s+', ' ', str(role or '')).strip()
+    gl = core_gloss(core, matched) or glossary.lookup(head + ' ' + role_txt)
+    placeholder = bool(glossary.PLACEHOLDER.search(role_txt) or glossary.PLACEHOLDER.search(head))
+    if placeholder and gl:
+        return f"{gl['ko_name']} — {gl['ko_role']}", f"{gl['en_name']} — {gl['en_role']}"
+    st = struct_pair(head, role_txt)
+    if st and not placeholder:
+        return st
+    ko_role = brief(role_phrase_ko(short(role_txt, 70)))
+    if gl and len(ko_role) > 55:
+        ko_role = gl['ko_role']
+    ko = f"{short(head, 40)} — {ko_role}"
+    if matched:
+        en = f"{core[matched]['en']} — {core[matched]['easy']['effect'][1]}"
+    elif gl:
+        en = f"{gl['en_name']} — {gl['en_role']}"
+    else:
+        en = f"{short(head, 80)} — {type_en or 'Skin care benefit'}"
+    return ko, en
+
+
+def en_fallback_for_ko(ko, core, type_en):
+    text = str(ko or '')
+    if ' — ' in text:
+        head, role = text.split(' — ', 1)
+    else:
+        head, role = text, ''
+    st = struct_pair(head.strip(), role.strip())
+    if st:
+        return st[1]
+    gl = glossary.lookup(head)
+    if gl:
+        return f"{gl['en_name']} — {gl['en_role']}"
+    return f"{head.strip()} — {type_en or 'Skin care benefit'}"
+
+
+def pair_lines(ko_list, en_list, fallback_fn, limit):
+    """한국어 줄마다 영어 줄을 정확히 하나씩 맞춘다 (개수가 달라 잘리지 않게)."""
+    out = []
+    for i, ko in enumerate(ko_list[:limit]):
+        if not ko:
+            continue
+        en = en_list[i] if i < len(en_list) and en_list[i] else fallback_fn(ko)
+        out.append((ko, en))
+    return [k for k, _ in out], [e for _, e in out]
+
+
 # ---------------------------------------------------------------- composition
 def build(app, notion, parsed):
     core = app['ingredients']
+    # 표에 없는 매장 구성 정보 (수동 보강)
+    FX_OVERRIDES = {
+        '42ba1444-1ada-8102-ab4b-d6c4bd9be53d': (
+            '1박스 20개입(4.3ml×20개) — 낱개 4.3ml를 20개 담은 매장 박스 구성',
+            '1 box of 20 (4.3ml × 20) — store box pack'),
+    }
     merged = {}
     for name, meta in core.items():
         for p in meta.get('products', []):
@@ -407,6 +643,8 @@ def build(app, notion, parsed):
 
         fx_ko, fx_en, who_ko, who_en, pair_ko, pair_en, src = [], [], [], [], [], [], ''
         item_label = ''
+        kind = match_type(name)
+        type_en = kind[2] if kind else ''
         table = body.get('table') or []
         recs = body.get('recs') or []
         pairs = [strip_prefix(strip_bullet(x), ['함께 쓰면 좋은 제품:', '함께 쓰면 좋은 제품 :', '함께 권하면 좋은 것:',
@@ -428,10 +666,11 @@ def build(app, notion, parsed):
                     if len(role) < 8:
                         role = row[1]
                     matched = next((i for i in core if i not in used and re.search(ALIAS.get(i, re.escape(i.split('(')[0])), name_cell, re.I)), None)
-                    fx_ko.append(f'{short(name_cell, 26)} — {short(role, 46)}')
+                    ko_line, en_line = fx_pair(name_cell, role, core, matched, type_en)
+                    fx_ko.append(ko_line)
+                    fx_en.append(en_line)
                     if matched:
                         used.add(matched)
-                        fx_en.append(f"{core[matched]['en']} — {core[matched]['easy']['effect'][1]}")
                 if not fx_ko:
                     for line in (body.get('effect') or [])[:3]:
                         fx_ko.append(short(line, 60))
@@ -439,11 +678,13 @@ def build(app, notion, parsed):
                 for line in body['effect'][:3]:
                     fx_ko.append(short(line, 60))
             if body.get('fx_en'):
-                fx_en = body['fx_en'][:3]   # 노션 표에 적은 영어 효과 구를 그대로 쓴다
+                # 노션에 적힌 영어 효과 구가 있으면 같은 순서로 덮어쓴다.
+                for i, en in enumerate(body['fx_en'][:len(fx_ko)]):
+                    if en:
+                        fx_en[i] = en
             for ko, en in recs[:2]:
-                who_ko.append(short(ko, 60))
-                if en:
-                    who_en.append(short(en, 90))
+                who_ko.append(who_phrase_ko(ko))
+                who_en.append(who_phrase_en(en) if en else '')
             for i, ko in enumerate(pairs[:2]):
                 pair_ko.append(short(ko, 80))
                 if i < len(pairs_en) and pairs_en[i]:
@@ -577,15 +818,40 @@ def build(app, notion, parsed):
         if not who_en:
             who_en = [CONCERN[c][1] for c in concerns[:2] if c in CONCERN] or [GROUP_DEFAULT.get(gsub, GROUP_DEFAULT['etc'])[4]]
         if not fx_en:
-            kind = match_type(name)
-            fx_en = [kind[2] if kind else GROUP_DEFAULT.get(gsub, GROUP_DEFAULT['etc'])[2]]
+            fx_en = [type_en or GROUP_DEFAULT.get(gsub, GROUP_DEFAULT['etc'])[2]]
         if not pair_en:
             pair_en = ['Use with your other daily basics.']
 
+        # ---- 한 줄 쓰면 영어 한 줄: 성분·추천 대상이 어느 한쪽에서 빠지지 않게 ----
+        who_ko = [who_phrase_ko(x) for x in who_ko][:2]
+        who_en = [who_phrase_en(x) for x in who_en][:2]
+        while len(who_en) < len(who_ko):
+            who_en.append('')
+        who_fallback = who_phrase_en((kind[4] if kind else '') or GROUP_DEFAULT.get(gsub, GROUP_DEFAULT['etc'])[4])
+        for i in range(len(who_ko)):
+            if not who_en[i]:
+                who_en[i] = who_fallback
+        who_pairs = [(k, e) for k, e in zip(who_ko, who_en) if k]
+        who_ko = [k for k, _ in who_pairs]
+        who_en = [e for _, e in who_pairs]
+
+        fx_ko, fx_en = pair_lines(fx_ko, fx_en, lambda ko: en_fallback_for_ko(ko, core, type_en), 3)
+
+        pair_ko = pair_ko[:2]
+        pair_en = pair_en[:2]
+        while len(pair_en) < len(pair_ko):
+            pair_en.append('Use with your other daily basics.')
+        while len(pair_ko) < len(pair_en):
+            pair_ko.append('다른 기초 제품과 함께 매일 루틴으로 이어 가기 좋아요.')
+
         entry['src'] = src
-        entry['fx'] = {'ko': fx_ko[:3], 'en': fx_en[:3]}
-        entry['who'] = {'ko': who_ko[:2], 'en': who_en[:2]}
-        entry['pair'] = {'ko': pair_ko[:2], 'en': pair_en[:2]}
+        entry['fx'] = {'ko': fx_ko, 'en': fx_en}
+        entry['who'] = {'ko': who_ko, 'en': who_en}
+        entry['pair'] = {'ko': pair_ko, 'en': pair_en}
+        if pid in FX_OVERRIDES:
+            ko_extra, en_extra = FX_OVERRIDES[pid]
+            entry['fx']['ko'].insert(0, ko_extra)
+            entry['fx']['en'].insert(0, en_extra)
         if not ings and not body:
             entry['note'] = '성분 미등록 · 제품명·카테고리 기준 안내'
         details[pid] = entry
