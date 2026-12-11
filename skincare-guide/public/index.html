@@ -76,6 +76,9 @@
             <button onclick="showOverview()" id="nav-overview" class="nav-plain w-full text-left px-2 py-2 text-[#1E2420] hover:text-[#314634] flex items-center gap-2 transition font-bold">
               <span id="navCategoryLabel">전체 카테고리 보기</span>
             </button>
+            <button onclick="showMensSection()" id="nav-mens" class="nav-plain w-full text-left px-2 py-2 text-[#1E2420] hover:text-[#314634] flex items-center gap-2 transition font-bold">
+              <span>🧔 맨즈 케어 · Men's <span id="navMensCount" class="font-mono text-[10px] text-[#737D76]"></span></span>
+            </button>
             <button onclick="showSunscreenGuide()" id="nav-sunscreen" class="nav-plain w-full text-left px-2 py-2 text-[#525B54] hover:text-[#314634] flex items-center gap-2 transition font-medium">
               <span class="font-bold">무기자차 vs 유기자차 비교</span>
             </button>
@@ -165,6 +168,74 @@
     (appData.sun_products || []).forEach(product => guideProducts.set(product.id, product));
     const allGuideProducts = [...guideProducts.values()];
     const ALL_PRODUCTS = Array.isArray(appData.all_products) && appData.all_products.length ? appData.all_products : allGuideProducts; // 노션 제품 DB 전량(성분 미등록 포함)
+
+    // ---------- 맨즈(Men's) 섹션 큐레이션 ----------
+    // 실제 입점 제품 id만 담는다(허위 제품 금지). 제품 정보·가격·사진·상세는 ALL_PRODUCTS와 product-details.json을 그대로 쓴다.
+    // 선정 기준: 남성 전용 → 흡수가 빠른 젤·플루이드·에멀전·로션 → 끈적임/끌적임 없음 표기 → 쿨링·진정 → 피지·모공 → 무향·수분 선케어·스틱.
+    // 뺀 것: 리치 크림, 페이스 오일, 고영양 밤, 색조·메이크업.
+    const menData = {
+      summary: "매장에 있는 제품 중 남성 전용(옴므·애프터쉐이브)과, 남자가 매일 바르기 좋은 산뜻한 제형만 모았습니다. 무겁게 덮이는 리치 크림·페이스 오일·고영양 밤·색조 제품은 뺐습니다.",
+      criteria: "① 젤·플루이드·에멀전·로션처럼 흡수가 빠지는 제형 ② 끈적임·끌적임이 없다고 표기된 제품 ③ 쿨링·진정(시카·판테놀·알로에 계열) ④ 피지·모공(징크·나이아신아마이드·순한 AHA/BHA) ⑤ 무향·수분 선케어와 손에 안 묻는 스틱·미스트.",
+      tags: ["젤·플루이드", "끈적임 없는 로션", "쿨링·진정", "피지·모공", "무향·수분 선", "스틱·미스트"],
+      groups: [
+        { id: "onestep", ko: "올인원·로션", en: "One-step & Lotion",
+          desc: "세안 후 하나로 끝 — 토너·로션·에센스를 한 번에, 끌적임 없이 흡수되는 것만.",
+          ids: [
+            "414a1444-1ada-816d-a506-ccbf63b8eaaf",
+            "414a1444-1ada-81fd-b355-c01a6a6dde13",
+            "414a1444-1ada-815e-b82e-ccabc772fe0c",
+            "414a1444-1ada-812a-9c18-c2b1d416551b",
+            "414a1444-1ada-814d-8dec-d5159bac7585"
+          ] },
+        { id: "watergel", ko: "진정·수분 젤", en: "Soothing & Water Gel",
+          desc: "면도 후나 열 오른 피부에 — 쿨링·수분 젤 타입으로 산뜻하게.",
+          ids: [
+            "414a1444-1ada-8174-9b1a-f7cd5980e3e4",
+            "414a1444-1ada-8130-9eaf-d30c12a851cc",
+            "414a1444-1ada-8144-aed5-e15894c630da",
+            "414a1444-1ada-8114-8b08-cae7ae0247a8",
+            "414a1444-1ada-817a-93b3-d50e76c72063",
+            "414a1444-1ada-8129-9078-e33dbe86fc0a",
+            "414a1444-1ada-81c1-a10c-ebf6490122ab"
+          ] },
+        { id: "pore", ko: "모공·피지", en: "Pore & Sebum",
+          desc: "번들거림·모공·면도 자국 — 징크·나이아신아마이드·순한 AHA/BHA로 데일리 정돈.",
+          ids: [
+            "414a1444-1ada-810b-b69a-e456e7ef4a6a",
+            "414a1444-1ada-81b5-a62d-ff0988426c43",
+            "414a1444-1ada-81a5-a4ee-f32df710062d",
+            "414a1444-1ada-8155-b700-d12d5d0e5f16",
+            "414a1444-1ada-811a-a4a9-ef049ffb700d"
+          ] },
+        { id: "sun", ko: "산뜻 선케어", en: "Light Sun Care",
+          desc: "무향·수분·워터리 — 흰 자국과 끈적임 없이, 손에 안 묻는 스틱까지.",
+          ids: [
+            "414a1444-1ada-81d7-b86e-d8f138e9f073",
+            "414a1444-1ada-814f-a370-d33cbe882e7a",
+            "414a1444-1ada-813e-ae7e-e6fd702a2f49",
+            "414a1444-1ada-817b-a49b-faed19e9bf4f",
+            "414a1444-1ada-81ea-b1b4-ce979c225938",
+            "414a1444-1ada-8164-8c89-e2ca41076234"
+          ] },
+        { id: "shave", ko: "면도 후·세안", en: "Shave & Wash",
+          desc: "면도 자극은 진정으로, 세안은 당김 없이 — 매일 쓰는 두 단계.",
+          ids: [
+            "414a1444-1ada-8168-bbd9-c0e59013ee70",
+            "414a1444-1ada-8195-ad2b-e2e8f709c40a",
+            "414a1444-1ada-8182-bf40-d7f614fbbe5e"
+          ] },
+        { id: "scalp", ko: "두피·탈모", en: "Scalp & Hair",
+          desc: "끈적임 없이 두피에 바로 — 모근·탈모 케어(의약품은 약사 상담 후).",
+          ids: [
+            "414a1444-1ada-81c4-bbce-d55f3295b098",
+            "414a1444-1ada-81b2-ad88-ccdfbf7a357d",
+            "414a1444-1ada-811e-a7b4-e18dd29ff044"
+          ] }
+      ]
+    };
+    const MEN_GROUPS = menData.groups;
+    const MEN_PRODUCT_BY_ID = new Map(ALL_PRODUCTS.map(product => [product.id, product]));
+    const MEN_PRODUCTS = MEN_GROUPS.flatMap(group => group.ids.map(id => MEN_PRODUCT_BY_ID.get(id)).filter(Boolean));
 
     // 띄어쓰기·대소문자를 구분하지 않는 검색용 색인 (1,444개 전체)
     const normText = value => String(value || "").toLowerCase().replace(/\s+/g, "");
@@ -553,6 +624,7 @@
             <div class="mt-3 flex flex-wrap items-center gap-2 text-[13px] text-[#525B54]">
               <span>노션 제품 DB 전체 <b>${ALL_PRODUCTS.length.toLocaleString("ko-KR")}</b>개 · 노션 성분 <b>${ALL_PRODUCTS.filter(product => (product.ingredients || []).length && product.ing_source !== "inferred").length.toLocaleString("ko-KR")}</b> · 자동 분류 <b>${ALL_PRODUCTS.filter(product => product.ing_source === "inferred").length.toLocaleString("ko-KR")}</b> · 미분류 <b>${ALL_PRODUCTS.filter(product => !(product.ingredients || []).length).length.toLocaleString("ko-KR")}</b></span>
               <button onclick="showAllProducts()" class="px-3 py-1.5 rounded-full bg-[#EEF3EE] text-[#314634] font-bold border border-[#D5E0D5] hover:bg-[#E3EDE3]">전체 제품 목록 보기</button>
+              <button onclick="showMensSection()" class="px-3 py-1.5 rounded-full bg-[#F4F0E8] text-[#314634] font-bold border border-[#E8E4DB] hover:bg-[#EAE5DC]">🧔 맨즈 케어 보기</button>
               <button onclick="showOtherGroup('all')" class="px-3 py-1.5 rounded-full bg-[#F4F0E8] text-[#525B54] font-bold border border-[#E8E4DB] hover:bg-[#EAE5DC]">기타 · 일반/의약품 보기</button>
             </div>
           </div>
@@ -780,6 +852,115 @@
         ${matched.length > shown.length ? `<div class="py-6 text-center"><button onclick="showMoreAllProducts()" class="px-4 py-2 rounded-lg bg-[#4E6B52] text-white text-sm font-bold hover:bg-[#314634]">더 보기 (남은 ${matched.length - shown.length}개)</button></div>` : ""}`;
       const counter = document.getElementById("allProductsCount");
       if (counter) counter.textContent = `${matched.length}개 중 ${shown.length}개 표시`;
+    }
+
+    // ---------- 맨즈(Men's) 섹션 ----------
+    let mensGroup = "all";
+    function mensGroupProducts(group) {
+      return group.ids.map(id => MEN_PRODUCT_BY_ID.get(id)).filter(Boolean);
+    }
+    function mensChipClass(on) {
+      return "mens-chip px-3 py-1.5 rounded-full border " +
+        (on ? "bg-[#4E6B52] text-white border-[#4E6B52]" : "bg-white text-[#525B54] border-[#E8E4DB] hover:border-[#4E6B52]");
+    }
+    function showMensSection() {
+      isSpecial = true;
+      isSunscreenSpecial = false;
+      isSearching = false;
+      mensGroup = "all";
+      lastView = { type: "mens" };
+      clearSearchInput();
+      document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active-nav'));
+      const navBtn = document.getElementById('nav-mens');
+      if (navBtn) navBtn.classList.add('active-nav');
+      document.getElementById('breadcrumbCat').textContent = "MEN'S CARE";
+      document.getElementById('breadcrumbIng').textContent = "맨즈 케어 · 끈적이지 않는 추천";
+
+      const total = MEN_PRODUCTS.length;
+      const chips = [{ id: "all", label: `전체 ${total}종` }].concat(
+        MEN_GROUPS.map(group => ({ id: group.id, label: `${group.ko} ${mensGroupProducts(group).length}` }))
+      );
+
+      document.getElementById("mainContainer").innerHTML = `
+        <div class="max-w-5xl mx-auto mens-page">
+          <header class="pb-5 border-b border-[#E8E4DB]">
+            <div class="text-[13px] font-bold tracking-wider uppercase text-[#4E6B52]">Men's care · Non-sticky picks</div>
+            <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mt-1">🧔 맨즈 케어 — 남자가 매일 바르기 좋은 제품</h2>
+            <p class="text-[15px] text-[#525B54] mt-2 leading-relaxed">${menData.summary}</p>
+            <p class="text-[13px] text-[#737D76] mt-1.5 leading-relaxed">${menData.criteria}</p>
+            <div class="mt-3 flex flex-wrap gap-1.5 text-[12.5px] font-bold">
+              ${menData.tags.map(t => `<span class="px-2.5 py-1 rounded-full bg-[#EEF3EE] text-[#314634] border border-[#D5E0D5]">${t}</span>`).join("")}
+            </div>
+          </header>
+
+          <div class="mt-5 rounded-2xl bg-[#EEF3EE] border border-[#D5E0D5] p-5">
+            <div class="text-[12px] font-bold tracking-wider uppercase text-[#4E6B52]">Men's routine · 3 steps</div>
+            <h3 class="text-lg font-extrabold mt-0.5">아침 3단계, 저녁 2단계면 끝</h3>
+            <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="rounded-xl bg-white border border-[#D5E0D5] p-3">
+                <div class="text-[12px] font-bold text-[#4E6B52]">STEP 1 · 세안</div>
+                <div class="text-[14px] font-bold mt-0.5">당김 없는 폼 클렌저</div>
+                <div class="text-[12.5px] text-[#525B54] mt-0.5">라곰 마이크로 폼 · 바하르 하이드로</div>
+              </div>
+              <div class="rounded-xl bg-white border border-[#D5E0D5] p-3">
+                <div class="text-[12px] font-bold text-[#4E6B52]">STEP 2 · 수분</div>
+                <div class="text-[14px] font-bold mt-0.5">올인원 하나 또는 수분 젤</div>
+                <div class="text-[12.5px] text-[#525B54] mt-0.5">라뮤즈 옴므 플루이드 · 닥터리쥬올 PDRN 젤크림</div>
+              </div>
+              <div class="rounded-xl bg-white border border-[#D5E0D5] p-3">
+                <div class="text-[12px] font-bold text-[#4E6B52]">STEP 3 · 아침 선케어</div>
+                <div class="text-[14px] font-bold mt-0.5">무향 수분 선크림 / 쿨링 스틱</div>
+                <div class="text-[12.5px] text-[#525B54] mt-0.5">닥터딥 시너지 · 라뮤즈 에어핏 스틱</div>
+              </div>
+            </div>
+            <p class="text-[12.5px] text-[#314634] font-bold mt-2.5">번들거리는 날 — 토너 대신 톰 ABC 세럼, 저녁엔 23yearsold 바데카실 D로 각질·피지 정돈.</p>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2" aria-label="맨즈 카테고리 필터">
+            ${chips.map(chip => `<button type="button" data-group="${chip.id}" onclick="setMensGroup('${chip.id}')" class="${mensChipClass(mensGroup === chip.id)}">${chip.label}</button>`).join("")}
+          </div>
+
+          <div id="mensList"></div>
+
+          <div class="mt-10 mb-4 rounded-2xl border border-[#E8E4DB] bg-white p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-[14px] font-bold">남성 손님 고민이 여러 개면</div>
+              <div class="text-[13px] text-[#525B54] mt-0.5">피부 타입·고민을 골라 제품과 바르는 순서를 한 번에 정리해 드립니다.</div>
+            </div>
+            <button type="button" onclick="Consult.start()" class="px-4 py-2.5 rounded-xl bg-[#4E6B52] text-white text-[14px] font-bold hover:bg-[#314634]">손님 맞춤 상담 시작 →</button>
+          </div>
+        </div>`;
+      afterRender();
+      renderMensList();
+    }
+
+    function setMensGroup(id) {
+      mensGroup = id || "all";
+      document.querySelectorAll(".mens-chip").forEach(btn => {
+        btn.className = mensChipClass(btn.getAttribute("data-group") === mensGroup);
+      });
+      renderMensList();
+    }
+
+    function renderMensList() {
+      const list = document.getElementById("mensList");
+      if (!list) return;
+      const groups = mensGroup === "all" ? MEN_GROUPS : MEN_GROUPS.filter(group => group.id === mensGroup);
+      list.innerHTML = groups.map(group => {
+        const products = mensGroupProducts(group);
+        return `
+          <section class="mt-9 mens-group" data-mens-group="${group.id}">
+            <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b-2 border-[#E8E4DB] pb-2">
+              <div>
+                <div class="text-[12px] font-bold tracking-wider uppercase text-[#4E6B52]">${group.en}</div>
+                <h3 class="text-xl font-extrabold text-[#1E2420]">${group.ko} <span class="font-mono text-[13px] text-[#737D76]">${products.length}</span></h3>
+              </div>
+              <p class="text-[13px] text-[#525B54] leading-snug max-w-xl">${group.desc}</p>
+            </div>
+            <div class="divide-y divide-[#EFEBE2]">${products.map(productRow).join("")}</div>
+          </section>`;
+      }).join("");
+      list.innerHTML += `<p class="mt-8 text-[12px] text-[#8C968E]">가격·진열 위치·한영 상세는 제품을 누르면 열립니다. 제품 정보는 노션 제품 DB 기준입니다.</p>`;
     }
 
     function showAllProducts() {
@@ -1651,6 +1832,7 @@
       if (view.type === "ingredient") return selectIngredient(view.name);
       if (view.type === "sun") return showSunscreenGuide();
       if (view.type === "all") return showAllProducts();
+      if (view.type === "mens") return showMensSection();
       if (view.type === "special") return showSpecial(view.key);
       if (view.type === "admin") return showAdminRecommendations();
       if (view.type === "other") return showOtherGroup(view.key);
@@ -1878,6 +2060,8 @@
     if (footerIngredientCount) footerIngredientCount.textContent = ingredientTotal.toLocaleString("ko-KR");
     const navCategoryLabel = document.getElementById("navCategoryLabel");
     if (navCategoryLabel) navCategoryLabel.textContent = `${appData.categories.length}대 카테고리 보기`;
+    const navMensCount = document.getElementById("navMensCount");
+    if (navMensCount) navMensCount.textContent = `(${MEN_PRODUCTS.length})`;
     renderSidebar();
     showOverview();
   </script>
