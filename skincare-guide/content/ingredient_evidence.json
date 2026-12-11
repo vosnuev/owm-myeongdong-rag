@@ -858,6 +858,512 @@
    "image_url": "https://cdn-optimized.imweb.me/upload/S20230215a76019cc052c1/4d4a8cd2757e8.png?w=750",
    "card_fx": "바른 직후 톤업·광채, 수분 충전과 탄력 관리",
    "card_who": "칙칙한 톤·광채가 고민인 고객"
+  },
+  {
+   "id": "42aa1444-1ada-8107-9e34-f9406f52cec1",
+   "name": "[토코보] 애플 듀이 핏 쿠션 21W 바닐라 15g",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "나이아신아마이드",
+    "아데노신",
+    "무기자차"
+   ],
+   "category": "메이크업",
+   "evidence": "토코보 공식몰 전성분: 히알루론산·판테놀·나이아신아마이드·아데노신·무기자차 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=117"
+  },
+  {
+   "id": "42aa1444-1ada-8109-b9d4-c35d03fe0dd0",
+   "name": "[토코보] 애플 듀이 핏 쿠션 22 로지 15g",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "나이아신아마이드",
+    "아데노신",
+    "무기자차"
+   ],
+   "category": "메이크업",
+   "evidence": "토코보 공식몰 전성분: 히알루론산·판테놀·나이아신아마이드·아데노신·무기자차 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=117"
+  },
+  {
+   "id": "42aa1444-1ada-8138-88ec-e39b6f0f63b5",
+   "name": "[토코보] 파우더 크림 립밤 031 로즈 번 3.5g",
+   "actives": [
+    "스쿠알란",
+    "콜라겐"
+   ],
+   "category": "립",
+   "evidence": "토코보 공식몰 전성분: 스쿠알란·콜라겐 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=48"
+  },
+  {
+   "id": "42aa1444-1ada-8149-b796-f050ebdb1f8e",
+   "name": "[토코보] 칼라민 포어 컨트롤 클렌징 오일 200ml",
+   "actives": [
+    "세라마이드",
+    "세바식",
+    "마이크로바이옴·발효"
+   ],
+   "category": "클렌저",
+   "evidence": "토코보 공식몰 전성분: 세라마이드·세바식·마이크로바이옴·발효 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=67"
+  },
+  {
+   "id": "42aa1444-1ada-814a-9feb-d67b431e9941",
+   "name": "[토코보] 히트 프루프 헤어 미스트 02 마이 디폴트 100ml",
+   "actives": [
+    "세라마이드",
+    "펩타이드",
+    "마이크로바이옴·발효"
+   ],
+   "category": "두피·헤어",
+   "evidence": "토코보 공식몰 전성분: 세라마이드·펩타이드·마이크로바이옴·발효 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=124"
+  },
+  {
+   "id": "42aa1444-1ada-815b-965c-e7aed76e7fbe",
+   "name": "[토코보] 파우더 크림 립밤 036 모노 레드 3.5g",
+   "actives": [
+    "스쿠알란",
+    "콜라겐"
+   ],
+   "category": "립",
+   "evidence": "토코보 공식몰 전성분: 스쿠알란·콜라겐 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=48"
+  },
+  {
+   "id": "42aa1444-1ada-8163-927f-fc378c1ccec4",
+   "name": "[토코보] 파우더 크림 립밤 032 로즈 페탈 3.5g",
+   "actives": [
+    "스쿠알란",
+    "콜라겐"
+   ],
+   "category": "립",
+   "evidence": "토코보 공식몰 전성분: 스쿠알란·콜라겐 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=48"
+  },
+  {
+   "id": "42aa1444-1ada-816b-b694-c58c8126dd2c",
+   "name": "[토코보] 파우더 크림 립밤 035 모브 베일 3.5g",
+   "actives": [
+    "스쿠알란",
+    "콜라겐"
+   ],
+   "category": "립",
+   "evidence": "토코보 공식몰 전성분: 스쿠알란·콜라겐 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=48"
+  },
+  {
+   "id": "42aa1444-1ada-816f-b3e7-d82cf5d7a044",
+   "name": "[토코보] 파우더 크림 립밤 034 피치 타르트 3.5g",
+   "actives": [
+    "스쿠알란",
+    "콜라겐"
+   ],
+   "category": "립",
+   "evidence": "토코보 공식몰 전성분: 스쿠알란·콜라겐 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=48"
+  },
+  {
+   "id": "42aa1444-1ada-8173-8d0a-c7bfa73e6216",
+   "name": "[토코보] 파우더 크림 립밤 033 캐롯 케이크 3.5g",
+   "actives": [
+    "스쿠알란",
+    "콜라겐"
+   ],
+   "category": "립",
+   "evidence": "토코보 공식몰 전성분: 스쿠알란·콜라겐 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=48"
+  },
+  {
+   "id": "42aa1444-1ada-8184-9f6f-fa2cd2898446",
+   "name": "[토코보] 애플 듀이 핏 쿠션 17 클라우드 15g",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "나이아신아마이드",
+    "아데노신",
+    "무기자차"
+   ],
+   "category": "메이크업",
+   "evidence": "토코보 공식몰 전성분: 히알루론산·판테놀·나이아신아마이드·아데노신·무기자차 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=117"
+  },
+  {
+   "id": "42aa1444-1ada-8185-855d-e491071067e1",
+   "name": "[토코보] 애플 듀이 핏 쿠션 21C 피치 15g",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "나이아신아마이드",
+    "아데노신",
+    "무기자차"
+   ],
+   "category": "메이크업",
+   "evidence": "토코보 공식몰 전성분: 히알루론산·판테놀·나이아신아마이드·아데노신·무기자차 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=117"
+  },
+  {
+   "id": "42aa1444-1ada-81a2-baf9-cd4631f3c858",
+   "name": "[토코보] 애플 듀이 핏 쿠션 19 크림 15g",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "나이아신아마이드",
+    "아데노신",
+    "무기자차"
+   ],
+   "category": "메이크업",
+   "evidence": "토코보 공식몰 전성분: 히알루론산·판테놀·나이아신아마이드·아데노신·무기자차 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=117"
+  },
+  {
+   "id": "42aa1444-1ada-81a6-be4b-c397e8e7d1cb",
+   "name": "[토코보] 히트 프루프 헤어 미스트 01 로우키 페이머스 100ml",
+   "actives": [
+    "세라마이드",
+    "펩타이드",
+    "마이크로바이옴·발효"
+   ],
+   "category": "두피·헤어",
+   "evidence": "토코보 공식몰 전성분: 세라마이드·펩타이드·마이크로바이옴·발효 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=124"
+  },
+  {
+   "id": "42aa1444-1ada-81c3-b998-dfb2605ae7bf",
+   "name": "[토코보] 애플 듀이 핏 쿠션 23 허니 15g",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "나이아신아마이드",
+    "아데노신",
+    "무기자차"
+   ],
+   "category": "메이크업",
+   "evidence": "토코보 공식몰 전성분: 히알루론산·판테놀·나이아신아마이드·아데노신·무기자차 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=117"
+  },
+  {
+   "id": "42aa1444-1ada-81d0-84d5-e49167f2943a",
+   "name": "[토코보] 코코넛 클레이 클렌징 폼 150ml",
+   "actives": [
+    "세라마이드",
+    "콜라겐",
+    "마이크로바이옴·발효"
+   ],
+   "category": "클렌저",
+   "evidence": "토코보 공식몰 전성분: 세라마이드·콜라겐·마이크로바이옴·발효 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=28"
+  },
+  {
+   "id": "42aa1444-1ada-81f0-be21-e92884dd050f",
+   "name": "[토코보] 파우더 크림 립밤 037 텐더 브라운 3.5g",
+   "actives": [
+    "스쿠알란",
+    "콜라겐"
+   ],
+   "category": "립",
+   "evidence": "토코보 공식몰 전성분: 스쿠알란·콜라겐 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=48"
+  },
+  {
+   "id": "42aa1444-1ada-81f5-97f1-fef2cdeb7820",
+   "name": "[토코보] 비타 워터프루프 선 스틱 18g",
+   "actives": [
+    "병풀·시카(TECA)",
+    "무기자차"
+   ],
+   "category": "선케어",
+   "evidence": "토코보 공식몰 전성분: 병풀·시카(TECA)·무기자차 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=116"
+  },
+  {
+   "id": "42aa1444-1ada-812d-88b9-c1c18bae0ace",
+   "name": "[토코보] 블러 피니쉬 선 쿠션 00 퓨어 13g",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "AHA·BHA·PHA",
+    "무기자차"
+   ],
+   "category": "메이크업",
+   "evidence": "토코보 공식몰 전성분: 나이아신아마이드·아데노신·AHA·BHA·PHA·무기자차 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=119"
+  },
+  {
+   "id": "42aa1444-1ada-8160-afeb-c7adb7f3e025",
+   "name": "[토코보] 블러 피니쉬 선 쿠션 01 코튼 블루 13g",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신",
+    "AHA·BHA·PHA",
+    "무기자차"
+   ],
+   "category": "메이크업",
+   "evidence": "토코보 공식몰 전성분: 나이아신아마이드·아데노신·AHA·BHA·PHA·무기자차 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=119"
+  },
+  {
+   "id": "42aa1444-1ada-8182-85e4-dd17c555467d",
+   "name": "[토코보] 비타 베리 포어 토너 150ml",
+   "actives": [
+    "세라마이드",
+    "마이크로바이옴·발효"
+   ],
+   "category": "토너·미스트",
+   "evidence": "토코보 공식몰 전성분: 세라마이드·마이크로바이옴·발효 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=36"
+  },
+  {
+   "id": "414a1444-1ada-81f9-beb4-fb419cafb4bc",
+   "name": "[토코보] 레몬 슈가 스크럽 립 마스크",
+   "actives": [
+    "콜라겐"
+   ],
+   "category": "립",
+   "evidence": "토코보 공식몰 전성분: 콜라겐 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=73"
+  },
+  {
+   "id": "414a1444-1ada-81ef-abc1-f25fe05aa9aa",
+   "name": "[토코보] 코튼 소프트 선 스틱",
+   "actives": [
+    "세라마이드",
+    "마이크로바이옴·발효",
+    "무기자차"
+   ],
+   "category": "선케어",
+   "evidence": "토코보 공식몰 전성분: 세라마이드·마이크로바이옴·발효·무기자차 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=32"
+  },
+  {
+   "id": "414a1444-1ada-81a0-8c2a-fa301cb95dc6",
+   "name": "[토코보] 민트 쿨링 립 마스크",
+   "actives": [
+    "콜라겐"
+   ],
+   "category": "립",
+   "evidence": "토코보 공식몰 전성분: 콜라겐 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=106"
+  },
+  {
+   "id": "414a1444-1ada-8197-9481-f3042b7cdf3b",
+   "name": "[토코보] 비타 글레이즈드 립 마스크",
+   "actives": [
+    "콜라겐"
+   ],
+   "category": "립",
+   "evidence": "토코보 공식몰 전성분: 콜라겐 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=60"
+  },
+  {
+   "id": "414a1444-1ada-818b-85a4-d1c1c6d5da85",
+   "name": "[토코보] 비타민 너리싱 립밤",
+   "actives": [
+    "세라마이드",
+    "나이아신아마이드",
+    "비타민C",
+    "콜라겐",
+    "마이크로바이옴·발효"
+   ],
+   "category": "립",
+   "evidence": "토코보 공식몰 전성분: 세라마이드·나이아신아마이드·비타민C·콜라겐·마이크로바이옴·발효 확인",
+   "source": "https://tocobo.co.kr/product/detail.html?product_no=49"
+  },
+  {
+   "id": "42aa1444-1ada-8140-b054-eae24160726e",
+   "name": "[아로마티카] 컴포트 모이스처워시 로즈&제라늄 200ml",
+   "actives": [
+    "판테놀",
+    "세라마이드",
+    "마이크로바이옴·발효"
+   ],
+   "category": "클렌저",
+   "evidence": "아로마티카 공식몰 전성분: 판테놀·세라마이드·마이크로바이옴·발효 확인",
+   "source": "https://aromatica.co/product/detail.html?product_no=2665"
+  },
+  {
+   "id": "42aa1444-1ada-81d7-b831-f71778cdda6c",
+   "name": "[아로마티카] 어웨이크닝 바디워시 페퍼민트&유칼립투스 300ml",
+   "actives": [
+    "병풀·시카(TECA)",
+    "AHA·BHA·PHA"
+   ],
+   "category": "클렌저",
+   "evidence": "아로마티카 공식몰 전성분: 병풀·시카(TECA)·AHA·BHA·PHA 확인",
+   "source": "https://aromatica.co/product/detail.html?product_no=2403"
+  },
+  {
+   "id": "42aa1444-1ada-81e2-a293-e5a403a8ff49",
+   "name": "[아로마티카] 서렌 바디워시 라벤더&마조람 300ml",
+   "actives": [
+    "판테놀"
+   ],
+   "category": "클렌저",
+   "evidence": "아로마티카 공식몰 전성분: 판테놀 확인",
+   "source": "https://aromatica.co/product/detail.html?product_no=1134"
+  },
+  {
+   "id": "42aa1444-1ada-81ef-a3b5-fc3a88e142ec",
+   "name": "[아로마티카] 퓨어앤소프트워시 캐모마일&티트리 170ml",
+   "actives": [
+    "마이크로바이옴·발효"
+   ],
+   "category": "클렌저",
+   "evidence": "아로마티카 공식몰 전성분: 마이크로바이옴·발효 확인",
+   "source": "https://aromatica.co/product/detail.html?product_no=1918"
+  },
+  {
+   "id": "42aa1444-1ada-8105-90f5-d535aa188769",
+   "name": "[리바이포유] 7 릴리프 앰플 미스트 50ml",
+   "actives": [
+    "판테놀",
+    "병풀·시카(TECA)"
+   ],
+   "category": "토너·미스트",
+   "evidence": "리바이포유 공식몰 전성분(현재 상품명 7초진정앰플미스트): 판테놀·병풀·시카(TECA) 확인",
+   "source": "https://rebuyforyou.com/product/detail.html?product_no=1365"
+  },
+  {
+   "id": "42aa1444-1ada-816c-818a-fa6afe048494",
+   "name": "[리바이포유] 7 릴리프 앰플 패드 100매 170ml",
+   "actives": [
+    "판테놀",
+    "병풀·시카(TECA)"
+   ],
+   "category": "마스크·패치·패드",
+   "evidence": "리바이포유 공식몰 전성분(현재 상품명 7초진정앰플패드): 판테놀·병풀·시카(TECA) 확인",
+   "source": "https://rebuyforyou.com/product/detail.html?product_no=1364"
+  },
+  {
+   "id": "42aa1444-1ada-8197-a7ff-de0d4e562a91",
+   "name": "[리바이포유] 미네랄토너 300ml",
+   "actives": [
+    "나이아신아마이드",
+    "아데노신"
+   ],
+   "category": "토너·미스트",
+   "evidence": "리바이포유 공식몰 전성분: 나이아신아마이드·아데노신 확인",
+   "source": "https://rebuyforyou.com/product/detail.html?product_no=597"
+  },
+  {
+   "id": "42aa1444-1ada-8197-b578-d066b9952e10",
+   "name": "[리바이포유] 리본 크림 80ml",
+   "actives": [
+    "판테놀"
+   ],
+   "category": "크림·로션",
+   "evidence": "리바이포유 공식몰 전성분(리본속광크림): 판테놀 확인",
+   "source": "https://rebuyforyou.com/product/detail.html?product_no=610"
+  },
+  {
+   "id": "42aa1444-1ada-81ac-ac9a-cee065455dab",
+   "name": "[리바이포유] 버블클리어포밍워시 155ml",
+   "actives": [
+    "히알루론산",
+    "AHA·BHA·PHA"
+   ],
+   "category": "클렌저",
+   "evidence": "리바이포유 공식몰 전성분: 히알루론산·AHA·BHA·PHA 확인",
+   "source": "https://rebuyforyou.com/product/detail.html?product_no=674"
+  },
+  {
+   "id": "42aa1444-1ada-8116-8ecb-e14025129bdc",
+   "name": "[센타코어] 리바이탈라이징 포티파잉 샴푸 400ml",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "AHA·BHA·PHA"
+   ],
+   "category": "두피·헤어",
+   "evidence": "센타코어 공식몰 전성분: 히알루론산·판테놀·병풀·시카(TECA)·나이아신아마이드·AHA·BHA·PHA 확인",
+   "source": "https://centacore.co.kr/product/detail.html?product_no=20"
+  },
+  {
+   "id": "42aa1444-1ada-812c-8550-d62a86d654ee",
+   "name": "[센타코어] 리밸런싱 컨트롤 샴푸 400ml",
+   "actives": [
+    "판테놀",
+    "나이아신아마이드",
+    "비타민C",
+    "펩타이드",
+    "AHA·BHA·PHA"
+   ],
+   "category": "두피·헤어",
+   "evidence": "센타코어 공식몰 전성분: 판테놀·나이아신아마이드·비타민C·펩타이드·AHA·BHA·PHA 확인",
+   "source": "https://centacore.co.kr/product/detail.html?product_no=22"
+  },
+  {
+   "id": "42aa1444-1ada-8169-a8b5-e4874497c149",
+   "name": "[센타코어] 리바이탈라이징 포티파잉 워터 트리트먼트 220ml",
+   "actives": [
+    "콜라겐"
+   ],
+   "category": "두피·헤어",
+   "evidence": "센타코어 공식몰 전성분: 콜라겐 확인",
+   "source": "https://centacore.co.kr/product/detail.html?product_no=17"
+  },
+  {
+   "id": "42aa1444-1ada-81f8-8c0c-deca9b682ba9",
+   "name": "[센타코어] 리바이탈라이징 프로틴 클리닉 마스크 150g",
+   "actives": [
+    "펩타이드",
+    "마이크로바이옴·발효"
+   ],
+   "category": "마스크·패치·패드",
+   "evidence": "센타코어 공식몰 전성분: 펩타이드·마이크로바이옴·발효 확인",
+   "source": "https://centacore.co.kr/product/detail.html?product_no=26"
+  },
+  {
+   "id": "42aa1444-1ada-8147-95d9-f4a0ccad2a28",
+   "name": "[닥터디퍼런트] CEQ 안티옥시던트 캡슐 크림 50g",
+   "actives": [
+    "히알루론산",
+    "나이아신아마이드",
+    "비타민C",
+    "아데노신",
+    "AHA·BHA·PHA"
+   ],
+   "category": "크림·로션",
+   "evidence": "닥터디퍼런트 공식몰 전성분: 히알루론산·나이아신아마이드·비타민C·아데노신·AHA·BHA·PHA 확인",
+   "source": "https://drdifferent.com/product/detail.html?product_no=465"
+  },
+  {
+   "id": "42aa1444-1ada-8177-805f-ce2097a630c9",
+   "name": "[닥터디퍼런트] 더마 릴렉싱 마스크 5매",
+   "actives": [
+    "판테놀",
+    "병풀·시카(TECA)",
+    "펩타이드"
+   ],
+   "category": "마스크·패치·패드",
+   "evidence": "닥터디퍼런트 공식몰 전성분: 판테놀·병풀·시카(TECA)·펩타이드 확인",
+   "source": "https://drdifferent.com/product/detail.html?product_no=148"
+  },
+  {
+   "id": "42aa1444-1ada-817c-bb7b-e8489f655360",
+   "name": "[닥터디퍼런트] 세콜지 113 모공 수딩 크림 100g",
+   "actives": [
+    "세라마이드",
+    "나이아신아마이드"
+   ],
+   "category": "크림·로션",
+   "evidence": "닥터디퍼런트 공식몰 전성분: 세라마이드·나이아신아마이드 확인",
+   "source": "https://drdifferent.com/product/detail.html?product_no=21"
+  },
+  {
+   "id": "42aa1444-1ada-81ec-a93d-f883239fb107",
+   "name": "[닥터디퍼런트] 세콜지 311 보습 장벽 크림 100g",
+   "actives": [
+    "세라마이드"
+   ],
+   "category": "크림·로션",
+   "evidence": "닥터디퍼런트 공식몰 전성분: 세라마이드 확인",
+   "source": "https://drdifferent.com/product/detail.html?product_no=20"
   }
  ]
 }
