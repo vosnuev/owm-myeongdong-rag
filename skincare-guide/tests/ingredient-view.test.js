@@ -58,3 +58,29 @@ test("매장 진열 위치는 주황색으로 표시한다", () => {
   const css = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "public", "styles.css"), "utf8");
   assert.match(css, /\.pd-loc \{[^}]*color: #D95F02/);
 });
+
+test("카드 문구는 명사형으로 끝내고, 어려운 용어를 쉬운 말로 바꾼다", () => {
+  const vm = require("node:vm");
+  const start = html.indexOf("    // 어려운 전문 용어를 매장에서 바로 쓸 수 있는 쉬운 말로 바꾼다.");
+  const end = html.indexOf("    // 표기 함량의 ppm 을 %로 환산한다");
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(html.slice(start, end) + "\nglobalThis.plainWords = plainWords; globalThis.nounPhrase = nounPhrase;", ctx);
+  assert.equal(ctx.plainWords("콜라겐·엘라스틴 ECM으로 진피 구조를 채워"), "콜라겐·엘라스틴 성분으로 피부 속 구조를 채워");
+  assert.equal(ctx.plainWords("ECM(세포외기질)"), "피부 속 구조");
+  assert.equal(ctx.plainWords("표피 장벽"), "피부 겉면 장벽");
+  // 문장 → 명사형
+  assert.equal(ctx.nounPhrase("약해진 피부 벽 회복에 도움을 줘요."), "약해진 피부 벽 회복 도움");
+  assert.equal(ctx.nounPhrase("모공·잔주름이 고민인 고객에게 추천해요."), "모공·잔주름이 고민인 고객에게 추천");
+  assert.equal(ctx.nounPhrase("이런 고객에게 추천해요 — 쉽게 붉어지는 피부"), "쉽게 붉어지는 피부");
+  assert.ok(!/해요$/.test(ctx.nounPhrase("속건조 해결에 도움을 줘요.")));
+});
+
+test("셀렉소(세렉소) AAPE·블랙라벨 제품은 줄기세포 섹션에 들어간다", () => {
+  const { readAppData } = require("./helpers/page");
+  const appData = readAppData();
+  const ids = appData.ingredients["줄기세포·인체세포배양액"].products.map(p => p.name);
+  ["세렉소 하이드로 실링 마스크", "세렉소 블랙라벨 크림", "셀렉소 AAPE 헤어토닉"].forEach(name =>
+    assert.ok(ids.some(n => n.includes(name)), `${name} 누락`));
+  assert.ok(appData.ingredients["줄기세포·인체세포배양액"].total_prods >= 10);
+});
