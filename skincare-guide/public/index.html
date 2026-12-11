@@ -1729,6 +1729,8 @@
       searchLimit = 60;
       const side = document.getElementById("searchInput");
       if (side && side.value) side.value = "";
+      const top = document.getElementById("topSearchInput");
+      if (top && top.value) top.value = "";
       if (isSearching) isSearching = false;
       renderSidebar();
       syncSidebarSearchRow();
@@ -1747,6 +1749,8 @@
     function handleSearch(val) {
       const q = String(val == null ? "" : val);
       filteredQuery = q.trim();
+      const top = document.getElementById("topSearchInput");
+      if (top && document.activeElement !== top && top.value !== q) top.value = q;
       renderSidebar();
       syncSidebarSearchRow();
       scheduleSearch(q);
@@ -2061,6 +2065,8 @@
       const active = document.activeElement;
       const side = document.getElementById("searchInput");
       if (side && side !== active && side.value !== q) side.value = q;
+      const top = document.getElementById("topSearchInput");
+      if (top && top !== active && top.value !== q) top.value = q;
       const main = document.getElementById("mainSearchInput");
       if (main && main !== active && main.value !== q) main.value = q;
     }

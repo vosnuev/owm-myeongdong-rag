@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { readHtml, readAppData, PUBLIC } = require("./helpers/page");
+const { readHtml, readAppData, PUBLIC, makeSearchSandbox } = require("./helpers/page");
 
 const html = readHtml();
 const appData = readAppData();
@@ -146,4 +146,13 @@ test("드로어 검색창 아래에 결과 보기 버튼이 있고 입력한 검
   assert.match(html, /label\.textContent = `‘\$\{filteredQuery\}’ 결과 보기/);
   const handle = html.slice(html.indexOf("function handleSearch(val)"), html.indexOf("function handleMainSearch(val)"));
   assert.match(handle, /syncSidebarSearchRow\(\)/);
+});
+
+test("사이드바에서 입력해도 상단 검색창·검색 결과가 같은 검색어를 쓴다", () => {
+  const { ctx, doc } = makeSearchSandbox(appData);
+  ctx.handleSearch("판테놀");
+  assert.equal(doc._el("topSearchInput").value, "판테놀");
+  ctx.runSearch("판테놀");
+  assert.equal(doc._el("topSearchInput").value, "판테놀");
+  assert.equal(doc._el("mainSearchInput").value, "판테놀");
 });
