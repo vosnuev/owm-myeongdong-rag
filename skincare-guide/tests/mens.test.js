@@ -102,7 +102,7 @@ test("사이드바 · 본문 · 이전 화면 복귀에 맨즈 섹션이 연결�
   assert.match(html, /breadcrumbCat'\)\.textContent = "MEN'S CARE"/);
   assert.match(html, /view\.type === "mens"/);
   // 제품 행은 기존 productRow 를 그대로 써서 상세 모달·성분 태그·진열 위치가 유지된다
-  assert.match(html, /products\.map\(productRow\)\.join\(""\)/);
+  assert.match(html, /products\.map\(product => productRow\(product\)\)\.join\(""\)/);
   // 상담 화면으로 이어지는 동선
   assert.match(html, /onclick="Consult\.start\(\)"/);
 });

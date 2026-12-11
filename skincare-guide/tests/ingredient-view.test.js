@@ -22,3 +22,13 @@ test("성분 상세 섹션 소제목에 영어 라벨을 찍지 않는다", () =
 test("성분 상세 헤더는 모바일에서 여백을 줄인다", () => {
   assert.match(html, /ingredient-header-row pb-3 sm:pb-5/);
 });
+
+test("제품 행에 .map 콜백 인덱스(0,1,2…)가 찍히지 않는다", () => {
+  // productRow 는 두 번째 인자를 문자열일 때만 출력한다
+  assert.match(html, /const extra = typeof headerExtra === "string" \? headerExtra : "";/);
+  assert.match(html, /\$\{extra\}/);
+  // 목록 렌더링은 인덱스를 넘기지 않는 형태만 쓴다
+  assert.doesNotMatch(html, /\.map\(productRow\)/);
+  const calls = html.match(/\.map\(product => productRow\(product\)\)/g) || [];
+  assert.ok(calls.length >= 5, `제품 목록 호출 ${calls.length}곳`);
+});

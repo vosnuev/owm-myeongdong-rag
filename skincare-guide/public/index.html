@@ -882,6 +882,8 @@
     }
     function productRow(p, headerExtra = "") {
       if (!p) return "";
+      // .map(productRow) 처럼 배열 콜백으로 넘어오면 두 번째 인자가 인덱스(0,1,2…)이므로 무시한다.
+      const extra = typeof headerExtra === "string" ? headerExtra : "";
       const cat = p.category || "미분류";
       return `
         <div class="product-row py-3.5 sm:py-4 flex items-start gap-3 sm:gap-4" data-id="${p.id}" role="button" tabindex="0" onclick="openProductDetail('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${p.id}')}">
@@ -898,7 +900,7 @@
               </div>
               <div class="flex w-full sm:w-auto items-center justify-between gap-2 sm:justify-end shrink-0">
                 ${productLocation(p)}
-                ${headerExtra}
+                ${extra}
               </div>
             </div>
             ${p.feature ? `<p class="mt-1 text-[14px] sm:text-[15px] text-[#525B54] leading-relaxed break-keep">${p.feature}</p>` : ""}
@@ -925,7 +927,7 @@
           (on ? "border-[#4E6B52] text-[#1E2420] font-bold" : "border-transparent text-[#737D76] hover:text-[#1E2420]");
       });
       list.innerHTML = filtered.length
-        ? filtered.map(productRow).join("")
+        ? filtered.map(product => productRow(product)).join("")
         : `<p class="py-8 text-[15px] text-[#737D76]">[${selectedTexture}] 제형 제품 없음 · No products in this type</p>`;
     }
 
@@ -985,7 +987,7 @@
       const shown = matched.slice(0, allProductsLimit);
       list.innerHTML = `
         <div class="divide-y divide-[#E8E4DB]">
-          ${shown.map(productRow).join("") || '<p class="py-8 text-[15px] text-[#737D76]">검색 결과가 없습니다.</p>'}
+          ${shown.map(product => productRow(product)).join("") || '<p class="py-8 text-[15px] text-[#737D76]">검색 결과가 없습니다.</p>'}
         </div>
         ${matched.length > shown.length ? `<div class="py-6 text-center"><button onclick="showMoreAllProducts()" class="px-4 py-2 rounded-lg bg-[#4E6B52] text-white text-sm font-bold hover:bg-[#314634]">더 보기 (남은 ${matched.length - shown.length}개)</button></div>` : ""}`;
       const counter = document.getElementById("allProductsCount");
@@ -1095,7 +1097,7 @@
               </div>
               <p class="text-[13px] text-[#525B54] leading-snug max-w-xl">${group.desc}</p>
             </div>
-            <div class="divide-y divide-[#EFEBE2]">${products.map(productRow).join("")}</div>
+            <div class="divide-y divide-[#EFEBE2]">${products.map(product => productRow(product)).join("")}</div>
           </section>`;
       }).join("");
       list.innerHTML += `<p class="mt-8 text-[12px] text-[#8C968E]">가격·진열 위치·한영 상세는 제품을 누르면 열립니다. 제품 정보는 노션 제품 DB 기준입니다.</p>`;
@@ -1491,7 +1493,7 @@
               </h3>
               <span class="text-xs text-[#737D76]">실시간 연동</span>
             </div>
-            <div class="divide-y divide-[#E8E4DB]">${appData.sun_products.map(productRow).join('')}</div>
+            <div class="divide-y divide-[#E8E4DB]">${appData.sun_products.map(product => productRow(product)).join('')}</div>
           </div>
 
         </div>
@@ -1915,7 +1917,7 @@
       count.textContent = `‘${searchQuery}’ ${searchMatched.length.toLocaleString("ko-KR")}개 결과 · 전체 ${ALL_PRODUCTS.length.toLocaleString("ko-KR")}개 중 ${shown.length.toLocaleString("ko-KR")}개 표시`;
       list.innerHTML = `
         <div class="divide-y divide-[#E8E4DB]">
-          ${shown.map(productRow).join("") || '<p class="py-10 text-[15px] text-[#737D76]">검색 결과가 없습니다. 브랜드명이나 제품명 일부로 다시 검색해 보세요.</p>'}
+          ${shown.map(product => productRow(product)).join("") || '<p class="py-10 text-[15px] text-[#737D76]">검색 결과가 없습니다. 브랜드명이나 제품명 일부로 다시 검색해 보세요.</p>'}
         </div>
         ${searchMatched.length > shown.length ? `<div class="py-6 text-center"><button onclick="showMoreSearch()" class="px-4 py-2 rounded-lg bg-[#4E6B52] text-white text-sm font-bold hover:bg-[#314634]">더 보기 (남은 ${(searchMatched.length - shown.length).toLocaleString("ko-KR")}개)</button></div>` : ""}`;
       const guide = document.getElementById("searchGuideLinks");
@@ -2096,7 +2098,7 @@
       const shown = matched.slice(0, otherLimit);
       list.innerHTML = `
         <div class="divide-y divide-[#E8E4DB]">
-          ${shown.map(productRow).join("") || '<p class="py-10 text-[15px] text-[#737D76]">해당하는 제품이 없습니다.</p>'}
+          ${shown.map(product => productRow(product)).join("") || '<p class="py-10 text-[15px] text-[#737D76]">해당하는 제품이 없습니다.</p>'}
         </div>
         ${matched.length > shown.length ? `<div class="py-6 text-center"><button onclick="showMoreOther()" class="px-4 py-2 rounded-lg bg-[#4E6B52] text-white text-sm font-bold hover:bg-[#314634]">더 보기 (남은 ${(matched.length - shown.length).toLocaleString("ko-KR")}개)</button></div>` : ""}`;
       const counter = document.getElementById("otherCount");
