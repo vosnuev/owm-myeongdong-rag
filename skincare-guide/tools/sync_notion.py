@@ -76,6 +76,12 @@ def main():
     args = ap.parse_args()
 
     rows = json.load(open(args.notion, encoding="utf-8"))
+    # 중복·빈 행(content/dedupe.json)은 사이트 데이터로 가져오지 않는다.
+    dedupe_path = os.path.join(ROOT, "content", "dedupe.json")
+    dropped = {}
+    if os.path.exists(dedupe_path):
+        dropped = {item["id"]: item for item in json.load(open(dedupe_path, encoding="utf-8"))["removed"]}
+    rows = [r for r in rows if r["id"] not in dropped]
     by_id = {r["id"]: r["properties"] for r in rows}
 
     src, body_start, end, data = load_appdata(HTML)
@@ -132,6 +138,12 @@ def main():
             continue
         for key in apply_notion(prod, props):
             updated[key] += 1
+        if pid in dropped:  # 남는 제품으로 값만 넘긴다(행 자체는 제외)
+            target = master.get(dropped[pid].get("merge_into") or "")
+            if target:
+                for key in ("ingredients", "concerns"):
+                    if prod.get(key) and not target.get(key):
+                        target[key] = list(prod[key])
         if not prod.get("image") and pid in images:
             prod["image"] = f"/img/{pid}.webp"
 
@@ -231,6 +243,9 @@ def main():
     prod_by_id = {p["id"]: p for p in all_products}
     section_added = 0
     for ing, meta in data["ingredients"].items():
+        if meta.get("pin"):  # 손수 고른 섹션(예: 리투오 ECM)은 그대로 둔다
+            meta["total_prods"] = len(meta.get("products", []))
+            continue
         current = [p["id"] for p in meta.get("products", [])]
         keep = [pid for pid in current
                 if pid in prod_by_id and ing in (prod_by_id[pid].get("ingredients") or [])]

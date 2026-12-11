@@ -55,8 +55,8 @@ const NEW_FROM_PORTAL = [
 
 const byName = new Map(all.map(p => [p.name, p]));
 
-test("전체 제품 수는 노션 제품 DB 1,479행과 같다", () => {
-  assert.equal(all.length, 1479);
+test("전체 제품 수는 노션 제품 DB 1,479행에서 중복·빈 행 17건을 뺀 1,462건이다", () => {
+  assert.equal(all.length, 1462);
 });
 
 test("팜포털 신규 상품 35건이 모두 카테고리와 함께 들어와 있다", () => {
@@ -132,7 +132,7 @@ test("'기타' 묶음 제품은 성분 섹션에 중복으로 들어가지 않�
 });
 
 test("세바식·석시닉이 각각 독립 성분 섹션으로 있고 카테고리 6에 속한다", () => {
-  assert.equal(Object.keys(appData.ingredients).length, 28);
+  assert.equal(Object.keys(appData.ingredients).length, 30);
   const cat6 = appData.categories.find(c => c.id === "cat6");
   ["세바식", "석시닉"].forEach(name => {
     const meta = appData.ingredients[name];

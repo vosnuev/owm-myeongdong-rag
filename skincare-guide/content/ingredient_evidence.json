@@ -1,5 +1,5 @@
 {
- "문서": "화장품 성분 미확인 제품 중 제조사 공식몰·마켓컬리 상품고시 전성분으로 확인한 분류 근거 (2026-12-11)",
+ "문서": "화장품 성분 미확인 제품 중 제조사 공식몰·마켓·글로우픽 등에서 전성분을 확인한 분류 근거 (2026-12-11)",
  "확인일": "2026-12-11",
  "items": [
   {
@@ -282,6 +282,324 @@
    "category": "세럼·앰플",
    "evidence": "제품명에 석시닉애씨드 표기, 노션 제품자료에 '석시닉애씨드 0.5%(5,000ppm)'와 트러블·피지 정돈 목적 명시",
    "source": "https://app.notion.com/p/PDRN-414a14441ada812da189f1f96fcca4c9"
+  },
+  {
+   "id": "42aa1444-1ada-8151-bfbd-cae26b8c3f63",
+   "name": "[달바] 인텐시브 보르피린 앰플 30ml",
+   "brand": "달바",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "아데노신",
+    "콜라겐"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "달바 공식 해외몰(lilabeauty) 전성분: 콜라겐추출물·판테놀·아데노신·세라마이드엔피·소듐하이알루로네이트 외 12종 히알루론산·병풀추출물",
+   "source": "https://ko.lilabeauty.com.au/products/intensive-volufiline-ampoule-50ml"
+  },
+  {
+   "id": "42aa1444-1ada-8155-b84c-ddae5f9213b6",
+   "name": "[달바] 클린 티트리 리포좀 톤업 선크림 (그린) 50ml",
+   "brand": "달바",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "스쿠알란",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "아데노신",
+    "레티놀·레티날"
+   ],
+   "category": "선케어",
+   "evidence": "글로우픽 전성분 71개 기준: 히알루론산, 판테놀, 스쿠알란, 병풀·시카(TECA), 나이아신아마이드, 아데노신, 레티놀·레티날",
+   "source": "https://www.glowpick.com/products/179111/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-8160-9217-ed190de1a2b8",
+   "name": "[달바] 비타 토닝 세럼 로션 100ml",
+   "brand": "달바",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "비타민C",
+    "글루타치온",
+    "아데노신",
+    "콜라겐"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "글로우픽 전성분 81개 기준: 히알루론산, 판테놀, 세라마이드, 병풀·시카(TECA), 나이아신아마이드, 비타민C, 글루타치온, 아데노신, 콜라겐",
+   "source": "https://www.glowpick.com/products/180159/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-8165-a97b-d35c72dc87be",
+   "name": "[달바] 화이트 트러플 너리싱 트리트먼트 마스크 1box(5매입)",
+   "brand": "달바",
+   "actives": [
+    "히알루론산",
+    "병풀·시카(TECA)",
+    "마이크로바이옴·발효"
+   ],
+   "category": "마스크·패치·패드",
+   "evidence": "글로우픽 전성분 51개 기준: 히알루론산, 병풀·시카(TECA), 마이크로바이옴·발효",
+   "source": "https://www.glowpick.com/products/135568/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-816b-8612-fdf6eb2968de",
+   "name": "[달바] 화이트 트러플 더블 레이어 리바이탈라이징 세럼 30ml",
+   "brand": "달바",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "병풀·시카(TECA)",
+    "아데노신",
+    "마이크로바이옴·발효"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "글로우픽 전성분 62개 기준: 히알루론산, 판테놀, 병풀·시카(TECA), 아데노신, 마이크로바이옴·발효",
+   "source": "https://www.glowpick.com/products/141693/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-81b3-9496-ff8d61581da6",
+   "name": "[달바] 인텐시브 보르피린 그라인딩 크림 45g",
+   "brand": "달바",
+   "actives": [
+    "히알루론산",
+    "세라마이드",
+    "나이아신아마이드",
+    "아데노신",
+    "콜라겐"
+   ],
+   "category": "크림·로션",
+   "evidence": "글로우픽 전성분 54개 기준: 히알루론산, 세라마이드, 나이아신아마이드, 아데노신, 콜라겐",
+   "source": "https://www.glowpick.com/products/168392/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-81ab-8848-f6fc7f9e2804",
+   "name": "[달바] 비타 토닝 캡슐 세럼 100ml",
+   "brand": "달바",
+   "actives": [
+    "나이아신아마이드",
+    "엑소좀",
+    "펩타이드",
+    "아데노신"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "달바 공식몰(26년 신형) 표기: 나이아신아마이드 5%·달바 펩타이드 엑소좀 5%(다이펩타이드-15 결합), 글로셸 전성분 분석에서 아데노신 확인",
+   "source": "https://dalba.co.kr/goods/goods_view.php?goodsNo=1000000689"
+  },
+  {
+   "id": "42aa1444-1ada-81ea-999b-daba4e14da8a",
+   "name": "[달바] 비타 토닝 캡슐 크림 55g",
+   "brand": "달바",
+   "actives": [
+    "나이아신아마이드",
+    "엑소좀",
+    "펩타이드",
+    "비타민C",
+    "글루타치온",
+    "세라마이드",
+    "아데노신"
+   ],
+   "category": "크림·로션",
+   "evidence": "달바 공식몰 비타 브라이트닝 안내: 나이아신아마이드 5%·달바 펩타이드 엑소좀 20%·아데노신, 비타민 캡슐에 아스코빅애씨드·글루타치온·세라마이드",
+   "source": "https://www.dalba.co.kr/board/view.php?bdId=event&sno=12"
+  },
+  {
+   "id": "42aa1444-1ada-8116-9a0c-e2670bcaaa6e",
+   "name": "[달바] 더블 퀵 리포좀 세럼 마스크 패드",
+   "brand": "달바",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "세라마이드",
+    "나이아신아마이드",
+    "비타민C",
+    "글루타치온",
+    "아데노신",
+    "레티놀·레티날",
+    "콜라겐"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "글로우픽 전성분 85개 기준: 히알루론산, 판테놀, 세라마이드, 나이아신아마이드, 비타민C, 글루타치온, 아데노신, 레티놀·레티날, 콜라겐",
+   "source": "https://www.glowpick.com/products/186864/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-8144-a22f-e5f1f582a348",
+   "name": "[달바] 화이트 트러플 인텐시브 더 리얼 아이패치 90g",
+   "brand": "달바",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "아데노신",
+    "콜라겐",
+    "마이크로바이옴·발효"
+   ],
+   "category": "마스크·패치·패드",
+   "evidence": "글로우픽 전성분 65개 기준: 히알루론산, 판테놀, 병풀·시카(TECA), 나이아신아마이드, 아데노신, 콜라겐, 마이크로바이옴·발효",
+   "source": "https://www.glowpick.com/products/161815/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-81f6-ab1b-c2b288260796",
+   "name": "[달바] 워터풀 에센스 선크림 50ml",
+   "brand": "달바",
+   "actives": [
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "아데노신"
+   ],
+   "category": "선케어",
+   "evidence": "글로우픽 전성분 44개 기준: 병풀·시카(TECA), 나이아신아마이드, 아데노신",
+   "source": "https://www.glowpick.com/products/106237/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-8189-ac75-d22041572f82",
+   "name": "[달바] 더블 세럼 올인원 멀티밤 10g",
+   "brand": "달바",
+   "actives": [
+    "히알루론산",
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "비타민C",
+    "글루타치온",
+    "콜라겐"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "글로우픽 전성분 60개 기준: 히알루론산, 세라마이드, 병풀·시카(TECA), 비타민C, 글루타치온, 콜라겐",
+   "source": "https://www.glowpick.com/products/153539/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-81ac-88b1-f14ee02cda5f",
+   "name": "[달바] 인텐시브 보르피린 스프레이 앰플 50ml",
+   "brand": "달바",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "세라마이드",
+    "병풀·시카(TECA)",
+    "아데노신",
+    "콜라겐"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "글로우픽 전성분 61개 기준: 히알루론산, 판테놀, 세라마이드, 병풀·시카(TECA), 아데노신, 콜라겐",
+   "source": "https://www.glowpick.com/products/161880/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-81ed-bc50-f38c93993407",
+   "name": "[트러블레스] 클리어 젤 크림 15ml",
+   "brand": "트러블레스",
+   "actives": [
+    "AHA·BHA·PHA",
+    "마이크로바이옴·발효"
+   ],
+   "category": "크림·로션",
+   "evidence": "글로우픽 전성분 38개 기준: AHA·BHA·PHA, 마이크로바이옴·발효",
+   "source": "https://www.glowpick.com/products/163088/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-8143-bd73-eb6b8df4017e",
+   "name": "[트러블레스] 마일드 클리어 토너 에센스 200ml",
+   "brand": "트러블레스",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "AHA·BHA·PHA"
+   ],
+   "category": "토너·미스트",
+   "evidence": "글로우픽 전성분 35개 기준: 히알루론산, 판테놀, AHA·BHA·PHA",
+   "source": "https://www.glowpick.com/products/163087/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-81e9-983b-ce6ebb0750e8",
+   "name": "[토코보] 비타 소프트 데일리 선 로션 150ml",
+   "brand": "토코보",
+   "actives": [
+    "병풀·시카(TECA)"
+   ],
+   "category": "선케어",
+   "evidence": "글로우픽 전성분 55개 기준: 병풀·시카(TECA)",
+   "source": "https://www.glowpick.com/products/185673/details?tab=ingredients"
+  },
+  {
+   "id": "414a1444-1ada-810b-a670-f76b8352cfec",
+   "name": "[트러블레스] 오일리스 마일드 워터 에어리 핏 선크림",
+   "brand": "트러블레스",
+   "actives": [
+    "판테놀"
+   ],
+   "category": "선케어",
+   "evidence": "코티풀 전성분 33개(라벨 표기 순서): 판테놀·알란토인·쇠비름추출물 포함, 병풀·히알루론산 없음",
+   "source": "https://kotiful.app/p/A000000225901"
+  },
+  {
+   "id": "42aa1444-1ada-819d-8793-f5e850f1c0ce",
+   "name": "[데이셀] 닥터비타 비타 에이 앤 씨 (AC) (비타민크림) 30ml",
+   "brand": "데이셀",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "세라마이드",
+    "스쿠알란",
+    "비타민C",
+    "알부틴",
+    "아데노신",
+    "레티놀·레티날",
+    "펩타이드",
+    "콜라겐"
+   ],
+   "category": "크림·로션",
+   "evidence": "글로우픽 전성분 68개 기준: 히알루론산, 판테놀, 세라마이드, 스쿠알란, 비타민C, 알부틴, 아데노신, 레티놀·레티날, 펩타이드, 콜라겐",
+   "source": "https://www.glowpick.com/products/59695/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-81d0-b3ac-fe8e51e52d58",
+   "name": "[데이셀] 닥터비타 비타민 선크림 50g [1+1]",
+   "brand": "데이셀",
+   "actives": [
+    "나이아신아마이드",
+    "비타민C",
+    "아데노신"
+   ],
+   "category": "선케어",
+   "evidence": "글로우픽 전성분 33개 기준: 나이아신아마이드, 비타민C, 아데노신",
+   "source": "https://www.glowpick.com/products/58509/details?tab=ingredients"
+  },
+  {
+   "id": "42aa1444-1ada-8112-821f-d64f0f76ac05",
+   "name": "[데이셀] 모발아 더마 스칼프 헤어 샴푸 230ml",
+   "brand": "데이셀",
+   "actives": [
+    "나이아신아마이드",
+    "판테놀",
+    "AHA·BHA·PHA"
+   ],
+   "category": "두피·헤어",
+   "evidence": "에누리 상품정보(제조사 표기): 탈모완화성분 나이아신아마이드·덱스판테놀·살리실릭애씨드, 설페이트프리",
+   "source": "https://price.enuri.com/catalog/51447975"
+  },
+  {
+   "id": "42aa1444-1ada-81e3-81e2-fa93f18f6289",
+   "name": "[데이셀] 5000 에스테니끄 달팽이 에센스 50ml",
+   "brand": "데이셀",
+   "actives": [
+    "히알루론산",
+    "판테놀",
+    "세라마이드",
+    "스쿠알란",
+    "비타민C",
+    "아데노신",
+    "펩타이드",
+    "콜라겐"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "에누리 전성분 44개: 수용성콜라겐·스쿠알란·소듐아스코빌포스페이트·소듐하이알루로네이트·아데노신·판테놀·세라마이드3·휴먼올리고펩타이드-1",
+   "source": "https://price.enuri.com/catalog/2679693"
   }
  ]
 }

@@ -73,7 +73,7 @@ def main():
     added_per_section = {}
     for key in SECTION_KEYS:
         meta = data["ingredients"].get(key)
-        if meta is None:
+        if meta is None or meta.get("pin"):
             continue
         current = [p["id"] for p in meta.get("products", []) if key in (p.get("ingredients") or [])]
         seen = set(current)
