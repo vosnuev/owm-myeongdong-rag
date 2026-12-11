@@ -862,7 +862,7 @@
       if (!loc) return `<span class="hidden sm:inline-block text-[11px] text-[#A3ADA5] text-right whitespace-nowrap">위치 미등록</span>`;
       // 모바일(390px)에서는 제품명 아래 줄에, 넓은 화면에서는 오른쪽에 놓는다.
       // 위치가 길어도 글자가 세로로 꺾이지 않게 ' · ' 로 이어 한 줄씩 흐르게 한다.
-      return `<span class="block min-w-0 flex-1 text-left sm:flex-none sm:text-right text-[11px] font-bold text-[#4E6B52] leading-snug break-keep">📍 ${loc.split(" / ").join(" · ")}</span>`;
+      return `<span class="block min-w-0 flex-1 text-left sm:flex-none sm:text-right text-[11px] font-bold text-[#D95F02] leading-snug break-keep">📍 ${loc.split(" / ").join(" · ")}</span>`;
     }
     function isAdminRecommended(productId) {
       return typeof Consult !== "undefined" && Consult.getRecommendedProductIds().includes(productId);
@@ -880,6 +880,45 @@
         `<button type="button" class="ing-tag" onclick="event.stopPropagation(); closeProductDetail(); selectIngredient('${adminAttr(name)}')"
           title="${adminAttr(name)} 성분 가이드" aria-label="${adminAttr(name)} 성분 가이드 열기">${adminAttr(ingTagLabel(name))}</button>`).join("")}</div>`;
     }
+    // 표기 함량의 ppm 을 %로 환산한다 (10,000ppm = 1%)
+    function ppmToPercent(text) {
+      return String(text || "").replace(/(\d[\d,]*)\s*(?:ppm|PPM|피피엠)/g, (whole, num) => {
+        const value = Number(String(num).replace(/,/g, ""));
+        if (!Number.isFinite(value)) return whole;
+        const percent = Math.round((value / 10000) * 10000) / 10000;
+        return `${percent}%`;
+      });
+    }
+
+    // 카드 설명은 줄글 대신 '- 제형 / 성분·함량 / 효과 / 추천' 네 줄로 정리한다.
+    function productBullets(p) {
+      const lines = [];
+      const form = (p.category && p.category !== "미분류") ? p.category : (p.sun_type || "");
+      if (form) lines.push(`<b>제형</b> ${adminAttr(form)}`);
+
+      const ing = (p.ingredients || []).filter(Boolean);
+      const amounts = [];
+      const amountSource = `${p.name || ""} ${p.feature || ""}`;
+      for (const m of amountSource.matchAll(/(\d[\d,]*)\s*(?:ppm|PPM|피피엠)/g)) {
+        const shown = ppmToPercent(m[0]);
+        if (!amounts.includes(shown)) amounts.push(shown);
+      }
+      const ingText = [ing.slice(0, 4).join(" · "), amounts.length ? `표기 함량 ${amounts.join(" · ")}` : ""]
+        .filter(Boolean).join(" · ");
+      if (ingText) lines.push(`<b>성분·함량</b> ${adminAttr(ingText)}`);
+
+      const first = ing.length ? appData.ingredients[ing[0]] : null;
+      const easy = first && first.easy ? first.easy : null;
+      const effect = easy ? easy.effect[0] : (p.feature ? ppmToPercent(p.feature) : "");
+      if (effect) lines.push(`<b>효과</b> ${adminAttr(effect)}`);
+
+      const who = easy && easy.bullets && easy.bullets.target ? easy.bullets.target[0]
+        : ((p.concerns || []).length ? (p.concerns || []).join(" · ") : "");
+      if (who) lines.push(`<b>추천</b> ${adminAttr(who)}`);
+
+      return lines.slice(0, 4);
+    }
+
     function productRow(p, headerExtra = "") {
       if (!p) return "";
       // 배열 콜백으로 그대로 넘기면 두 번째 인자가 인덱스(0,1,2…)이므로 문자열일 때만 출력한다.
@@ -903,7 +942,12 @@
                 ${extra}
               </div>
             </div>
-            ${p.feature ? `<p class="mt-1 text-[14px] sm:text-[15px] text-[#525B54] leading-relaxed break-keep">${p.feature}</p>` : ""}
+            ${(() => {
+              const lines = productBullets(p);
+              return lines.length
+                ? `<ul class="mt-1 space-y-0.5 text-[13px] sm:text-[14px] text-[#525B54] leading-snug break-keep">${lines.map(line => `<li>- ${line}</li>`).join("")}</ul>`
+                : "";
+            })()}
           </div>
         </div>`;
     }

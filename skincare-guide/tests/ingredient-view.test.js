@@ -32,3 +32,29 @@ test("제품 행에 .map 콜백 인덱스(0,1,2…)가 찍히지 않는다", () 
   const calls = html.match(/\.map\(product => productRow\(product\)\)/g) || [];
   assert.ok(calls.length >= 5, `제품 목록 호출 ${calls.length}곳`);
 });
+
+test("제품 카드 설명은 '-' 불릿 네 줄(제형·성분·함량·효과·추천)로 정리한다", () => {
+  assert.match(html, /function productBullets\(p\)/);
+  ["<b>제형</b>", "<b>성분·함량</b>", "<b>효과</b>", "<b>추천</b>"].forEach(label =>
+    assert.ok(html.includes(label), `${label} 라벨 없음`));
+  assert.match(html, /lines\.map\(line => `<li>- \$\{line\}<\/li>`\)/);
+});
+
+test("ppm 은 %로 환산한다 (10,000ppm = 1%)", () => {
+  const body = html.slice(html.indexOf("    function ppmToPercent(text) {"), html.indexOf("    // 카드 설명은 줄글 대신"));
+  const vm = require("node:vm");
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(body + "\nglobalThis.f = ppmToPercent;", ctx);
+  assert.equal(ctx.f("52000 ppm"), "5.2%");
+  assert.equal(ctx.f("52,000ppm"), "5.2%");
+  assert.equal(ctx.f("500ppm"), "0.05%");
+  assert.equal(ctx.f("1,000ppm"), "0.1%");
+  assert.equal(ctx.f("나이아신아마이드 5%"), "나이아신아마이드 5%");
+});
+
+test("매장 진열 위치는 주황색으로 표시한다", () => {
+  assert.match(html, /text-\[11px\] font-bold text-\[#D95F02\]/);
+  const css = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "public", "styles.css"), "utf8");
+  assert.match(css, /\.pd-loc \{[^}]*color: #D95F02/);
+});
