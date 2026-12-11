@@ -2263,6 +2263,29 @@
       if (tail.length > 42) tail = tail.slice(0, 42).replace(/[,;\s]+$/, "");
       return head ? `${head} — ${tail}` : tail;
     }
+    // '추천 대상' 영어는 외국인 손님에게 바로 말할 수 있는 2인칭 표현으로 바꾼다.
+    function guestWho(en) {
+      let t = String(en || "").trim();
+      if (!t) return "";
+      t = t
+        .replace(/^People whose\s+/i, "Great if your ")
+        .replace(/^People who\s+/i, "Recommended if you ")
+        .replace(/^People with\s+/i, "Best if you have ")
+        .replace(/^People looking for\s+/i, "Great if you want ")
+        .replace(/^People wanting\s+/i, "Great if you want ")
+        .replace(/^Those who\s+/i, "Ideal when you ")
+        .replace(/^Those with\s+/i, "Best if you have ")
+        .replace(/^Anyone who\s+/i, "Great if you ")
+        .replace(/^Anyone with\s+/i, "Best if you have ")
+        .replace(/^Customers who\s+/i, "Recommended if you ")
+        .replace(/^Customers with\s+/i, "Best if you have ")
+        .replace(/^Customers looking for\s+/i, "Great if you want ")
+        .replace(/^Users who\s+/i, "Recommended if you ")
+        .replace(/^Shoppers who\s+/i, "Best if you ");
+      // 남은 3인칭 표현도 대화체로
+      t = t.replace(/\bskin that\b/gi, "skin that");
+      return t;
+    }
     function pdList(items, cls) {
       const list = (items || []).filter(line => line && String(line).trim());
       if (!list.length) return "";
@@ -2282,7 +2305,9 @@
       const sections = PD_SECTIONS.map(([key, koTitle, enTitle]) => {
         const block = data[key] || {};
         const koLines = key === "fx" ? (block.ko || []).map(shortEffect) : block.ko;
-        const enLines = key === "fx" ? (block.en || []).map(shortEffectEn) : block.en;
+        const enLines = key === "fx" ? (block.en || []).map(shortEffectEn)
+          : key === "who" ? (block.en || []).map(guestWho)
+          : block.en;
         return `<section class="pd-sec">
           <h3 class="pd-sec-title">${koTitle}<span>${enTitle}</span></h3>
           ${pdList(koLines, "pd-ko")}

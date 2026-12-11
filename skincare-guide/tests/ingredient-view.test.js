@@ -105,3 +105,22 @@ test("상세 모달 효과·기능은 짧은 명사구로 줄인다", () => {
   assert.equal(en, "Panthenol — Repairs a weak skin barrier");
   assert.match(html, /key === "fx" \? \(block\.ko \|\| \[\]\)\.map\(shortEffect\)/);
 });
+
+test("상세 모달 '추천 대상' 영어는 2인칭 응대 표현으로 바뀐다", () => {
+  const vm = require("node:vm");
+  const start = html.indexOf("    // '추천 대상' 영어는 외국인 손님에게 바로 말할 수 있는 2인칭 표현으로 바꾼다.");
+  const end = html.indexOf("    function pdList(items, cls) {");
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(html.slice(start, end) + "\nglobalThis.guestWho = guestWho;", ctx);
+  assert.equal(ctx.guestWho("People whose red breakouts keep coming back"),
+    "Great if your red breakouts keep coming back");
+  assert.equal(ctx.guestWho("people who want a light daily sunscreen"),
+    "Recommended if you want a light daily sunscreen");
+  assert.equal(ctx.guestWho("People with recurring clogged pores"),
+    "Best if you have recurring clogged pores");
+  assert.equal(ctx.guestWho("Those who use retinol at night"),
+    "Ideal when you use retinol at night");
+  assert.equal(ctx.guestWho("Fine lines, dull tone"), "Fine lines, dull tone");
+  assert.match(html, /key === "who" \? \(block\.en \|\| \[\]\)\.map\(guestWho\)/);
+});
