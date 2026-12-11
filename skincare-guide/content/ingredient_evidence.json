@@ -754,6 +754,100 @@
    "category": "두피·헤어",
    "evidence": "세렉소(Celexo, 에이바이오머티리얼즈) AAPE(인체 지방 유래 줄기세포 배양액 유래 복합 단백질)·블랙라벨 줄기세포배양액 라인 — 브랜드·보도자료 근거",
    "source": "https://www.seoul.co.kr/news/economy/2026/09/29/20260929500134"
+  },
+  {
+   "id": "42aa1444-1ada-818e-bf7c-e171ee320867",
+   "name": "스킨부스터 바이 르디퍼 알엑스",
+   "actives": [
+    "글루타치온",
+    "히알루론산",
+    "펩타이드",
+    "세라마이드",
+    "아데노신",
+    "나이아신아마이드",
+    "엑소좀",
+    "콜라겐",
+    "마이크로바이옴·발효"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "해외 판매처 전성분: 글루타치온·나이아신아마이드·세라마이드NP·판테놀·아데노신·히알루론산 8종·5종 펩타이드·sh-올리고펩타이드-1(EGF)·하이드롤라이즈드콜라겐, 브랜드 표기 '나노엑소좀 전달 시스템·글루타치온&히알루론산'",
+   "source": "https://beautitu.com/en/products/lediffer-rx-skinbooster-4-3ml",
+   "image_url": "https://cdn-optimized.imweb.me/upload/S20230215a76019cc052c1/4d4a8cd2757e8.png?w=750"
+  },
+  {
+   "id": "42aa1444-1ada-814a-951d-c737a61cdbaa",
+   "name": "스킨톡스 바이 르디퍼 알엑스",
+   "actives": [
+    "펩타이드",
+    "아데노신",
+    "사이토카인·EGF",
+    "세라마이드",
+    "히알루론산",
+    "엑소좀",
+    "콜라겐",
+    "나이아신아마이드",
+    "글루타치온",
+    "마이크로바이옴·발효"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "해외 판매처 전성분: 볼루필린(지모뿌리추출물)·sh-올리고펩타이드-1(EGF)·5종 펩타이드·아데노신·세라마이드NP·히알루론산·하이드롤라이즈드콜라겐·나이아신아마이드, 브랜드 표기 '나노엑소좀'",
+   "source": "https://beautitu.com/en/products/lediffer-rx-skintox-4-3ml",
+   "image_url": "https://cdn-optimized.imweb.me/upload/S20230215a76019cc052c1/6ce25cb300c1f.png?w=750"
+  },
+  {
+   "id": "42aa1444-1ada-8133-bd89-cca71161abce",
+   "name": "스킨토닝 바이 르디퍼 알엑스",
+   "actives": [
+    "트라넥삼산",
+    "나이아신아마이드",
+    "히알루론산",
+    "세라마이드",
+    "펩타이드",
+    "아데노신",
+    "글루타치온",
+    "엑소좀",
+    "콜라겐",
+    "마이크로바이옴·발효"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "해외 판매처 전성분: 트라넥삼산·메나디온(비타민K3)·나이아신아마이드·세라마이드NP·히알루론산·판테놀·아데노신·글루타치온·5종 펩타이드·sh-올리고펩타이드-1",
+   "source": "https://beautitu.com/en/products/lediffer-rx-skintoning-4-3ml",
+   "image_url": "https://ecimg.cafe24img.com/pg3068b06945943017/ledifferrx/web/product/big/20260710/86936a9788a42da2523fb4ad84a538af.png"
+  },
+  {
+   "id": "42aa1444-1ada-8167-af6d-e88f4b763c5c",
+   "name": "르디퍼 알엑스 부스터 시너지 크림",
+   "actives": [
+    "PDRN",
+    "엑소좀",
+    "NMN·NAD",
+    "사이토카인·EGF",
+    "세라마이드",
+    "펩타이드"
+   ],
+   "category": "크림·로션",
+   "evidence": "제품 포장 표기 'EXOSOME + NMN + EGF + CERAMIDE + C-PDRN 10,000ppm'(PDRN 10,000ppm=1%), 브랜드 보도자료: 하이드롤라이즈드 C-PDRN·NMN·EGF·세라마이드·나노엑소좀",
+   "source": "https://lediffer.com/product/lediffer-rx-booster-synergy-cream/55/category/1/display/2/",
+   "image_url": "https://ecimg.cafe24img.com/pg3068b06945943017/ledifferrx/web/product/big/20260710/ffae42689083b7b4ab7dd035367f4944.png"
+  },
+  {
+   "id": "42ba1444-1ada-8102-ab4b-d6c4bd9be53d",
+   "name": "르디퍼 스킨부스터 박스",
+   "actives": [
+    "글루타치온",
+    "히알루론산",
+    "펩타이드",
+    "세라마이드",
+    "아데노신",
+    "나이아신아마이드",
+    "엑소좀",
+    "콜라겐",
+    "마이크로바이옴·발효"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "스킨부스터 박스형(동일 포뮬러) — 전성분은 스킨부스터와 같고, 박스 개입 수는 공개 자료에서 확인되지 않음",
+   "source": "https://lediffer.com/product/skinbooster-by-lediffer-rx/50/category/1/display/2/",
+   "image_url": "https://cdn-optimized.imweb.me/upload/S20230215a76019cc052c1/4d4a8cd2757e8.png?w=750"
   }
  ]
 }

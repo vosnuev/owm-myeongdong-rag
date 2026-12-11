@@ -438,6 +438,8 @@ def build(app, notion, parsed):
             else:
                 for line in body['effect'][:3]:
                     fx_ko.append(short(line, 60))
+            if body.get('fx_en'):
+                fx_en = body['fx_en'][:3]   # 노션 표에 적은 영어 효과 구를 그대로 쓴다
             for ko, en in recs[:2]:
                 who_ko.append(short(ko, 60))
                 if en:
