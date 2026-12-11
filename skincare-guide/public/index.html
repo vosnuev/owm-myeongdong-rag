@@ -2251,7 +2251,11 @@
       tail = tail.split(/\s*(?:데 도움|에 도움|도움을|도움|돕|줘요|합니다|해요|니다|세요)/)[0];
       tail = tail.split(/[.;]/)[0];
       tail = nounPhrase(tail);
-      if (tail.length > 24) tail = tail.slice(0, 24).replace(/[\s·,]+$/, "");
+      if (tail.length > 26) {
+        const cut = tail.slice(0, 26);
+        const at = Math.max(cut.lastIndexOf(" "), cut.lastIndexOf("·"), cut.lastIndexOf(","));
+        tail = (at > 8 ? cut.slice(0, at) : cut).replace(/[\s·,]+$/, "");
+      }
       return head ? `${head} — ${tail}` : tail;
     }
     function shortEffectEn(en) {
@@ -2280,6 +2284,8 @@
         .replace(/^Customers who\s+/i, "Recommended if you ")
         .replace(/^Customers with\s+/i, "Best if you have ")
         .replace(/^Customers looking for\s+/i, "Great if you want ")
+        .replace(/^(?:Customers|People|Users|Shoppers)\s+concerned (?:about|with)\s+/i, "Best if you're concerned about ")
+        .replace(/^(?:Customers|People|Users|Shoppers)\s+worried about\s+/i, "Best if you're worried about ")
         .replace(/^Users who\s+/i, "Recommended if you ")
         .replace(/^Shoppers who\s+/i, "Best if you ");
       // 남은 3인칭 표현도 대화체로
