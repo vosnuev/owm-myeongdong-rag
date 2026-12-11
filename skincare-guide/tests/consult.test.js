@@ -186,3 +186,22 @@ test("consult payload tolerates a skipped skin type and no purchases", () => {
   assert.equal(p.nationality, "");
   assert.ok(!Number.isNaN(Date.parse(p.date)));
 });
+
+// ---- 모바일 카드 레이아웃 · 구매 체크 UI (2026-12-11) ----
+test("구매 체크는 카드 오른쪽의 작은 체크박스이고, 제품명 열이 가로 폭을 쓴다", () => {
+  const html = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "public", "consult.js"), "utf8");
+  const page = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "public", "index.html"), "utf8");
+  // 왼쪽 큰 [구매] 박스 제거
+  assert.doesNotMatch(html, /w-12 h-12/);
+  assert.doesNotMatch(html, />구매</);
+  // 작은 체크박스 (24px)
+  assert.match(html, /w-6 h-6 rounded-md border-2/);
+  // consultRow 는 제품 행에 체크박스를 넘겨 오른쪽 위에 붙인다
+  assert.match(html, /productRow\(p, buyButton\(p\)\)/);
+  // 위치 배지는 모바일에서 제품명 아래 줄(w-full), 넓은 화면에서 오른쪽
+  assert.match(page, /block w-full text-left sm:w-auto sm:text-right/);
+  // 모바일에서 '위치 미등록'은 카드마다 줄을 차지하지 않는다
+  assert.match(page, /hidden sm:inline-block text-\[11px\] text-\[#A3ADA5\]/);
+  // 긴 단어도 세로로 꺾이지 않게 break-keep
+  assert.match(page, /leading-snug mt-0\.5 break-keep/);
+});

@@ -859,9 +859,10 @@
     }
     function productLocation(p) {
       const loc = productLocationValue(p.id);
-      return loc
-        ? `<span class="text-[11px] font-bold text-[#4E6B52] text-right leading-snug">📍 ${loc.split(" / ").join("<br>")}</span>`
-        : `<span class="text-[11px] text-[#A3ADA5] text-right whitespace-nowrap">위치 미등록</span>`;
+      if (!loc) return `<span class="hidden sm:inline-block text-[11px] text-[#A3ADA5] text-right whitespace-nowrap">위치 미등록</span>`;
+      // 모바일(390px)에서는 제품명 아래 줄에, 넓은 화면에서는 오른쪽에 놓는다.
+      // 위치가 길어도 글자가 세로로 꺾이지 않게 ' · ' 로 이어 한 줄씩 흐르게 한다.
+      return `<span class="block w-full text-left sm:w-auto sm:text-right text-[11px] font-bold text-[#4E6B52] leading-snug break-keep">📍 ${loc.split(" / ").join(" · ")}</span>`;
     }
     function isAdminRecommended(productId) {
       return typeof Consult !== "undefined" && Consult.getRecommendedProductIds().includes(productId);
@@ -879,27 +880,28 @@
         `<button type="button" class="ing-tag" onclick="event.stopPropagation(); closeProductDetail(); selectIngredient('${adminAttr(name)}')"
           title="${adminAttr(name)} 성분 가이드" aria-label="${adminAttr(name)} 성분 가이드 열기">${adminAttr(ingTagLabel(name))}</button>`).join("")}</div>`;
     }
-    function productRow(p) {
+    function productRow(p, headerExtra = "") {
       if (!p) return "";
       const cat = p.category || "미분류";
       return `
-        <div class="product-row py-4 flex items-start gap-4" data-id="${p.id}" role="button" tabindex="0" onclick="openProductDetail('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${p.id}')}">
-          <div class="w-28 shrink-0 text-center">
-            <div class="w-28 h-28 rounded-md overflow-hidden bg-[#F1EDE5]">${productImg(p)}</div>
-            <div class="mt-2 ${p.category ? "text-[15px] font-semibold" : "text-[13px] font-medium text-[#A3ADA5]"}" style="${p.category ? `color:${categoryColor(cat)}` : ""}">${cat}${p.sun_type ? `<br>${p.sun_type === "혼합자차" ? "Hybrid · 혼합자차" : p.sun_type}` : ""}</div>
-            ${ingChips(p.ingredients, 3, "mt-1.5")}
+        <div class="product-row py-3.5 sm:py-4 flex items-start gap-3 sm:gap-4" data-id="${p.id}" role="button" tabindex="0" onclick="openProductDetail('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${p.id}')}">
+          <div class="w-[74px] sm:w-28 shrink-0 text-center">
+            <div class="w-[74px] h-[74px] sm:w-28 sm:h-28 rounded-md overflow-hidden bg-[#F1EDE5]">${productImg(p)}</div>
+            <div class="mt-1.5 sm:mt-2 text-[12px] sm:text-[15px] ${p.category ? "font-semibold" : "font-medium text-[#A3ADA5]"}" style="${p.category ? `color:${categoryColor(cat)}` : ""}">${cat}${p.sun_type ? `<br>${p.sun_type === "혼합자차" ? "Hybrid · 혼합자차" : p.sun_type}` : ""}</div>
+            ${ingChips(p.ingredients, 3, "mt-1")}
           </div>
-          <div class="min-w-0 flex-grow">
-            <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-              <div class="min-w-0">
-                <span class="block text-[13px] text-[#737D76]">${p.brand || ""}${isAdminRecommended(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#4E6B52]">★ 관리자 추천</span>' : ''}${isClinicallyMarked(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#5D6370]">✓ Clinical evidence</span>' : ''}${p.ing_source === "inferred" ? ' <span class="ml-1 text-[10px] font-bold text-[#8C6D23] bg-[#FAF2E3] border border-[#E8DDBF] rounded px-1 py-0.5">성분 자동분류</span>' : ''}</span>
-                <div class="text-[16px] font-bold text-[#1E2420] leading-snug mt-0.5">${p.name}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-start gap-x-3 gap-y-1">
+              <div class="min-w-0 flex-1 basis-full sm:basis-0">
+                <span class="block text-[12.5px] sm:text-[13px] text-[#737D76]">${p.brand || ""}${isAdminRecommended(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#4E6B52]">★ 관리자 추천</span>' : ''}${isClinicallyMarked(p.id) ? ' <span class="ml-1 text-[11px] font-bold text-[#5D6370]">✓ Clinical evidence</span>' : ''}${p.ing_source === "inferred" ? ' <span class="ml-1 text-[10px] font-bold text-[#8C6D23] bg-[#FAF2E3] border border-[#E8DDBF] rounded px-1 py-0.5">성분 자동분류</span>' : ""}</span>
+                <div class="text-[15px] sm:text-[16px] font-bold text-[#1E2420] leading-snug mt-0.5 break-keep">${p.name}</div>
               </div>
-              ${productLocation(p)}
+              <div class="flex w-full sm:w-auto items-center justify-between gap-2 sm:justify-end shrink-0">
+                ${productLocation(p)}
+                ${headerExtra}
+              </div>
             </div>
-            ${p.feature ? `<div class="grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] gap-3 mt-1">
-              <p class="text-[15px] text-[#525B54] leading-relaxed">${p.feature}</p>
-            </div>` : ""}
+            ${p.feature ? `<p class="mt-1 text-[14px] sm:text-[15px] text-[#525B54] leading-relaxed break-keep">${p.feature}</p>` : ""}
           </div>
         </div>`;
     }

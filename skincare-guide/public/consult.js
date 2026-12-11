@@ -280,7 +280,7 @@
           ${chip(st ? `${st.en} · ${st.ko}` : "Skin type skipped · 타입 미선택")}
           ${g.concerns.map(c => chip(`${c.icon} ${c.en} · ${c.ko}`)).join("")}
         </div>
-        <p class="text-[13px] text-[#4E6B52] font-bold mt-3">손님이 산 제품은 <b>구매</b> 버튼으로 체크해 두세요 — 맨 아래 상담 기록에 모입니다.</p>
+        <p class="text-[13px] text-[#4E6B52] font-bold mt-3">손님이 산 제품은 카드의 <b>체크박스</b>로 체크해 두세요 — 맨 아래 상담 기록에 모입니다.</p>
         ${jumpButtonHTML()}
       </div>
 
@@ -290,7 +290,7 @@
         <h3 class="text-xl font-extrabold">가장 잘 맞는 제품</h3>
         <div class="divide-y divide-[#EFEBE2]">
           ${g.topPicks.map(p => consultRow(p, `
-              <div class="-mt-2 pb-3 pl-32 flex flex-wrap gap-1.5">
+              <div class="-mt-1 pb-3 flex flex-wrap gap-1.5">
                 ${g.coveredBy(p).map(c => `<span class="text-[12.5px] px-2 py-0.5 rounded bg-[#EEF3EE] text-[#314634] font-bold">${c.icon} ${c.en}</span>`).join("")}
               </div>`)).join("")}
         </div>
@@ -343,8 +343,9 @@
     return map;
   }
   const nationClass = on => `px-3 py-2 rounded-lg border text-[14px] font-bold transition ${on ? "bg-[#4E6B52] border-[#4E6B52] text-white" : "bg-white border-[#E8E4DB] text-[#525B54] hover:border-[#4E6B52]"}`;
-  const buyRowClass = on => `buy-toggle shrink-0 w-12 h-12 mt-4 self-start rounded-xl border-2 flex flex-col items-center justify-center gap-0.5 transition ${on ? "bg-[#4E6B52] border-[#4E6B52] text-white" : "bg-white border-[#D5CEBE] text-[#A3ADA5] hover:border-[#4E6B52]"}`;
-  const buyRowInner = on => `<span class="text-[16px] font-extrabold leading-none">${on ? "✓" : "+"}</span><span class="text-[10px] font-bold leading-none">구매</span>`;
+  // 카드 한쪽에 붙는 작은 체크박스(모바일에서 제품명 폭을 잡아먹지 않게)
+  const buyRowClass = on => `buy-toggle shrink-0 w-6 h-6 rounded-md border-2 flex items-center justify-center text-[13px] font-extrabold leading-none transition ${on ? "bg-[#4E6B52] border-[#4E6B52] text-white" : "bg-white border-[#C9C2B2] text-transparent hover:border-[#4E6B52]"}`;
+  const buyRowInner = on => (on ? "✓" : "✓");
   const buyMiniClass = on => `buy-toggle shrink-0 w-9 h-9 rounded-lg border-2 flex items-center justify-center text-[15px] font-extrabold transition ${on ? "bg-[#4E6B52] border-[#4E6B52] text-white" : "bg-white border-[#D5CEBE] text-[#A3ADA5] hover:border-[#4E6B52]"}`;
   const buyMiniInner = on => (on ? "✓" : "+");
 
@@ -359,15 +360,13 @@
   }
 
   function consultRow(p, extra = "") {
-    return `<div class="flex items-start gap-2">
-      ${buyButton(p)}
-      <div class="min-w-0 flex-grow">${productRow(p)}${extra}</div>
-    </div>`;
+    // 구매 체크는 카드 오른쪽 위 모서리의 작은 체크박스로 — 제품명 열은 가로 폭 전체를 쓴다.
+    return `<div class="consult-row min-w-0">${productRow(p, buyButton(p))}${extra}</div>`;
   }
 
   function buySummaryHTML() {
     const list = [...state.bought].map(id => productIndex.get(id)).filter(Boolean);
-    if (!list.length) return `<p class="text-[13.5px] text-[#737D76]">아직 체크한 제품이 없어요. 위 추천 제품의 <b>구매</b> 버튼을 눌러 주세요.</p>`;
+    if (!list.length) return `<p class="text-[13.5px] text-[#737D76]">아직 체크한 제품이 없어요. 위 추천 제품의 <b>체크박스</b>를 눌러 주세요.</p>`;
     const ings = boughtIngredients(list);
     return `<div class="flex flex-col gap-1.5">${list.map(p => `<div class="text-[14px] font-bold text-[#1E2420]">• ${esc(p.name)}${p.brand ? ` <span class="text-[12px] font-medium text-[#737D76]">${esc(p.brand)}</span>` : ""}</div>`).join("")}</div>
       <div class="mt-3 text-[12px] font-bold text-[#4E6B52]">핵심 성분 ${ings.length}개</div>
