@@ -1,0 +1,24 @@
+// Run: node --test skincare-guide/tests/*.test.js
+// 성분 상세 화면의 모바일 가독성 — 제목 크기와 한글 소제목만 남았는지 확인한다.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { readHtml } = require("./helpers/page");
+
+const html = readHtml();
+
+test("성분 상세 제목은 모바일에서 작게(22px), 넓은 화면에서만 커진다", () => {
+  assert.match(html, /<h2 class="text-\[22px\] sm:text-\[30px\] md:text-\[36px\] font-extrabold text-\[#1E2420\] tracking-tight leading-tight mt-1">\$\{ingName\}<\/h2>/);
+});
+
+test("성분 상세 섹션 소제목에 영어 라벨을 찍지 않는다", () => {
+  const hFn = html.slice(html.indexOf("const H = ko =>"), html.indexOf("const labels = {"));
+  assert.ok(hFn.includes("${ko}"), "한글 소제목은 남는다");
+  assert.ok(!hFn.includes("${en}"), "영어 라벨은 출력하지 않는다");
+  ["H(\"Recommended for\"", "H(\"Effect\"", "H(\"Counseling Notes\""].forEach(call =>
+    assert.ok(!html.includes(call), `${call} 호출이 남아 있음`));
+  assert.ok(!/Why it works/.test(html), "상담 불릿의 영어 라벨 제거");
+});
+
+test("성분 상세 헤더는 모바일에서 여백을 줄인다", () => {
+  assert.match(html, /ingredient-header-row pb-3 sm:pb-5/);
+});
