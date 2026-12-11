@@ -772,7 +772,9 @@
    "category": "세럼·앰플",
    "evidence": "해외 판매처 전성분: 글루타치온·나이아신아마이드·세라마이드NP·판테놀·아데노신·히알루론산 8종·5종 펩타이드·sh-올리고펩타이드-1(EGF)·하이드롤라이즈드콜라겐, 브랜드 표기 '나노엑소좀 전달 시스템·글루타치온&히알루론산'",
    "source": "https://beautitu.com/en/products/lediffer-rx-skinbooster-4-3ml",
-   "image_url": "https://cdn-optimized.imweb.me/upload/S20230215a76019cc052c1/4d4a8cd2757e8.png?w=750"
+   "image_url": "https://cdn-optimized.imweb.me/upload/S20230215a76019cc052c1/4d4a8cd2757e8.png?w=750",
+   "card_fx": "바른 직후 톤업·광채, 수분 충전과 탄력 관리",
+   "card_who": "칙칙한 톤·광채가 고민인 고객"
   },
   {
    "id": "42aa1444-1ada-814a-951d-c737a61cdbaa",
@@ -792,7 +794,9 @@
    "category": "세럼·앰플",
    "evidence": "해외 판매처 전성분: 볼루필린(지모뿌리추출물)·sh-올리고펩타이드-1(EGF)·5종 펩타이드·아데노신·세라마이드NP·히알루론산·하이드롤라이즈드콜라겐·나이아신아마이드, 브랜드 표기 '나노엑소좀'",
    "source": "https://beautitu.com/en/products/lediffer-rx-skintox-4-3ml",
-   "image_url": "https://cdn-optimized.imweb.me/upload/S20230215a76019cc052c1/6ce25cb300c1f.png?w=750"
+   "image_url": "https://cdn-optimized.imweb.me/upload/S20230215a76019cc052c1/6ce25cb300c1f.png?w=750",
+   "card_fx": "볼루필린·EGF로 팔자 라인·볼륨 탄력 관리",
+   "card_who": "처진 볼·팔자 라인이 고민인 고객"
   },
   {
    "id": "42aa1444-1ada-8133-bd89-cca71161abce",
@@ -812,7 +816,9 @@
    "category": "세럼·앰플",
    "evidence": "해외 판매처 전성분: 트라넥삼산·메나디온(비타민K3)·나이아신아마이드·세라마이드NP·히알루론산·판테놀·아데노신·글루타치온·5종 펩타이드·sh-올리고펩타이드-1",
    "source": "https://beautitu.com/en/products/lediffer-rx-skintoning-4-3ml",
-   "image_url": "https://ecimg.cafe24img.com/pg3068b06945943017/ledifferrx/web/product/big/20260710/86936a9788a42da2523fb4ad84a538af.png"
+   "image_url": "https://ecimg.cafe24img.com/pg3068b06945943017/ledifferrx/web/product/big/20260710/86936a9788a42da2523fb4ad84a538af.png",
+   "card_fx": "트라넥삼산·비타민K3로 다크서클·잡티·톤 정돈",
+   "card_who": "눈 밑 다크서클·잡티가 고민인 고객"
   },
   {
    "id": "42aa1444-1ada-8167-af6d-e88f4b763c5c",
@@ -828,7 +834,9 @@
    "category": "크림·로션",
    "evidence": "제품 포장 표기 'EXOSOME + NMN + EGF + CERAMIDE + C-PDRN 10,000ppm'(PDRN 10,000ppm=1%), 브랜드 보도자료: 하이드롤라이즈드 C-PDRN·NMN·EGF·세라마이드·나노엑소좀",
    "source": "https://lediffer.com/product/lediffer-rx-booster-synergy-cream/55/category/1/display/2/",
-   "image_url": "https://ecimg.cafe24img.com/pg3068b06945943017/ledifferrx/web/product/big/20260710/ffae42689083b7b4ab7dd035367f4944.png"
+   "image_url": "https://ecimg.cafe24img.com/pg3068b06945943017/ledifferrx/web/product/big/20260710/ffae42689083b7b4ab7dd035367f4944.png",
+   "card_fx": "C-PDRN 1%·NMN·EGF로 보습·탄력·광채·장벽 관리",
+   "card_who": "건조함과 탄력 저하가 함께 오는 고객"
   },
   {
    "id": "42ba1444-1ada-8102-ab4b-d6c4bd9be53d",
@@ -847,7 +855,9 @@
    "category": "세럼·앰플",
    "evidence": "스킨부스터 박스형(동일 포뮬러) — 전성분은 스킨부스터와 같고, 박스 개입 수는 공개 자료에서 확인되지 않음",
    "source": "https://lediffer.com/product/skinbooster-by-lediffer-rx/50/category/1/display/2/",
-   "image_url": "https://cdn-optimized.imweb.me/upload/S20230215a76019cc052c1/4d4a8cd2757e8.png?w=750"
+   "image_url": "https://cdn-optimized.imweb.me/upload/S20230215a76019cc052c1/4d4a8cd2757e8.png?w=750",
+   "card_fx": "바른 직후 톤업·광채, 수분 충전과 탄력 관리",
+   "card_who": "칙칙한 톤·광채가 고민인 고객"
   }
  ]
 }

@@ -124,3 +124,18 @@ test("상세 모달 '추천 대상' 영어는 2인칭 응대 표현으로 바뀐
   assert.equal(ctx.guestWho("Fine lines, dull tone"), "Fine lines, dull tone");
   assert.match(html, /key === "who" \? \(block\.en \|\| \[\]\)\.map\(guestWho\)/);
 });
+
+test("제품별 카드 문구(card_fx·card_who)를 먼저 쓰고, 르디퍼RX 5종에 들어 있다", () => {
+  assert.match(html, /p\.card_fx \|\|/);
+  assert.match(html, /p\.card_who \|\|/);
+  const { readAppData } = require("./helpers/page");
+  const appData = readAppData();
+  const names = ["스킨부스터 박스", "스킨부스터 바이 르디퍼", "스킨톡스 바이 르디퍼", "스킨토닝 바이 르디퍼", "부스터 시너지 크림"];
+  names.forEach(name => {
+    const p = appData.all_products.find(q => q.name.includes(name));
+    assert.ok(p, `${name} 없음`);
+    assert.ok(p.card_fx && p.card_fx.length > 6, `${name} card_fx 없음`);
+    assert.ok(p.card_who && p.card_who.endsWith("고객"), `${name} card_who 없음`);
+    assert.ok(!/해요|입니다|\.$/.test(p.card_fx), `${name} card_fx 명사형 아님: ${p.card_fx}`);
+  });
+});

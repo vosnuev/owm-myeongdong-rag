@@ -105,6 +105,9 @@ def main():
             p["ingredients"] = actives
         p["ing_source"] = "evidence"
         p["ing_evidence"] = item["evidence"]
+        for extra_key in ("card_fx", "card_who"):
+            if item.get(extra_key):
+                p[extra_key] = item[extra_key]
         p.pop("gsub", None)
         if item.get("category") and p.get("category") in (None, "", "미분류"):
             p["category"] = item["category"]
