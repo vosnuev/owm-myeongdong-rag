@@ -346,6 +346,10 @@
       const text = productSearchText(product);
       const variants = queryVariants(query);
       if (variants.some(v => text.includes(v))) return true;
+      // 여러 단어로 찾을 때: 단어가 떨어져 있어도 모두 들어 있으면 맞는 것으로 본다.
+      // (예: '피더린 SOS 더마' — 브랜드와 제품명 사이에 다른 말이 있어도 찾는다)
+      const tokens = String(query == null ? "" : query).trim().split(/\s+/).filter(Boolean);
+      if (tokens.length > 1) return tokens.every(token => productMatches(product, token));
       if (!hasChosung(query)) return false;
       const cho = chosungText(query);
       return Boolean(cho) && chosungOfProduct(product).includes(cho);

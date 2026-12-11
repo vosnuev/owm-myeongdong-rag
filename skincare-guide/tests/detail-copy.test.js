@@ -156,3 +156,10 @@ test("사이드바에서 입력해도 상단 검색창·검색 결과가 같은 
   assert.equal(doc._el("topSearchInput").value, "판테놀");
   assert.equal(doc._el("mainSearchInput").value, "판테놀");
 });
+
+test("브랜드+제품명처럼 여러 단어로 찾아도 중간 말이 끼어 있어 찾힌다", () => {
+  const { ctx } = makeSearchSandbox(appData);
+  assert.ok(ctx.searchProducts("피더린 SOS 더마 수딩 세럼").length >= 1);
+  assert.ok(ctx.searchProducts("피더린 하이드로부스터").length >= 1);
+  assert.equal(ctx.searchProducts("없는제품zzz").length, 0);
+});
