@@ -600,6 +600,90 @@
    "category": "세럼·앰플",
    "evidence": "에누리 전성분 44개: 수용성콜라겐·스쿠알란·소듐아스코빌포스페이트·소듐하이알루로네이트·아데노신·판테놀·세라마이드3·휴먼올리고펩타이드-1",
    "source": "https://price.enuri.com/catalog/2679693"
+  },
+  {
+   "id": "414a1444-1ada-8194-ab3c-c15305b18a50",
+   "name": "[닥터리엔장] 플라셀크림",
+   "actives": [
+    "펩타이드",
+    "사이토카인·EGF",
+    "줄기세포·인체세포배양액",
+    "나이아신아마이드",
+    "스쿠알란",
+    "아데노신",
+    "PDLLA"
+   ],
+   "category": "크림·로션",
+   "evidence": "예스스타일 전성분: Human Stem Cell Conditioned Media 2%·Polylactic Acid 1%·나이아신아마이드·스쿠알란·아데노신·펩타이드(헥사펩타이드-2·카퍼트라이펩타이드-1 등)",
+   "source": "https://www.yesstyle.com/en/dr-lienjang-pllacell-cream-30ml/info.html/pid.1137466301"
+  },
+  {
+   "id": "414a1444-1ada-819a-bd0d-e4508473e6f3",
+   "name": "[닥터리엔장] 49 리프팅 겔 마스크",
+   "actives": [
+    "병풀·시카(TECA)",
+    "펩타이드",
+    "콜라겐",
+    "히알루론산",
+    "판테놀",
+    "줄기세포·인체세포배양액"
+   ],
+   "category": "마스크·패치·패드",
+   "evidence": "노션 제품 상세 성분표: 에델바이스캘러스배양추출물·아세틸헥사펩타이드-8·히알루론산·콜라겐·마데카소사이드·판테놀",
+   "source": "https://app.notion.com/ (제품 DB 상세)"
+  },
+  {
+   "id": "414a1444-1ada-8145-9904-f1ba2c68e8b5",
+   "name": "[엑소프록실] 시카 엑소좀 50 광채 크림 앰플",
+   "actives": [
+    "엑소좀",
+    "병풀·시카(TECA)",
+    "나이아신아마이드",
+    "펩타이드",
+    "아데노신",
+    "판테놀",
+    "사이토카인·EGF",
+    "줄기세포·인체세포배양액"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "노션 제품 상세 성분표: 병풀캘러스세포외소포 50ppm·성장인자 3종+펩타이드 13종·나이아신아마이드",
+   "source": "https://app.notion.com/ (제품 DB 상세)"
+  },
+  {
+   "id": "42aa1444-1ada-818f-8145-fb7d39f6916c",
+   "name": "[K-BEAUTY 전용] 엘라비에 리투오 이씨엠 스킨핏 비비",
+   "actives": [
+    "리투오 ECM"
+   ],
+   "category": "크림·로션",
+   "evidence": "엘라비에 리투오(Re2O) ECM 라인 — 엘앤씨바이오 ECM(콜라겐·엘라스틴) 기반 코스메틱(브랜드 표기)",
+   "source": "https://m.elraviecos.com/"
+  },
+  {
+   "id": "42aa1444-1ada-81ca-ba0f-e19e130c07e5",
+   "name": "[K-BEAUTY 전용] 엘라비에 리투오 이씨엠 부스터 크림",
+   "actives": [
+    "리투오 ECM"
+   ],
+   "category": "크림·로션",
+   "evidence": "엘라비에 리투오(Re2O) ECM 라인 — 엘앤씨바이오 ECM(콜라겐·엘라스틴) 기반 코스메틱(브랜드 표기)",
+   "source": "https://m.elraviecos.com/"
+  },
+  {
+   "id": "42aa1444-1ada-81cc-8955-e94b69a5a6bd",
+   "name": "[K-BEAUTY 전용] 엘라비에 리투오 이씨엠 액티브 앰플",
+   "actives": [
+    "리투오 ECM",
+    "콜라겐",
+    "펩타이드",
+    "히알루론산",
+    "세라마이드",
+    "아데노신",
+    "판테놀"
+   ],
+   "category": "세럼·앰플",
+   "evidence": "엘라비에 리투오 이씨엠 액티브 앰플 — 글로우픽 성분 리뷰: 콜라겐·펩타이드·히알루론산·세라마이드·아데노신·판테놀 / ECM(콜라겐·엘라스틴) 기반",
+   "source": "https://www.glowpick.com/products/191908"
   }
  ]
 }
