@@ -84,3 +84,24 @@ test("셀렉소(세렉소) AAPE·블랙라벨 제품은 줄기세포 섹션에 �
     assert.ok(ids.some(n => n.includes(name)), `${name} 누락`));
   assert.ok(appData.ingredients["줄기세포·인체세포배양액"].total_prods >= 10);
 });
+
+test("상세 모달 효과·기능은 짧은 명사구로 줄인다", () => {
+  const vm = require("node:vm");
+  const start = html.indexOf("    // 상세 모달의 '효과·기능'은 긴 문장 대신 짧은 명사구로 보여준다.");
+  const end = html.indexOf("    function pdList(items, cls) {");
+  const plainStart = html.indexOf("    // 어려운 전문 용어를 매장에서 바로 쓸 수 있는 쉬운 말로 바꾼다.");
+  const plainEnd = html.indexOf("    // 표기 함량의 ppm 을 %로 환산한다");
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(html.slice(plainStart, plainEnd) + "\n" + html.slice(start, end) +
+    "\nglobalThis.shortEffect = shortEffect; globalThis.shortEffectEn = shortEffectEn;", ctx);
+  const ko = ctx.shortEffect("판테놀 3% — 피부 진정과 자극 완화에 도움을 줘요");
+  assert.ok(ko.startsWith("판테놀 3% — "), ko);
+  assert.ok(!/줘요|해요|합니다/.test(ko), ko);
+  assert.ok(ko.length <= 34, ko);
+  const ko2 = ctx.shortEffect("비타민C… — 항산화와 데일리 안색 정돈에 도움을 줘요. 함량은 미백 기준보다 낮아요");
+  assert.ok(!ko2.includes("함량은"), ko2);
+  const en = ctx.shortEffectEn("Panthenol — Repairs a weak skin barrier");
+  assert.equal(en, "Panthenol — Repairs a weak skin barrier");
+  assert.match(html, /key === "fx" \? \(block\.ko \|\| \[\]\)\.map\(shortEffect\)/);
+});
